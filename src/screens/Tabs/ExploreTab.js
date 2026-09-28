@@ -59,7 +59,7 @@ export default function ExploreTab({ navigation }) {
         {/* Item Prevenção */}
         <TouchableOpacity 
           style={styles.listItem} 
-          onPress={() => console.log("Navegar para Prevenção")}
+          onPress={() => navigation.navigate('Prevencao')}
         >
           <View style={styles.listLeft}>
             <MaterialCommunityIcons name="shield-check-outline" size={24} color="#333" style={styles.listIcon} />
@@ -74,7 +74,7 @@ export default function ExploreTab({ navigation }) {
         {/* Item Campanhas */}
         <TouchableOpacity 
           style={styles.listItem} 
-          onPress={() => console.log("Navegar para Campanhas")}
+          onPress={() => navigation.navigate('Campanhas')}
         >
           <View style={styles.listLeft}>
             <MaterialCommunityIcons name="bullhorn-outline" size={24} color="#333" style={styles.listIcon} />

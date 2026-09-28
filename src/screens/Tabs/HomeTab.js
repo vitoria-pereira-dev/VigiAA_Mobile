@@ -1,15 +1,26 @@
 import { useEffect, useState } from 'react';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { BarChart, LineChart } from 'react-native-chart-kit';
 import { WebView } from 'react-native-webview';
 
+const screenWidth = Dimensions.get('window').width;
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
 export default function HomeTab() {
   const [selectedYear, setSelectedYear] = useState('2026');
-  const [stats, setStats] = useState({ confirmados: 'Carregando...', suspeitas: 'Carregando...' });
+  const [stats, setStats] = useState({ confirmados: 'Carregando...', suspeitas: 'Carregando...', focos: 'Carregando...' });
   const anos = ['2026', '2025', '2024'];
 
-  // Equivalente ao carregar_dados_api e cache do Python
+  const [dadosLinha, setDadosLinha] = useState({
+    labels: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"],
+    datasets: [{ data: [0, 0, 0, 0, 0, 0] }]
+  });
+  
+  const [dadosBarra, setDadosBarra] = useState({
+    labels: ["Residência", "Comércio", "Terreno"],
+    datasets: [{ data: [0, 0, 0] }]
+  });
+
   useEffect(() => {
     carregarDados(selectedYear);
   }, [selectedYear]);
@@ -33,6 +44,26 @@ export default function HomeTab() {
           suspeitas: String(resumo.total_casos_suspeitos || 0),
           focos: String(resumo.total_focos || 0)
         });
+
+        if (result.grafico_linha) {
+          setDadosLinha({
+    // Eixo X: Os meses (ex: ['Jan', 'Fev', 'Mar', ...])
+            labels: result.grafico_linha.meses || ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"],
+    
+    // Eixo Y: Os valores de casos confirmados para cada mês correspondente
+            datasets: [{ 
+              data: result.grafico_linha.valores || [0, 0, 0, 0, 0, 0] 
+            }]
+          });
+        }
+        
+        if (result.grafico_barra) {
+          setDadosBarra({
+            labels: result.grafico_barra.tipos,
+            datasets: [{ data: result.grafico_barra.quantidades }]
+          });
+        }
+
       } else {
         setStats({ confirmados: 'Erro', suspeitas: 'Erro', focos: 'Erro' });
       }
@@ -41,10 +72,20 @@ export default function HomeTab() {
     }
   };
 
+  const chartConfig = {
+    backgroundColor: '#ffffff',
+    backgroundGradientFrom: '#ffffff',
+    backgroundGradientTo: '#ffffff',
+    decimalPlaces: 0,
+    color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+    labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+    style: { borderRadius: 16 },
+  };
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       
-      {/* Filtro de Anos Horizontal */}
+      {/* 1. Linha livre de Anos */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.yearScroll}>
         {anos.map((ano) => (
           <TouchableOpacity
@@ -59,8 +100,8 @@ export default function HomeTab() {
         ))}
       </ScrollView>
 
-      {/* Cards de Estatísticas */}
-      <View style={styles.statsRow}>
+      {/* 2. Linha livre de Filtros / Cards de Estatísticas */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.statsScroll}>
         <View style={styles.statCard}>
           <Text style={styles.cardTitle}>Casos confirmados</Text>
           <Text style={styles.cardValue}>{stats.confirmados}</Text>
@@ -73,25 +114,58 @@ export default function HomeTab() {
         
         <View style={styles.statCard}>
           <Text style={styles.cardTitle}>Suspeitas de focos</Text>
-          <Text style={styles.cardValue}>{stats.suspeitas}</Text>
+          <Text style={styles.cardValue}>{stats.focos}</Text>
         </View>
-      </View>
+      </ScrollView>
 
       {/* Gráficos / Cards informativos */}
       <View style={styles.chartCard}>
         <Text style={styles.chartTitle}>Casos confirmados por mês</Text>
-        <Image source={require('../../../assets/images/grafico1.png')} style={styles.chartImage} resizeMode="contain" />
+        <LineChart
+          // 1. Prevenção de erro: Se 'dadosLinha' estiver vazio, usa um dado falso padrão
+          data={
+            dadosLinha && dadosLinha.datasets ? dadosLinha : {
+            labels: ["Sem dados"],
+            datasets: [{ data: [0] }]
+            }
+            }
+  // 2. Prevenção de erro: Se screenWidth não existir, usa 300px como padrão
+  width={typeof screenWidth === 'number' ? screenWidth - 60 : 300}
+  height={220}
+  chartConfig={{
+    backgroundColor: '#ffffff',
+    backgroundGradientFrom: '#ffffff',
+    backgroundGradientTo: '#ffffff',
+    decimalPlaces: 0,
+    color: (opacity = 1) => `rgba(0, 122, 255, ${opacity})`,
+    labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+    style: {
+      borderRadius: 16
+    },
+    propsForDots: {
+      r: '4',
+      strokeWidth: '2',
+      stroke: '#007AFF'
+    }
+  }}
+              />
       </View>
 
       <View style={styles.chartCard}>
         <Text style={styles.chartTitle}>Proporção de focos por tipo</Text>
-        <Image source={require('../../../assets/images/grafico2.png')} style={styles.chartImage} resizeMode="contain" />
+        <BarChart
+          data={dadosBarra}
+          width={screenWidth - 60}
+          height={220}
+          yAxisLabel=""
+          chartConfig={chartConfig}
+          style={{ borderRadius: 10 }}
+        />
       </View>
 
       <View style={styles.mapCard}> 
         <Text style={styles.chartTitle}>Mapa com dados de Dengue e Aedes aegypti</Text>
         
-        {/* Container que segura o mapa para garantir que ele não vaze das bordas */}
         <View style={styles.mapWrapper}>
           <WebView 
             source={{ uri: 'https://vigiaa.geati.ifc.edu.br/map_src/index.html' }} 
@@ -124,18 +198,17 @@ const styles = StyleSheet.create({
   yearText: { fontSize: 14, fontWeight: 'bold' },
   yearTextSelected: { color: '#FFF' },
   yearTextUnselected: { color: '#000' },
-  statsRow: {
+  statsScroll: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     marginBottom: 15,
   },
   statCard: {
-    flex: 1,
+    width: 140,
     backgroundColor: '#FFF',
     padding: 15,
     borderRadius: 10,
     elevation: 1,
-    marginHorizontal: 5,
+    marginRight: 10,
     height: 100,
     justifyContent: 'space-between',
   },
@@ -157,15 +230,17 @@ const styles = StyleSheet.create({
     elevation: 1,
     marginBottom: 15,
   },
-  chartTitle: { fontSize: 16, fontWeight: 'bold', color: '#000', marginBottom: 10 
-  },
-  chartImage: { width: '100%', height: '85%' 
+  chartTitle: { 
+    fontSize: 16, 
+    fontWeight: 'bold', 
+    color: '#000', 
+    marginBottom: 10 
   },
   mapWrapper: {
     width: '100%',
-    height: 350, // Altura ideal para o usuário conseguir interagir com o mapa
+    height: 350,
     borderRadius: 12,
-    overflow: 'hidden', // Isso garante que as bordas do mapa fiquem arredondadas
+    overflow: 'hidden',
     marginTop: 15,
     borderWidth: 1,
     borderColor: '#E0E0E0',
