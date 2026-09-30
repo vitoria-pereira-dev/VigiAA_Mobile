@@ -113,7 +113,7 @@ export default function HomeTab() {
         </View>
         
         <View style={styles.statCard}>
-          <Text style={styles.cardTitle}>Suspeitas de focos</Text>
+          <Text style={styles.cardTitle}>Focos cadastrados</Text>
           <Text style={styles.cardValue}>{stats.focos}</Text>
         </View>
       </ScrollView>

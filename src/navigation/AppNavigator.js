@@ -6,13 +6,14 @@ import HomeTab from '../screens/Tabs/HomeTab';
 import ExploreTab from '../screens/Tabs/ExploreTab';
 import PrevencaoScreen from '../screens/Main/PrevencaoScreen';
 import SintomasScreen from '../screens/Main/SintomasScreen';
+import LoginScreen from '../screens/Auth/LoginScreen';
 
 const Stack = createStackNavigator();
 
 export function AppNavigator() {
   return (
     // initialRouteName="Home" garante que essa seja a primeira tela a carregar
-    <Stack.Navigator initialRouteName="Explorar">
+    <Stack.Navigator initialRouteName="Prevencao">
       
       <Stack.Screen 
         name="Home" 
@@ -35,6 +36,12 @@ export function AppNavigator() {
         name="Sintomas" 
         component={SintomasScreen} 
         options={{ title: 'Sintomas' }} // Opcional
+      />
+
+      <Stack.Screen 
+        name="Login" 
+        component={LoginScreen} 
+        options={{ title: 'Login' }} // Opcional
       />
 
     </Stack.Navigator>

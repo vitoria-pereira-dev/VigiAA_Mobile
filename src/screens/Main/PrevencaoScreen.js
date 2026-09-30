@@ -1,132 +1,181 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, Image, Dimensions, TouchableOpacity } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { Ionicons } from '@expo/vector-icons'; // Ícones nativos do Expo
+import { View, Text, StyleSheet, Image, Dimensions, ScrollView } from 'react-native';
 
-const { width } = Dimensions.get('window');
+const screenWidth = Dimensions.get('window').width;
+const MAX_WIDTH = Math.min(screenWidth, 450); 
 
-export default function PrevencaoScreen({ navigation }) {
+const CONTAINER_PADDING = 16;
+const USABLE_WIDTH = MAX_WIDTH - (CONTAINER_PADDING * 2);
+
+// Mantemos a proporção menor para a imagem da casa ficar grande e detalhada
+const IMAGE_ASPECT_RATIO = 0.80; 
+const IMAGE_HEIGHT = USABLE_WIDTH / IMAGE_ASPECT_RATIO;
+
+export default function PrevencaoScreen() {
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent}>
       
-      {/* 1. CABEÇALHO EM DEGRADÊ (Baseado na imagem visual) */}
-      <LinearGradient
-        colors={['#42b0f5', '#60d989']} // Azul para Verde claro
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={styles.header}
-      >
-        {/* Usamos a seta de voltar em vez da lupa para o utilizador conseguir retornar à aba Explorar */}
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.iconContainer}>
-          <Ionicons name="arrow-back" size={28} color="#000" />
-        </TouchableOpacity>
+      {/* O Título fica fixo no topo com seu próprio espaço garantido */}
+      <View style={styles.titleContainer}>
+        <Text style={styles.title}>Algumas formas de prevenção dos focos de dengue</Text>
+      </View>
 
-        <Text style={styles.headerTitle}>VigiAA</Text>
-
-        <View style={styles.iconContainer}>
-          <Ionicons name="notifications-outline" size={28} color="#000" />
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>2</Text>
-          </View>
-        </View>
-      </LinearGradient>
-
-      {/* 2. CONTEÚDO PRINCIPAL */}
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      {/* A área interativa recebe um espaçamento superior (marginTop) para a casa grande descer e se acomodar perfeitamente */}
+      <View style={[styles.interactiveArea, { height: IMAGE_HEIGHT }]}>
         
-        {/* Caixa do Título */}
-        <View style={styles.titleBox}>
-          <Text style={styles.titleText}>
-            Algumas formas de prevenção dos focos de dengue
-          </Text>
+        {/* A casa grande, mantendo o top negativo para esticar e preencher o espaço corretamente */}
+        <Image 
+          source={require("../../../assets/images/prevencaocasa-removebg-preview.png")} 
+          style={styles.baseImage}
+          resizeMode="contain"
+        />
+
+        {/* 1. Caixa D'água */}
+        <View style={[styles.infoBox, { top: '-15%', right: '27%' }]}>
+          <Text style={styles.infoText}>Caixa d'água</Text>
+          <Text style={styles.infoText}>vedada</Text>
+          <Image source={require("../../../assets/images/prevencaocaixadagua-removebg-preview.png")} style={styles.iconImage} />
         </View>
 
-        {/* 
-          3. INFOGRÁFICO CENTRAL 
-          Aqui entra a imagem unificada contendo a casa, balões e linhas.
-        */}
-        <View style={styles.infographicContainer}>
-          <Image
-            //source={require('../assets/images/infografico_casa.png')} // Ajuste para o caminho real da sua imagem
-            style={styles.infographicImage}
-            resizeMode="contain"
-          />
+        {/* 2. Plantas */}
+        <View style={[styles.infoBox, { top: '-10%', left: '25%' }]}>
+          <Text style={styles.infoText}>Plantas que</Text>
+          <Text style={styles.infoText}>acumulam água</Text>
+          <Image source={require("../../../assets/images/prevencaoplanta-removebg-preview.png")} style={styles.iconImage} />
+        </View>
+
+        {/* 3. Calhas */}
+        <View style={[styles.infoBox, { top: '-10%', right: '0%' }]}>
+          <Text style={styles.infoText}>Limpe calhas</Text>
+          <Text style={styles.infoText}>periodicamente</Text>
+          <Image source={require("../../../assets/images/prevencaocalhas-removebg-preview.png")} style={styles.iconImage} />
+        </View>
+
+        {/* 4. Lixo */}
+        <View style={[styles.infoBox, { top: '5%', left: '0%' }]}>
+          <Text style={styles.infoText}>Descarte o lixo</Text>
+          <Text style={styles.infoText}>corretamente</Text>
+          <Image source={require("../../../assets/images/prevencaolixo-removebg-preview.png")} style={styles.iconImage} />
+        </View>
+
+        {/* 5. Pneus */}
+        <View style={[styles.infoBox, { bottom: '12%', right: '0%' }]}>
+          <Image source={require("../../../assets/images/prevencaopneu-removebg-preview.png")} style={styles.iconImage} />
+          <Text style={styles.infoText}>Não acumular</Text>
+          <Text style={styles.infoText}>pneus</Text>
+        </View>
+
+        {/* 6. Água */}
+        <View style={[styles.infoBox, { bottom: '3%', left: '0%' }]}>
+          <Image source={require("../../../assets/images/prevencaoagua-removebg-preview.png")} style={styles.iconImage} />
+          <Text style={styles.infoText}>Trocar água</Text>
+          <Text style={styles.infoText}>diariamente</Text>
+        </View>
+
+        {/* 7. Piscina */}
+        <View style={[styles.infoBoxPiscina, { bottom: '-10%', left: '22%' }]}>
+          <Image source={require("../../../assets/images/prevencaopiscina-removebg-preview.png")} style={styles.iconImage} />
+          <Text style={styles.infoText}>Tratar água com cloro ao menos 1x por semana</Text>
         </View>
         
-      </ScrollView>
-    </View>
+        {/* 8. Vasos */}
+         <View style={[styles.infoBox, { bottom: '-2%', right: '24.5%' }]}>
+          <Image source={require("../../../assets/images/prevencaovaso-removebg-preview.png")} style={styles.iconImage} />
+          <Text style={styles.infoText}>Colocar areia nos pratos de vasos</Text>
+        </View>
+
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFF',
   },
-  // --- ESTILOS DO CABEÇALHO ---
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingTop: 50, // Espaço para a barra de status do telemóvel
-    paddingBottom: 15,
-    paddingHorizontal: 20,
-  },
-  iconContainer: {
-    width: 40, // Largura fixa para manter o título perfeitamente centrado
-    alignItems: 'center',
-  },
-  headerTitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#000',
-  },
-  badge: {
-    position: 'absolute',
-    top: -5,
-    right: 0,
-    backgroundColor: '#FF5252',
-    borderRadius: 10,
-    width: 18,
-    height: 18,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  badgeText: {
-    color: '#FFF',
-    fontSize: 10,
-    fontWeight: 'bold',
-  },
-  // --- ESTILOS DO CONTEÚDO ---
   scrollContent: {
-    padding: 20,
-    alignItems: 'center', // Centraliza os elementos
-    paddingBottom: 40,
-  },
-  titleBox: {
-    backgroundColor: '#EEF8FC', // O fundo azul super claro da imagem
-    paddingVertical: 15,
-    paddingHorizontal: 20,
-    borderRadius: 12,
-    width: '100%',
+    padding: CONTAINER_PADDING,
     alignItems: 'center',
-    marginBottom: 30, // Espaço antes da imagem
+    paddingBottom: 80, // Aumentei um pouco a margem de rolagem no fim para acomodar o tamanho grande
   },
-  titleText: {
+  titleContainer: {
+    backgroundColor: 'rgba(230, 244, 249, 0.95)', // Adicionei um fundo levemente translúcido ou opaco para o título se destacar
+    padding: 15,
+    borderRadius: 10,
+    width: '100%',
+    maxWidth: 450, 
+    marginBottom: 20,
+    alignItems: 'center',
+    zIndex: 20, // 👈 TORNA O TÍTULO A CAMADA MAIS ALTA (Fica na frente de tudo)
+    position: 'relative', // Mantém ele no fluxo natural do topo
+  },
+  title: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#1A1A1A',
     textAlign: 'center',
-    lineHeight: 22,
+    color: '#000',
   },
-  infographicContainer: {
-    width: width - 40, // Ocupa a largura da tela menos as margens
-    height: 500, // Altura que permite a imagem respirar bem
+  interactiveArea: {
+    width: USABLE_WIDTH,
+    alignSelf: 'center', 
+    position: 'relative', 
     alignItems: 'center',
     justifyContent: 'center',
+    // Um valor fixo. -30 faz a área entrar 30 pixels exatos por trás do título, em qualquer telemóvel!
+    marginTop: 60, 
   },
-  infographicImage: {
+  baseImage: {
     width: '100%',
     height: '100%',
+    position: 'absolute',
+    top: 0, // De volta a zero para o topo fixar no lugar certo
+    left: 15,
+    zIndex: 0, 
+    // Isto é o que deixa a casa gigante! Aumente para 1.3 ou diminua para 1.1 conforme o seu gosto
+    transform: [{ scale: 2 }], 
   },
+  infoBox: {
+    position: 'absolute',
+    backgroundColor: '#EBEBEB',
+    padding: 4, 
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    maxWidth: 75, 
+    minWidth: 40,  
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15, 
+    shadowRadius: 4,
+    elevation: 4, 
+  },
+  infoBoxPiscina: {
+    position: 'absolute',
+    backgroundColor: '#EBEBEB',
+    padding: 4, 
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    maxWidth: 75, 
+    minWidth: 50,  
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15, 
+    shadowRadius: 4,
+    elevation: 4, 
+  },
+  infoText: {
+    fontSize: 9, 
+    textAlign: 'center',
+    color: '#222',
+    fontWeight: 'bold', 
+  },
+  iconImage: {
+    width: 25, 
+    height: 25, 
+    marginTop: 2, 
+    marginBottom: 2,
+    resizeMode: 'contain',
+  }
 });
