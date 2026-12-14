@@ -35,21 +35,7 @@ export default function SintomasScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      {/* CABEÇALHO DEGRADÊ (Igual ao TabNavigator e Home) */}
-      <LinearGradient 
-        colors={['#3AC0ED', '#72FC90']} 
-        start={{ x: 0, y: 0 }} 
-        end={{ x: 1, y: 0 }} 
-        style={styles.header}
-      >
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <MaterialCommunityIcons name="arrow-left" size={26} color="#000" />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Sintomas</Text>
-      </LinearGradient>
-
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        
         {/* BOX INFORMATIVO */}
         <View style={styles.infoBox}>
           <Text style={styles.infoText}>

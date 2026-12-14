@@ -11,7 +11,7 @@ export default function NewTab({ navigation }) {
       <TouchableOpacity 
         style={styles.card} 
         activeOpacity={0.9}
-        onPress={() => navigation.navigate('FormFoco')}
+        onPress={() => navigation.navigate('FocusForm')}
       >
         <Image 
           source={require('../../../assets/images/focos.jpg')} 
@@ -32,7 +32,7 @@ export default function NewTab({ navigation }) {
       <TouchableOpacity 
         style={styles.card} 
         activeOpacity={0.9}
-        onPress={() => navigation.navigate('FormCaso')}
+        onPress={() => navigation.navigate('CaseForm')}
       >
         <Image 
           source={require('../../../assets/images/paciente.jpg')} 

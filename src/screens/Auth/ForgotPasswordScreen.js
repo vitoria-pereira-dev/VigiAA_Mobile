@@ -1,12 +1,14 @@
+import { useHeaderHeight } from '@react-navigation/elements';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
-import { Alert, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
 export default function ForgotPasswordScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
+  const headerHeight = useHeaderHeight();
 
   const handlePasswordReset = async () => {
     if (!email) {
@@ -16,7 +18,7 @@ export default function ForgotPasswordScreen({ navigation }) {
 
     setLoading(true);
     try {
-      const response = await fetch(`${API_URL}/api/password-reset/`, {
+      const response = await fetch(`${API_URL}/api/password-reset-request/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -26,7 +28,7 @@ export default function ForgotPasswordScreen({ navigation }) {
       });
 
       if (response.ok) {
-        Alert.alert("Sucesso", "Instruções de recuperação enviadas para o seu e-mail.");
+        Alert.alert("Sucesso", "Caso haja uma conta vinculada ao e-mail informado, instruções de recuperação serão enviadas para o e-mail cadastrado.");
         navigation.goBack();
       } else {
         Alert.alert("Erro", "E-mail não encontrado ou inválido.");
@@ -39,14 +41,18 @@ export default function ForgotPasswordScreen({ navigation }) {
   };
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={headerHeight}  
+    >
       <LinearGradient colors={['#3AC0ED', '#72FC90']} style={styles.headerGradient}>
-        <Image source={require('../../../assets/images/react-logo.png')} style={styles.logo} />
+        <Image source={require('../../../assets/images/logo-sem-fundo.png')} style={styles.logo} />
         <Text style={styles.title}>VigiAA</Text>
         <Text style={styles.subtitle}>Recuperar Senha</Text>
       </LinearGradient>
 
-      <View style={styles.formContainer}>
+      <ScrollView contentContainerStyle={styles.formContainer} keyboardShouldPersistTaps="handled">
         <Text style={styles.instructionText}>
           Insira o e-mail associado à sua conta para receber as instruções de redefinição de senha.
         </Text>
@@ -58,6 +64,7 @@ export default function ForgotPasswordScreen({ navigation }) {
           onChangeText={setEmail}
           keyboardType="email-address"
           autoCapitalize="none"
+          placeholderTextColor="#999"
         />
 
         <TouchableOpacity style={styles.button} onPress={handlePasswordReset} disabled={loading}>
@@ -67,8 +74,8 @@ export default function ForgotPasswordScreen({ navigation }) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backLinkContainer}>
           <Text style={styles.backLinkText}>Voltar para o Login</Text>
         </TouchableOpacity>
-      </View>
-    </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 

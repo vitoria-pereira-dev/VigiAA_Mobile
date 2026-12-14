@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View, Dimensions } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const LINK_COLOR = "#0077B6";
 
@@ -16,9 +16,9 @@ export default function ExploreTab({ navigation }) {
 
   // Dados do carrossel: Você pode adicionar ou mudar as imagens aqui futuramente
   const carouselData = [
-    { id: '1', image: require('../../../assets/images/banner1.jpeg'), title: 'O mosquito não descansa!' },
-    { id: '2', image: require('../../../assets/images/agentes.jpeg'), title: 'Elimine a água parada.' },
-    { id: '3', image: require('../../../assets/images/Dengue.png'), title: 'Proteja sua família hoje.' },
+    { id: '1', image: require('../../../assets/images/banner-campanha-1.png'), title: 'Elimine a água parada' },
+    { id: '2', image: require('../../../assets/images/banner-campanha-2.png'), title: 'Proteja sua família.' },
+    { id: '3', image: require('../../../assets/images/banner-campanha-3.png'), title: 'Combata os focos do mosquito!' },
   ];
 
   // Função para saber em qual imagem o usuário está ao arrastar a tela
@@ -31,7 +31,7 @@ export default function ExploreTab({ navigation }) {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       
-      {/* NOVO CARROSSEL / BANNER DESLIZÁVEL */}
+      {/* CARROSSEL */}
       <View style={styles.carouselWrapper}>
         <ScrollView
           horizontal
@@ -41,20 +41,20 @@ export default function ExploreTab({ navigation }) {
           scrollEventThrottle={16}
         >
           {carouselData.map((item) => (
-            <View key={item.id} style={{ width: BANNER_WIDTH, height: 180 }}>
+            <View key={item.id} style={{ width: BANNER_WIDTH, height: (BANNER_WIDTH * 1.25) }}>
               <Image 
                 source={item.image} 
                 style={styles.bannerImage} 
                 contentFit="cover" 
               />
-              <View style={styles.bannerOverlay}>
+              {/* <View style={styles.bannerOverlay}>
                 <Text style={styles.bannerText}>{item.title}</Text>
-              </View>
+              </View> */}
             </View>
           ))}
         </ScrollView>
 
-        {/* PONTINHOS DO CARROSSEL (Paginação) */}
+        {/* Paginação */}
         <View style={styles.paginationContainer}>
           {carouselData.map((_, index) => (
             <View 
@@ -63,25 +63,26 @@ export default function ExploreTab({ navigation }) {
                 styles.dot, 
                 activeSlide === index ? styles.activeDot : null
               ]} 
-            />
+            >
+              <Text style={[styles.dotLabel, activeSlide === index ? styles.activeDotLabel : null]}>{index + 1}</Text>
+            </View>
           ))}
         </View>
       </View>
 
-      {/* BOX INFORMATIVO EXPANSÍVEL (Mantido o seu original) */}
+      {/* BOX INFORMATIVO */}
       <View style={styles.infoBox}>
+        <Text h2 style={styles.listTitle}>O que causa a Dengue?</Text>
         <Text style={styles.infoText}>
-          A <Text style={{ fontWeight: 'bold' }}>dengue</Text> é uma arbovirose{' '}
-          {isExpanded 
-            ? "causada pelo mosquito Aedes aegypti. " 
-            : "... "}
-          <Text 
-            style={{ color: LINK_COLOR, fontWeight: 'bold' }}
-            onPress={() => setIsExpanded(!isExpanded)}
-          >
-            {isExpanded ? "ler menos" : "ler mais..."}
-          </Text>
+          A Dengue é uma doença infecciosa causada por um vírus e transmitida pela picada do mosquito <Text style={{ fontStyle: 'italic' }}>Aedes aegypti.</Text>
         </Text>
+      </View>
+
+      <View style={styles.infoBox}>
+        <Text h2 style={styles.listTitle}>A Dengue é contagiosa entre pessoas?</Text>
+        <Text style={styles.infoText}>
+          Não, a Dengue não passa de pessoa para pessoa: o mosquito precisa picar alguém infectado e depois picar uma pessoa saudável para transmitir a doença.
+        </Text> 
       </View>
 
       {/* LISTA DE OPÇÕES / AÇÕES (Mantido o seu original) */}
@@ -116,17 +117,17 @@ export default function ExploreTab({ navigation }) {
           </View>
           <MaterialCommunityIcons name="chevron-right" size={24} color="#999" />
         </TouchableOpacity>
-
+          
         {/* Item Campanhas (MANTIDO NO SINGULAR PARA NÃO QUEBRAR SUA ROTA) */}
         <TouchableOpacity 
           style={styles.listItem} 
-          onPress={() => navigation.navigate('Campanha')}
+          onPress={() => navigation.navigate('Noticias')}
         >
           <View style={styles.listLeft}>
             <MaterialCommunityIcons name="bullhorn-outline" size={24} color="#333" style={styles.listIcon} />
             <View>
-              <Text style={styles.listTitle}>Campanhas</Text>
-              <Text style={styles.listSubtitle}>Fique por dentro das ações</Text>
+              <Text style={styles.listTitle}>Notícias</Text>
+              <Text style={styles.listSubtitle}>Fique por dentro das notícias e campanhas</Text>
             </View>
           </View>
           <MaterialCommunityIcons name="chevron-right" size={24} color="#999" />
@@ -140,10 +141,8 @@ export default function ExploreTab({ navigation }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFF' },
   contentContainer: { padding: 15, paddingBottom: 100 },
-  
-  // Estilos novos para o carrossel
   carouselWrapper: {
-    height: 180,
+    height: (BANNER_WIDTH * 1.25),
     borderRadius: 20,
     overflow: 'hidden',
     marginBottom: 20,
@@ -160,41 +159,52 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center',
     paddingHorizontal: 20,
-    paddingBottom: 15, // Empurramos o texto um pouco pra cima por causa das bolinhas
+    paddingBottom: 15,
   },
   bannerText: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
-  
-  // Bolinhas da paginação
   paginationContainer: {
     position: 'absolute',
     bottom: 8,
     width: '100%',
+    gap: 8,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
   },
   dot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: 'rgba(255, 255, 255, 0.4)',
-    marginHorizontal: 4,
+    width: 16,
+    height: 16,
+    borderRadius: '50%',
+    backgroundColor: 'rgba(255, 255, 255, 0.7)',
+    borderWidth: 1,
+    borderColor: '#5c5c5c',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   activeDot: {
     backgroundColor: '#FFF',
-    width: 8,
-    height: 8,
-    borderRadius: 4,
+    width: 20,
+    height: 20,
+    borderRadius: '50%',
   },
-
-  // Mantidos do seu código original
+  dotLabel: {
+    color: '#5c5c5c',
+    fontSize: 10,
+  },
+  activeDotLabel: {
+    fontSize: 14,
+  },
   infoBox: {
-    backgroundColor: '#E2F7F9',
-    padding: 15,
+    backgroundColor: '#fafafa',
+    borderWidth: 2,
+    borderColor: '#F0F0F0',
+    padding: 12,
     borderRadius: 15,
     marginBottom: 20,
+    borderRadius: 16,
+    gap: 4,
   },
-  infoText: { fontSize: 14, color: '#333', lineHeight: 20 },
+  infoText: { fontSize: 16, color: '#333', lineHeight: 24 },
   listContainer: { gap: 10 },
   listItem: {
     flexDirection: 'row',

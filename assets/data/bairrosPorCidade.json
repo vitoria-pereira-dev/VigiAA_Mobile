@@ -1,0 +1,41 @@
+{
+  "Santa Catarina": [
+    {
+      "cidade": "Camboriú",
+      "bairros": [
+        "Centro",
+        "Cedro",
+        "Areias",
+        "Lídia Duarte",
+        "Monte Alegre",
+        "Conde Vila Verde",
+        "Tabuleiro",
+        "Várzea do Ranchinho",
+        "Rio Pequeno",
+        "São Francisco de Assis",
+        "Santa Regina"
+      ]
+    },
+    {
+      "cidade": "Balneário Camboriú",
+      "bairros": [
+        "Centro",
+        "Pioneiros",
+        "Ariribá",
+        "Praia dos Amores",
+        "Nações",
+        "Estados",
+        "Municípios",
+        "Vila Real",
+        "Jardim Iate Clube",
+        "Barra",
+        "Nova Esperança",
+        "São Judas Tadeu",
+        "Praia das Laranjeiras",
+        "Praia das Taquaras",
+        "Praia do Estaleiro",
+        "Praia do Estaleirinho"
+      ]
+    }
+  ]
+}

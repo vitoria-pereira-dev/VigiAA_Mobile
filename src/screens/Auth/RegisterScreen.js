@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
-import { Alert, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 // O mesmo endereço do seu config.py / ngrok
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
@@ -45,98 +45,105 @@ export default function RegisterScreen({ navigation }) {
       });
 
       if (response.ok) {
-        Alert.alert("Sucesso", "Conta criada com sucesso! Faça login.");
-        navigation.goBack(); // Retorna para a tela de Login
+        const responseJson = await response.json();
+        Alert.alert("Ative sua conta", responseJson.message);
+        navigation.goBack();
+
       } else {
         const errorData = await response.json();
-        let errorMsg = "Erro ao cadastrar. Verifique os dados.";
-        
-        // Pega a primeira mensagem de erro retornada pelo Django Rest Framework
-        const keys = Object.keys(errorData);
-        if (keys.length > 0) {
-          const firstKey = keys[0];
-          errorMsg = `${firstKey}: ${errorData[firstKey][0]}`;
-        }
-        Alert.alert("Erro", errorMsg);
+        Alert.alert("Erro", errorData.error || "Ocorreu um erro ao cadastrar. Tente novamente.");
       }
-    } catch (error) {
-      Alert.alert("Erro", "Erro de conexão com o servidor.");
+
+    }  catch (error) {
+      Alert.alert("Erro", error);
+
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <View style={styles.container}>
-      {/* Topo com o mesmo Degradê do VigiAA */}
-      <LinearGradient
-        colors={['#3AC0ED', '#72FC90']}
-        style={styles.headerGradient}
-      >
-        <Image 
-          source={require('../../../assets/images/react-logo.png')} // Ajuste o caminho se necessário
-          style={styles.logo} 
-        />
-        <Text style={styles.title}>VigiAA</Text>
-        <Text style={styles.subtitle}>Crie sua conta</Text>
-      </LinearGradient>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    >
+      <View style={styles.container}>
+        <LinearGradient
+          colors={['#3AC0ED', '#72FC90']}
+          style={styles.headerGradient}
+        >
+          <Image 
+            source={require('../../../assets/images/logo-sem-fundo.png')}
+            style={styles.logo} 
+          />
+          <Text style={styles.title}>VigiAA</Text>
+          <Text style={styles.subtitle}>Crie sua conta</Text>
+        </LinearGradient>
 
-      {/* Formulário com Scroll para não esconder atrás do teclado */}
-      <ScrollView contentContainerStyle={styles.formContainer}>
-        <TextInput
-          style={styles.input}
-          placeholder="Nome"
-          value={nome}
-          onChangeText={setNome}
-        />
-        <TextInput
-          style={styles.input}
-          placeholder="Sobrenome"
-          value={sobrenome}
-          onChangeText={setSobrenome}
-        />
-        <TextInput
-          style={styles.input}
-          placeholder="Usuário"
-          value={usuario}
-          onChangeText={setUsuario}
-          autoCapitalize="none"
-        />
-        <TextInput
-          style={styles.input}
-          placeholder="Email"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
-        <TextInput
-          style={styles.input}
-          placeholder="Senha"
-          value={senha}
-          onChangeText={setSenha}
-          secureTextEntry
-        />
-        <TextInput
-          style={styles.input}
-          placeholder="Confirmar senha"
-          value={confirmaSenha}
-          onChangeText={setConfirmaSenha}
-          secureTextEntry
-        />
+        <ScrollView contentContainerStyle={styles.formContainer} keyboardShouldPersistTaps="handled">
+          <View>
+            <TextInput
+              style={styles.input}
+              placeholder="Nome"
+              value={nome}
+              onChangeText={setNome}
+              placeholderTextColor="#999"
+            />
+            <TextInput
+              style={styles.input}
+              placeholder="Sobrenome"
+              value={sobrenome}
+              onChangeText={setSobrenome}
+              placeholderTextColor="#999"
+            />
+            <TextInput
+              style={styles.input}
+              placeholder="Usuário"
+              value={usuario}
+              onChangeText={setUsuario}
+              autoCapitalize="none"
+              placeholderTextColor="#999"
+            />
+            <TextInput
+              style={styles.input}
+              placeholder="Email"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              placeholderTextColor="#999"
+            />
+            <TextInput
+              style={styles.input}
+              placeholder="Senha"
+              value={senha}
+              onChangeText={setSenha}
+              secureTextEntry
+              placeholderTextColor="#999"
+            />
+            <TextInput
+              style={styles.input}
+              placeholder="Confirmar senha"
+              value={confirmaSenha}
+              onChangeText={setConfirmaSenha}
+              secureTextEntry
+              placeholderTextColor="#999"
+            />
+          </View>
 
-        <TouchableOpacity style={styles.registerButton} onPress={handleRegister} disabled={loading}>
-          <Text style={styles.registerButtonText}>{loading ? "Cadastrando..." : "Cadastrar"}</Text>
-        </TouchableOpacity>
-
-        <View style={styles.footerContainer}>
-          <Text style={styles.footerText}>Já possui uma conta? </Text>
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Text style={styles.loginLink}>Faça login</Text>
+          <TouchableOpacity style={styles.registerButton} onPress={handleRegister} disabled={loading}>
+            <Text style={styles.registerButtonText}>{loading ? "Cadastrando..." : "Cadastrar"}</Text>
           </TouchableOpacity>
-        </View>
-      </ScrollView>
-    </View>
+
+          <View style={styles.footerContainer}>
+            <Text style={styles.footerText}>Já possui uma conta? </Text>
+            <TouchableOpacity onPress={() => navigation.goBack()}>
+              <Text style={styles.loginLink}>Faça login</Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </View>
+    </KeyboardAvoidingView>
   );
 }
 

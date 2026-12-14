@@ -8,7 +8,7 @@ const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
 export default function HomeTab() {
   const [selectedYear, setSelectedYear] = useState('2026');
-  const [stats, setStats] = useState({ confirmados: 'Carregando...', suspeitas: 'Carregando...', focos: 'Carregando...' });
+  const [stats, setStats] = useState({ confirmados: 'Carregando...', focos: 'Carregando...' });
   const anos = ['2026', '2025', '2024'];
 
   const [dadosLinha, setDadosLinha] = useState({
@@ -41,16 +41,15 @@ export default function HomeTab() {
         
         setStats({
           confirmados: String(resumo.total_casos_positivos || 0),
-          suspeitas: String(resumo.total_casos_suspeitos || 0),
           focos: String(resumo.total_focos || 0)
         });
 
         if (result.grafico_linha) {
           setDadosLinha({
-    // Eixo X: Os meses (ex: ['Jan', 'Fev', 'Mar', ...])
+            // Eixo X: Os meses (ex: ['Jan', 'Fev', 'Mar', ...])
             labels: result.grafico_linha.meses || ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"],
     
-    // Eixo Y: Os valores de casos confirmados para cada mês correspondente
+            // Eixo Y: Os valores de casos confirmados para cada mês correspondente
             datasets: [{ 
               data: result.grafico_linha.valores || [0, 0, 0, 0, 0, 0] 
             }]
@@ -108,15 +107,25 @@ export default function HomeTab() {
         </View>
 
         <View style={styles.statCard}>
-          <Text style={styles.cardTitle}>Suspeitas de dengue</Text>
-          <Text style={styles.cardValue}>{stats.suspeitas}</Text>
-        </View>
-        
-        <View style={styles.statCard}>
-          <Text style={styles.cardTitle}>Focos cadastrados</Text>
+          <Text style={styles.cardTitle}>Focos registrados</Text>
           <Text style={styles.cardValue}>{stats.focos}</Text>
         </View>
       </ScrollView>
+
+      {/* 3. Mapa com dados de Dengue e Aedes aegypti */}
+      <View style={styles.mapCard}> 
+        <Text style={styles.chartTitle}>Mapa com dados de Dengue e Aedes aegypti</Text>
+        
+        <View style={styles.mapWrapper}>
+          <WebView 
+            source={{ uri: 'https://vigiaa.geati.ifc.edu.br/map_src/index.html' }} 
+            style={styles.mapWebView}
+            javaScriptEnabled={true}
+            domStorageEnabled={true}
+            startInLoadingState={true}
+          />
+        </View>
+      </View>
 
       {/* Gráficos / Cards informativos */}
       <View style={styles.chartCard}>
@@ -125,29 +134,30 @@ export default function HomeTab() {
           // 1. Prevenção de erro: Se 'dadosLinha' estiver vazio, usa um dado falso padrão
           data={
             dadosLinha && dadosLinha.datasets ? dadosLinha : {
-            labels: ["Sem dados"],
-            datasets: [{ data: [0] }]
+              labels: ["Sem dados"],
+              datasets: [{ data: [0] }]
             }
+          }
+
+          // 2. Prevenção de erro: Se screenWidth não existir, usa 300px como padrão
+          width={typeof screenWidth === 'number' ? screenWidth - 60 : 300}
+          height={220}
+          chartConfig={{
+            backgroundColor: '#ffffff',
+            backgroundGradientFrom: '#ffffff',
+            backgroundGradientTo: '#ffffff',
+            decimalPlaces: 0,
+            color: (opacity = 1) => `rgba(0, 122, 255, ${opacity})`,
+            labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+            style: {
+              borderRadius: 16
+            },
+            propsForDots: {
+              r: '4',
+              strokeWidth: '2',
+              stroke: '#007AFF'
             }
-  // 2. Prevenção de erro: Se screenWidth não existir, usa 300px como padrão
-  width={typeof screenWidth === 'number' ? screenWidth - 60 : 300}
-  height={220}
-  chartConfig={{
-    backgroundColor: '#ffffff',
-    backgroundGradientFrom: '#ffffff',
-    backgroundGradientTo: '#ffffff',
-    decimalPlaces: 0,
-    color: (opacity = 1) => `rgba(0, 122, 255, ${opacity})`,
-    labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-    style: {
-      borderRadius: 16
-    },
-    propsForDots: {
-      r: '4',
-      strokeWidth: '2',
-      stroke: '#007AFF'
-    }
-  }}
+          }}
               />
       </View>
 
@@ -161,20 +171,6 @@ export default function HomeTab() {
           chartConfig={chartConfig}
           style={{ borderRadius: 10 }}
         />
-      </View>
-
-      <View style={styles.mapCard}> 
-        <Text style={styles.chartTitle}>Mapa com dados de Dengue e Aedes aegypti</Text>
-        
-        <View style={styles.mapWrapper}>
-          <WebView 
-            source={{ uri: 'https://vigiaa.geati.ifc.edu.br/map_src/index.html' }} 
-            style={styles.mapWebView}
-            javaScriptEnabled={true}
-            domStorageEnabled={true}
-            startInLoadingState={true}
-          />
-        </View>
       </View>
 
     </ScrollView>

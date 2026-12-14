@@ -1,0 +1,503 @@
+# Refatoração da Arquitetura de Estilos — VigiAA
+
+## 1. Contextualização
+
+O VigiAA é um aplicativo móvel desenvolvido em React Native com Expo. O projeto foi assumido quando já estava em desenvolvimento e apresenta estilos distribuídos entre os arquivos JavaScript das telas e da navegação.
+
+A refatoração tem como finalidade separar as responsabilidades relacionadas à apresentação visual, à estrutura das interfaces e à lógica de funcionamento do aplicativo.
+
+## 2. Objetivo geral
+
+Implementar uma arquitetura de estilos centralizada, modular, consistente e de fácil manutenção, utilizando os recursos nativos do React Native.
+
+## 3. Objetivos específicos
+
+- Separar os estilos dos arquivos responsáveis pela estrutura e lógica das interfaces.
+- Centralizar as constantes relacionadas à identidade visual.
+- Identificar e eliminar duplicidades de estilos.
+- Estabelecer padrões visuais reutilizáveis.
+- Facilitar a manutenção e a evolução das interfaces.
+- Garantir consistência visual entre telas e componentes.
+- Preservar as funcionalidades existentes.
+- Evitar a introdução de dependências externas desnecessárias.
+
+## 4. Ambiente tecnológico
+
+- Expo SDK 58;
+- React Native 0.88.1;
+- React 19.3.0;
+- React Navigation 7;
+- JavaScript;
+- StyleSheet nativo do React Native.
+
+As versões devem ser confirmadas no arquivo `package.json`.
+
+## 5. Diagnóstico inicial
+
+O projeto apresentava os seguintes arquivos relacionados ao gerenciamento de temas, aparentemente provenientes do template inicial do Expo:
+
+- `src/global.css`;
+- `src/constants/theme.ts`;
+- `src/hooks/use-color-scheme.ts`;
+- `src/hooks/use-color-scheme.web.ts`;
+- `src/hooks/use-theme.ts`.
+
+Após a análise de seus conteúdos e a realização de buscas por referências no projeto, foi constatado pelo desenvolvedor que esses arquivos não possuíam dependências externas ao conjunto analisado.
+
+Os arquivos foram removidos, juntamente com os diretórios que ficaram vazios.
+
+O diretório `components/` também foi removido, pois continha apenas arquivos vazios.
+
+Não foram identificadas bibliotecas externas dedicadas à estilização, como NativeWind ou Styled Components.
+
+## 6. Arquitetura proposta
+
+A arquitetura adotará uma abordagem híbrida, utilizando o StyleSheet nativo do React Native, com constantes visuais centralizadas, estilos globais reutilizáveis e estilos específicos.
+
+### 6.1. Estrutura de diretórios
+
+```text
+frontend/
+├── docs/
+│   └── STYLE_REFACTORING.md
+├── src/
+│   ├── navigation/
+│   │   ├── AppNavigator.js
+│   │   └── MainApp.js
+│   ├── screens/
+│   │   ├── Auth/
+│   │   ├── Forms/
+│   │   ├── Main/
+│   │   └── Tabs/
+│   └── styles/
+│       ├── theme/
+│       │   ├── colors.js
+│       │   ├── typography.js
+│       │   ├── spacing.js
+│       │   ├── borders.js
+│       │   └── index.js
+│       ├── global/
+│       │   ├── layout.js
+│       │   ├── buttons.js
+│       │   ├── forms.js
+│       │   ├── texts.js
+│       │   └── index.js
+│       ├── navigation/
+│       │   ├── AppNavigator.styles.js
+│       │   └── MainApp.styles.js
+│       └── screens/
+│           ├── Auth/
+│           │   ├── ChangePasswordScreen.styles.js
+│           │   ├── ForgotPasswordScreen.styles.js
+│           │   ├── LoginScreen.styles.js
+│           │   └── RegisterScreen.styles.js
+│           ├── Forms/
+│           │   ├── CaseFormScreen.styles.js
+│           │   ├── FocusFormScreen.styles.js
+│           │   └── PositiveCaseFormScreen.styles.js
+│           ├── Main/
+│           │   ├── HomeScreen.styles.js
+│           │   ├── NoticiaScreen.styles.js
+│           │   ├── NoticiasScreen.styles.js
+│           │   ├── PrevencaoScreen.styles.js
+│           │   └── SintomasScreen.styles.js
+│           └── Tabs/
+│               ├── ExploreTab.styles.js
+│               ├── HomeTab.styles.js
+│               ├── NewTab.styles.js
+│               └── ProfileTab.styles.js
+├── AGENTS.md
+├── App.js
+├── app.json
+└── package.json
+```
+
+A estrutura apresentada representa a organização pretendida ao final da refatoração.
+
+Os arquivos devem ser criados conforme a necessidade de cada etapa. Não é necessário criar arquivos vazios ou arquivos de estilo para telas que não possuam estilos próprios.
+
+O diretório `styles/components/` poderá ser criado futuramente, caso sejam implementados componentes reutilizáveis.
+
+### 6.2. Theme
+
+Localização: `src/styles/theme/`.
+
+Responsável pelas constantes relacionadas à identidade visual do aplicativo, também denominadas Design Tokens.
+
+Responsabilidades:
+
+- Paleta de cores;
+- Tipografia;
+- Tamanhos e pesos de fontes;
+- Espaçamentos;
+- Espessuras de bordas;
+- Raios de arredondamento;
+- Outras constantes visuais identificadas durante a refatoração.
+
+Os arquivos do Theme não devem utilizar `StyleSheet.create()` quando sua finalidade for exclusivamente definir constantes.
+
+Os valores devem ser extraídos dos estilos existentes. Não deverá ser criada uma nova identidade visual arbitrariamente.
+
+### 6.3. Global
+
+Localização: `src/styles/global/`.
+
+Responsável pelos estilos compartilhados entre diferentes telas e componentes.
+
+Categorias inicialmente previstas:
+
+- Layout;
+- Botões;
+- Formulários;
+- Textos.
+
+Os estilos globais devem utilizar `StyleSheet.create()` e consumir as constantes do Theme sempre que aplicável.
+
+A criação de estilos globais deve ocorrer a partir da identificação de padrões efetivamente reutilizados.
+
+### 6.4. Screens
+
+Localização: `src/styles/screens/`.
+
+Responsável pelos estilos específicos das telas.
+
+A estrutura de diretórios deverá espelhar a organização de `src/screens/`, respeitando as categorias:
+
+- Auth;
+- Forms;
+- Main;
+- Tabs.
+
+Cada tela poderá possuir um arquivo independente de estilos.
+
+Exemplo:
+
+```text
+src/screens/Forms/CaseFormScreen.js
+src/styles/screens/Forms/CaseFormScreen.styles.js
+```
+
+Os estilos específicos poderão consumir as constantes do Theme e ser combinados com estilos globais.
+
+### 6.5. Navigation
+
+Localização: `src/styles/navigation/`.
+
+Responsável pelas configurações visuais relacionadas à navegação, quando aplicável.
+
+Exemplos:
+
+- Cores dos cabeçalhos;
+- Tipografia dos títulos;
+- Aparência das barras de navegação;
+- Cores dos ícones;
+- Configurações visuais das abas.
+
+As configurações que não representam estilos válidos do React Native poderão ser exportadas como objetos JavaScript convencionais.
+
+A definição das rotas e a lógica de navegação deverão permanecer em `src/navigation/`.
+
+## 7. Convenções de desenvolvimento
+
+### 7.1. Nomenclatura
+
+- Arquivos específicos: `NomeDoArquivo.styles.js`;
+- Arquivos globais: nomes descritivos em minúsculas;
+- Arquivos do Theme: nomes descritivos em minúsculas;
+- Propriedades de estilo: camelCase;
+- Constantes visuais: nomes semânticos em inglês;
+- Linguagem: JavaScript.
+
+### 7.2. Exportações
+
+Os estilos específicos deverão utilizar exportação padrão.
+
+```javascript
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
+  // Estilos específicos.
+});
+```
+
+Os estilos globais deverão utilizar exportações nomeadas.
+
+```javascript
+import { StyleSheet } from 'react-native';
+
+export const buttons = StyleSheet.create({
+  // Estilos compartilhados.
+});
+```
+
+Os arquivos do Theme deverão utilizar exportações nomeadas.
+
+Os arquivos `index.js` poderão centralizar as exportações do respectivo diretório.
+
+### 7.3. Importações
+
+Exemplo de importação em uma tela:
+
+```javascript
+import styles from '../../styles/screens/Forms/CaseFormScreen.styles';
+```
+
+Exemplo de importação das constantes visuais:
+
+```javascript
+import { colors, spacing, typography } from '../../theme';
+```
+
+Os caminhos devem ser ajustados conforme a localização real de cada arquivo.
+
+### 7.4. Hierarquia de dependências
+
+A arquitetura deverá respeitar a seguinte hierarquia:
+
+```text
+Theme
+  ↓
+Global
+  ↓
+Screens / Navigation / Components
+```
+
+Os estilos específicos também poderão consumir diretamente o Theme.
+
+O Theme não deverá depender de estilos globais ou específicos.
+
+Os estilos globais não deverão depender de estilos específicos.
+
+Dependências circulares deverão ser evitadas.
+
+## 8. Restrições da refatoração
+
+- Não instalar novas dependências.
+- Não alterar regras de negócio.
+- Não modificar a comunicação com o backend.
+- Não alterar a estrutura das rotas.
+- Não modificar funcionalidades existentes.
+- Não migrar arquivos JavaScript para TypeScript.
+- Não introduzir abstrações prematuras.
+- Não criar componentes reutilizáveis sem necessidade identificada.
+- Não modificar a aparência durante a etapa de extração dos estilos.
+- Não substituir valores existentes por novos valores arbitrários.
+- Não introduzir suporte ao Dark Mode sem autorização.
+- Não remover arquivos sem verificar suas referências.
+- Não sobrescrever alterações realizadas pelo desenvolvedor.
+- Não avançar para uma nova etapa sem aprovação.
+
+## 9. Preservação de comportamentos existentes
+
+A refatoração deverá preservar:
+
+- Navegação entre telas;
+- Cabeçalhos padrão do React Navigation;
+- Autenticação;
+- Gerenciamento de sessão;
+- Validação de formulários;
+- Envio de informações;
+- Permissões de localização;
+- Comportamento do teclado;
+- Rolagem manual e automática dos formulários;
+- Estilos condicionais e dinâmicos;
+- Comportamentos específicos de cada plataforma.
+
+Especial atenção deverá ser dada à implementação existente do KeyboardAvoidingView.
+
+O ajuste abaixo foi utilizado com sucesso para corrigir o comportamento da rolagem automática dos formulários quando o cabeçalho padrão do React Navigation está presente:
+
+```javascript
+import { useHeaderHeight } from '@react-navigation/elements';
+
+const headerHeight = useHeaderHeight();
+```
+
+```jsx
+<KeyboardAvoidingView
+  style={styles.container}
+  behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+  keyboardVerticalOffset={headerHeight}
+>
+```
+
+Essa implementação deverá ser preservada nas telas em que estiver presente.
+
+## 10. Etapas da refatoração
+
+### Etapa 1 — Diagnóstico da estrutura e dependências
+
+**Status: Concluída.**
+
+- [x] Analisar a estrutura de diretórios.
+- [x] Analisar o package.json.
+- [x] Identificar as tecnologias utilizadas.
+- [x] Identificar a ausência de bibliotecas externas de estilização.
+
+### Etapa 2 — Análise dos arquivos de tema existentes
+
+**Status: Concluída.**
+
+- [x] Analisar o global.css.
+- [x] Analisar o theme.ts.
+- [x] Analisar os hooks relacionados ao tema.
+- [x] Identificar as dependências entre os arquivos.
+- [x] Verificar referências externas.
+
+### Etapa 3 — Limpeza de arquivos não utilizados
+
+**Status: Concluída pelo desenvolvedor, com validação de execução pendente de confirmação.**
+
+- [x] Remover arquivos de tema não utilizados.
+- [x] Remover hooks não utilizados.
+- [x] Remover o global.css.
+- [x] Remover diretórios vazios.
+- [ ] Confirmar a execução do aplicativo após a limpeza.
+
+### Etapa 4 — Criação da estrutura de estilos
+
+**Status: Pendente — próxima etapa.**
+
+- [ ] Verificar a estrutura atual do projeto.
+- [ ] Confirmar as alterações realizadas nas etapas anteriores.
+- [ ] Verificar o estado atual do Git.
+- [ ] Validar a execução do aplicativo, quando possível.
+- [ ] Criar o diretório `src/styles/`.
+- [ ] Criar os subdiretórios necessários.
+- [ ] Espelhar as categorias existentes em `src/screens/`.
+- [ ] Validar a estrutura criada.
+
+Não implementar constantes visuais ou extrair estilos nesta etapa.
+
+### Etapa 5 — Extração dos estilos existentes
+
+**Status: Pendente.**
+
+- [ ] Identificar os StyleSheets existentes.
+- [ ] Identificar estilos inline estáticos.
+- [ ] Identificar estilos dinâmicos e condicionais.
+- [ ] Criar os arquivos de estilo correspondentes.
+- [ ] Mover os estilos sem modificar seus valores.
+- [ ] Ajustar as importações.
+- [ ] Remover importações que se tornarem desnecessárias.
+- [ ] Preservar a lógica de funcionamento.
+- [ ] Validar as telas individualmente.
+
+A extração deverá ocorrer de maneira incremental, preferencialmente por categoria de telas.
+
+### Etapa 6 — Mapeamento dos padrões visuais
+
+**Status: Pendente.**
+
+- [ ] Identificar cores recorrentes.
+- [ ] Identificar tamanhos e pesos de fontes.
+- [ ] Identificar espaçamentos recorrentes.
+- [ ] Identificar bordas e arredondamentos.
+- [ ] Identificar padrões de layout.
+- [ ] Identificar padrões de botões.
+- [ ] Identificar padrões de formulários.
+- [ ] Identificar inconsistências visuais.
+- [ ] Documentar os resultados do levantamento.
+
+Não alterar a aparência nesta etapa.
+
+### Etapa 7 — Implementação do Theme
+
+**Status: Pendente.**
+
+- [ ] Definir a paleta de cores.
+- [ ] Definir a tipografia.
+- [ ] Definir os espaçamentos.
+- [ ] Definir as bordas.
+- [ ] Definir outras constantes necessárias.
+- [ ] Centralizar as exportações.
+- [ ] Substituir valores existentes pelas constantes correspondentes.
+- [ ] Validar as alterações.
+
+Diferenças entre valores semelhantes não deverão ser eliminadas automaticamente sem aprovação.
+
+### Etapa 8 — Implementação dos estilos globais
+
+**Status: Pendente.**
+
+- [ ] Consolidar estilos de layout.
+- [ ] Consolidar estilos de botões.
+- [ ] Consolidar estilos de formulários.
+- [ ] Consolidar estilos de textos.
+- [ ] Identificar outras categorias necessárias.
+- [ ] Substituir estilos duplicados.
+- [ ] Validar a reutilização dos estilos.
+
+### Etapa 9 — Padronização visual
+
+**Status: Pendente.**
+
+- [ ] Revisar inconsistências identificadas.
+- [ ] Propor melhorias de consistência visual.
+- [ ] Apresentar as alterações propostas para aprovação.
+- [ ] Padronizar cores.
+- [ ] Padronizar tipografia.
+- [ ] Padronizar espaçamentos.
+- [ ] Padronizar botões.
+- [ ] Padronizar formulários.
+- [ ] Validar as alterações visuais.
+
+Esta etapa poderá modificar a aparência do aplicativo mediante aprovação.
+
+### Etapa 10 — Validação final
+
+**Status: Pendente.**
+
+- [ ] Revisar todos os arquivos modificados.
+- [ ] Verificar importações.
+- [ ] Verificar dependências circulares.
+- [ ] Verificar estilos duplicados.
+- [ ] Verificar estilos não utilizados.
+- [ ] Validar as telas de autenticação.
+- [ ] Validar as telas de formulários.
+- [ ] Validar as telas principais.
+- [ ] Validar as abas de navegação.
+- [ ] Validar os cabeçalhos.
+- [ ] Validar o comportamento do teclado.
+- [ ] Validar a rolagem dos formulários.
+- [ ] Executar os testes e verificações disponíveis.
+- [ ] Documentar eventuais limitações.
+- [ ] Atualizar a documentação do projeto.
+
+## 11. Critérios de conclusão
+
+A refatoração será considerada concluída quando:
+
+- Os estilos estáticos das telas estiverem separados dos arquivos responsáveis pela lógica e estrutura das interfaces.
+- As constantes visuais estiverem centralizadas.
+- Os padrões compartilhados estiverem organizados em estilos globais.
+- Os estilos específicos estiverem organizados conforme a estrutura das telas.
+- Os estilos dinâmicos permanecerem funcionais.
+- Não existirem duplicidades desnecessárias.
+- As funcionalidades existentes estiverem preservadas.
+- As alterações estiverem devidamente validadas e documentadas.
+
+## 12. Registro de progresso
+
+Este documento deverá ser atualizado ao final de cada etapa aprovada.
+
+O registro deverá informar:
+
+- Etapa executada;
+- Arquivos criados;
+- Arquivos modificados;
+- Arquivos removidos;
+- Decisões técnicas;
+- Validações realizadas;
+- Pendências identificadas;
+- Próxima etapa.
+
+### Registro inicial
+
+Etapas 1 e 2 concluídas.
+
+Etapa 3 executada pelo desenvolvedor. A validação da execução do aplicativo após a limpeza ainda precisa ser confirmada.
+
+Próxima etapa: criação da estrutura de estilos.
+
+A implementação deverá ser iniciada somente após a análise do estado atual do projeto e a aprovação do desenvolvedor.

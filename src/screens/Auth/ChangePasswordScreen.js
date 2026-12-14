@@ -1,7 +1,7 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useHeaderHeight } from '@react-navigation/elements';
 import { useState } from 'react';
-import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
@@ -10,6 +10,7 @@ export default function ChangePasswordScreen({ navigation }) {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const headerHeight = useHeaderHeight();
 
   const handleChangePassword = async () => {
     if (!oldPassword || !newPassword || !confirmPassword) {
@@ -53,52 +54,54 @@ export default function ChangePasswordScreen({ navigation }) {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <MaterialCommunityIcons name="arrow-left" size={24} color="#000" />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Alterar Senha</Text>
-      </View>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={headerHeight}
+    >
+      <ScrollView contentContainerStyle={styles.formContainer} keyboardShouldPersistTaps="handled">
+        <View>
+          <Text style={styles.label}>Senha Atual</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Digite sua senha atual"
+            value={oldPassword}
+            onChangeText={setOldPassword}
+            secureTextEntry
+            placeholderTextColor="#999"
+          />
 
-      <View style={styles.formContainer}>
-        <Text style={styles.label}>Senha Atual</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Digite sua senha atual"
-          value={oldPassword}
-          onChangeText={setOldPassword}
-          secureTextEntry
-        />
+          <Text style={styles.label}>Nova Senha</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Digite a nova senha"
+            value={newPassword}
+            onChangeText={setNewPassword}
+            placeholderTextColor="#999"
+            secureTextEntry
+          />
 
-        <Text style={styles.label}>Nova Senha</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Digite a nova senha"
-          value={newPassword}
-          onChangeText={setNewPassword}
-          secureTextEntry
-        />
+          <Text style={styles.label}>Confirmar Nova Senha</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Confirme a nova senha"
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
+            placeholderTextColor="#999"
+            secureTextEntry
+          />
 
-        <Text style={styles.label}>Confirmar Nova Senha</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Confirme a nova senha"
-          value={confirmPassword}
-          onChangeText={setConfirmPassword}
-          secureTextEntry
-        />
-
-        <TouchableOpacity style={styles.button} onPress={handleChangePassword} disabled={loading}>
-          <Text style={styles.buttonText}>{loading ? "Salvando..." : "Atualizar Senha"}</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
+          <TouchableOpacity style={styles.button} onPress={handleChangePassword} disabled={loading}>
+            <Text style={styles.buttonText}>{loading ? "Salvando..." : "Atualizar Senha"}</Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
   header: { height: 90, paddingTop: 35, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFF', borderBottomWidth: 1, borderBottomColor: '#E0E0E0' },
   backButton: { marginRight: 15 },
   headerTitle: { fontSize: 20, fontWeight: 'bold', color: '#000' },

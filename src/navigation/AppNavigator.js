@@ -1,32 +1,29 @@
-import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-
-// Importações com os caminhos corretos que já corrigimos antes
-import HomeTab from '../screens/Tabs/HomeTab';
-import ExploreTab from '../screens/Tabs/ExploreTab';
+import ChangePasswordScreen from '../screens/Auth/ChangePasswordScreen';
+import ForgotPasswordScreen from '../screens/Auth/ForgotPasswordScreen';
+import LoginScreen from '../screens/Auth/LoginScreen';
+import RegisterScreen from '../screens/Auth/RegisterScreen';
+import CaseFormScreen from '../screens/Forms/CaseFormScreen';
+import FocusFormScreen from '../screens/Forms/FocusFormScreen';
+import PositiveCaseFormScreen from '../screens/Forms/PositiveCaseFormScreen';
+import NoticiaScreen from '../screens/Main/NoticiaScreen';
+import NoticiasScreen from '../screens/Main/NoticiasScreen';
 import PrevencaoScreen from '../screens/Main/PrevencaoScreen';
 import SintomasScreen from '../screens/Main/SintomasScreen';
-import LoginScreen from '../screens/Auth/LoginScreen';
-import CampanhaScreen from '../screens/Main/CampanhaScreen';
+import MainApp from './MainApp';
 
 const Stack = createStackNavigator();
   
 export function AppNavigator() {
   return (
-    // initialRouteName="Home" garante que essa seja a primeira tela a carregar
-    <Stack.Navigator initialRouteName="Explorar">
+    <Stack.Navigator initialRouteName="Login">
       
       <Stack.Screen 
-        name="Home" 
-        component={HomeTab} 
-        options={{ title: 'Início' }} // O título que aparece no topo da tela
+        name="MainApp"
+        component={MainApp} 
+        options={{ headerShown: false }}
       />
-      
-      <Stack.Screen 
-        name="Explorar" 
-        component={ExploreTab} 
-      />
-      
+
       <Stack.Screen 
         name="Prevencao" 
         component={PrevencaoScreen} 
@@ -42,13 +39,57 @@ export function AppNavigator() {
       <Stack.Screen 
         name="Login" 
         component={LoginScreen} 
-        options={{ title: 'Login' }} 
+        options={{ headerShown: false, title: 'Login' }}
       />
 
       <Stack.Screen 
-        name="Campanha" 
-        component={CampanhaScreen} 
-        options={{ title: 'Campanha' }} 
+        name="ForgotPassword" 
+        component={ForgotPasswordScreen} 
+        options={{ headerShown: false, title: 'Recuperar senha' }} 
+      />
+
+      <Stack.Screen 
+        name="Register" 
+        component={RegisterScreen} 
+        options={{ headerShown: false, title: 'Cadastro' }} 
+      />
+
+      <Stack.Screen 
+        name="Noticias" 
+        component={NoticiasScreen} 
+        options={{ title: 'Notícias' }} 
+      />
+
+      <Stack.Screen
+        name="Noticia"
+        component={NoticiaScreen}
+        options={{
+          title: 'Notícias',
+        }}
+      />
+
+      <Stack.Screen 
+        name="CaseForm" 
+        component={CaseFormScreen}
+        options={{ title: 'Formulário de Caso' }} 
+      />
+
+      <Stack.Screen 
+        name="PositiveCaseForm" 
+        component={PositiveCaseFormScreen}
+        options={{ title: 'Formulário de Caso Positivo' }}
+      />
+
+      <Stack.Screen 
+        name="FocusForm" 
+        component={FocusFormScreen}
+        options={{ title: 'Formulário de Foco' }}
+      />
+
+      <Stack.Screen 
+        name="ChangePassword" 
+        component={ChangePasswordScreen} 
+        options={{ title: 'Alterar Senha' }} 
       />
 
     </Stack.Navigator>
