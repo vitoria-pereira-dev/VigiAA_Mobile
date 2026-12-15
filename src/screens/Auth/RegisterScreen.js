@@ -139,7 +139,7 @@ export default function RegisterScreen({ navigation }) {
           </TouchableOpacity>
 
           <View style={layout.authFooter}>
-            <Text style={styles.footerText}>Já possui uma conta? </Text>
+            <Text style={texts.authPrompt}>Já possui uma conta? </Text>
             <TouchableOpacity onPress={() => navigation.goBack()}>
               <Text style={texts.authLink}>Faça login</Text>
             </TouchableOpacity>

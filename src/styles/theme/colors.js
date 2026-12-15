@@ -28,7 +28,6 @@ export const colors = {
   formDivider: '#F0F0F0',
   menuDivider: '#EEE',
   newsBorder: '#E5E5E5',
-  error: 'red',
   destructive: '#B42318',
   requiredMark: '#B42318',
   loginError: '#04183B',

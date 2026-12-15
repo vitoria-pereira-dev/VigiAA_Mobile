@@ -451,13 +451,15 @@ Esta etapa poderá modificar a aparência do aplicativo mediante aprovação.
 
 ### Etapa 10 — Validação final
 
-**Status: Pendente.**
+**Status: Auditoria e limpeza concluídas. Validação funcional parcial.**
+
+[Resultados e pendências da validação](STYLE_VALIDATION.md)
 
 - [ ] Revisar todos os arquivos modificados.
-- [ ] Verificar importações.
-- [ ] Verificar dependências circulares.
-- [ ] Verificar estilos duplicados.
-- [ ] Verificar estilos não utilizados.
+- [x] Verificar importações.
+- [x] Verificar dependências circulares.
+- [x] Verificar estilos duplicados.
+- [x] Verificar estilos não utilizados.
 - [ ] Validar as telas de autenticação.
 - [ ] Validar as telas de formulários.
 - [ ] Validar as telas principais.
@@ -465,9 +467,9 @@ Esta etapa poderá modificar a aparência do aplicativo mediante aprovação.
 - [ ] Validar os cabeçalhos.
 - [ ] Validar o comportamento do teclado.
 - [ ] Validar a rolagem dos formulários.
-- [ ] Executar os testes e verificações disponíveis.
-- [ ] Documentar eventuais limitações.
-- [ ] Atualizar a documentação do projeto.
+- [x] Executar os testes e verificações disponíveis.
+- [x] Documentar eventuais limitações.
+- [x] Atualizar a documentação do projeto.
 
 ## 11. Critérios de conclusão
 
@@ -602,3 +604,15 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - Base `0d2d253`. Alteradas as telas de Prevenção, Sintomas e Foco, seus estilos e o arquivo de estilos de Notícias. Atualizados os dois documentos da etapa. Nenhum arquivo criado ou removido no projeto.
 - Sintaxe e exportação Android verificadas. Os resultados de geometria, navegação, legibilidade e as limitações do emulador estão no [relatório do lote C](STYLE_STANDARDIZATION.md#resultado-do-lote-c).
 - Ainda faltam testes de fonte ampliada, anexos, paginação com vários resultados e revisão visual dos gráficos. Próxima etapa prevista — validação final.
+
+### Etapa 10 — Auditoria inicial (15/12/2026)
+
+- Criado [STYLE_VALIDATION.md](STYLE_VALIDATION.md) e atualizado o checklist. Nenhum arquivo de código alterado ou removido.
+- Sintaxe, grafo local, referências, duplicações, exportação Android e iOS e 12 cenários isolados de validação conferidos. Testes parciais de interface no Android.
+- A etapa permanece aberta para os testes funcionais e visuais identificados no relatório.
+
+### Etapa 10.2 — Limpeza final
+
+- Removidos 12 estilos, três constantes e três importações ociosas. Preservados os dois estilos do banner comentado. Compartilhados os textos auxiliares de autenticação e o espaçamento dos ícones de lista.
+- Alterados 17 arquivos em `src/` e atualizados os dois documentos da etapa. Nenhum arquivo de código criado ou excluído.
+- Auditoria estática e exportações Android e iOS concluídas. [Resultados após a limpeza](STYLE_VALIDATION.md#etapa-102--resultado-da-limpeza). A validação funcional complementar permanece em aberto.

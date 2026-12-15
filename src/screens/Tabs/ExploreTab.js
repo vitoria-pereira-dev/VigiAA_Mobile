@@ -6,8 +6,6 @@ import { layout, texts } from '../../styles/global';
 import styles, { BANNER_WIDTH } from '../../styles/screens/Tabs/ExploreTab.styles';
 import { colors } from '../../styles/theme';
 
-const LINK_COLOR = colors.newsAccent;
-
 export default function ExploreTab({ navigation }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0); // Estado para controlar as bolinhas
@@ -92,7 +90,7 @@ export default function ExploreTab({ navigation }) {
           onPress={() => navigation.navigate('Sintomas')}
         >
           <View style={styles.listLeft}>
-            <MaterialCommunityIcons name="thermometer" size={24} color={colors.textPrimary} style={styles.listIcon} />
+            <MaterialCommunityIcons name="thermometer" size={24} color={colors.textPrimary} style={layout.listIcon} />
             <View>
               <Text style={styles.listTitle}>Sintomas</Text>
               <Text style={texts.cardSubtitle}>Conheça os sinais</Text>
@@ -107,7 +105,7 @@ export default function ExploreTab({ navigation }) {
           onPress={() => navigation.navigate('Prevencao')}
         >
           <View style={styles.listLeft}>
-            <MaterialCommunityIcons name="shield-check-outline" size={24} color={colors.textPrimary} style={styles.listIcon} />
+            <MaterialCommunityIcons name="shield-check-outline" size={24} color={colors.textPrimary} style={layout.listIcon} />
             <View>
               <Text style={styles.listTitle}>Prevenção</Text>
               <Text style={texts.cardSubtitle}>Conheça as formas de evitar</Text>
@@ -122,7 +120,7 @@ export default function ExploreTab({ navigation }) {
           onPress={() => navigation.navigate('Noticias')}
         >
           <View style={styles.listLeft}>
-            <MaterialCommunityIcons name="bullhorn-outline" size={24} color={colors.textPrimary} style={styles.listIcon} />
+            <MaterialCommunityIcons name="bullhorn-outline" size={24} color={colors.textPrimary} style={layout.listIcon} />
             <View>
               <Text style={styles.listTitle}>Notícias</Text>
               <Text style={texts.cardSubtitle}>Fique por dentro das notícias e campanhas</Text>

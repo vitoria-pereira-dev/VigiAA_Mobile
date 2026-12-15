@@ -1,6 +1,5 @@
 export const typography = {
   size: {
-    diagram: 9,
     micro: 10,
     finePrint: 11,
     caption: 12,

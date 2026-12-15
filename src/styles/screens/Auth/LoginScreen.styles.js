@@ -49,8 +49,7 @@ export default StyleSheet.create({
   googleButtonText: { color: colors.black, marginLeft: spacing.md, fontWeight: typography.weight.medium },
   termsText: { textAlign: 'center', color: colors.textSecondary, fontSize: typography.size.caption, marginBottom: spacing.xl },
   termsEmphasis: { fontWeight: typography.weight.bold },
-  registerText: { color: colors.textSecondary },
-  
+
   // Modal Styles
   modalTitle: { fontSize: typography.size.sectionTitle, fontWeight: typography.weight.bold, marginBottom: spacing.md, color: colors.textPrimary },
   modalButtonPrimary: { backgroundColor: colors.primary, width: '100%', height: 45, borderRadius: borders.radius.sm, justifyContent: 'center', alignItems: 'center', marginBottom: spacing.md },

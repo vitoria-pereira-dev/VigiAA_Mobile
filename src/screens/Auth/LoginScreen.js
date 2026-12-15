@@ -319,7 +319,7 @@ export default function LoginScreen({ navigation }) {
           </Text>
 
           <View style={layout.authFooter}>
-            <Text style={styles.registerText}>Não possui uma conta? </Text>
+            <Text style={texts.authPrompt}>Não possui uma conta? </Text>
             <TouchableOpacity onPress={() => navigation.navigate('Register')}>
               <Text style={texts.authLink}>Crie sua conta aqui</Text>
             </TouchableOpacity>

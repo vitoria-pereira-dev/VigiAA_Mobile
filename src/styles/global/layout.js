@@ -42,6 +42,9 @@ export const layout = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.mutedBackground,
   },
+  listIcon: {
+    marginRight: spacing.lg,
+  },
   tabContent: {
     padding: spacing.lg,
     paddingBottom: spacing.tabBottom,

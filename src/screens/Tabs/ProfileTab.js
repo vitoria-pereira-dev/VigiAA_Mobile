@@ -253,18 +253,18 @@ export default function ProfileTab({ navigation }) {
           <View style={styles.menuContainer}>
             {userData.tem_senha !== false && (
               <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('ChangePassword')}>
-                <MaterialCommunityIcons name="key-outline" size={22} color={colors.textPrimary} style={styles.menuIcon} />
+                <MaterialCommunityIcons name="key-outline" size={22} color={colors.textPrimary} style={layout.listIcon} />
                 <Text style={styles.menuText}>Redefinir senha</Text>
               </TouchableOpacity>
             )}
 
             <TouchableOpacity style={styles.menuItem} onPress={handleLogout}>
-              <MaterialCommunityIcons name="logout" size={22} color={colors.textPrimary} style={styles.menuIcon} />
+              <MaterialCommunityIcons name="logout" size={22} color={colors.textPrimary} style={layout.listIcon} />
               <Text style={styles.menuText}>Sair da conta</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={[styles.menuItem, styles.deleteAccountItem]} onPress={handleDeleteAccount}>
-              <MaterialCommunityIcons name="delete-forever-outline" size={24} color={colors.destructive} style={styles.menuIcon} />
+              <MaterialCommunityIcons name="delete-forever-outline" size={24} color={colors.destructive} style={layout.listIcon} />
               <Text style={[styles.menuText, styles.deleteAccountText]}>Excluir conta</Text>
             </TouchableOpacity>
           </View>

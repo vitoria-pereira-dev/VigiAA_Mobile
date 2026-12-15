@@ -1,6 +1,4 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Image, ScrollView, Text, View } from 'react-native';
 import { layout } from '../../styles/global';
 import styles from '../../styles/screens/Main/SintomasScreen.styles';
 

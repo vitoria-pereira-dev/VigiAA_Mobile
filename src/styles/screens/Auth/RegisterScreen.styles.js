@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, spacing } from '../../theme';
+import { spacing } from '../../theme';
 
 export default StyleSheet.create({
   formContainer: {
@@ -10,5 +10,4 @@ export default StyleSheet.create({
     marginTop: spacing.md,
     marginBottom: spacing.xl,
   },
-  footerText: { color: colors.textSecondary },
 });

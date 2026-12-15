@@ -20,6 +20,5 @@ export default StyleSheet.create({
 
   menuContainer: { borderTopWidth: borders.width.thin, borderTopColor: colors.menuDivider, marginTop: spacing.md },
   menuItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.comfortable, paddingHorizontal: spacing.xl, borderBottomWidth: borders.width.thin, borderBottomColor: colors.menuDivider },
-  menuIcon: { marginRight: spacing.lg },
   menuText: { flex: 1, fontSize: typography.size.bodyLarge, fontWeight: typography.weight.semibold, color: colors.black },
 });

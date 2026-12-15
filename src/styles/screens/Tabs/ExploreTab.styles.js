@@ -83,6 +83,5 @@ export default StyleSheet.create({
     borderBottomColor: colors.formDivider,
   },
   listLeft: { flexDirection: 'row', alignItems: 'center' },
-  listIcon: { marginRight: spacing.lg },
   listTitle: { fontSize: typography.size.bodyLarge, fontWeight: typography.weight.bold, color: colors.black },
 });

@@ -224,6 +224,4 @@ export default StyleSheet.create({
   closeButton: { position: 'absolute', top: 12, right: 12, zIndex: 1, padding: 6 },
   modalImage: { width: 100, height: 100, marginBottom: spacing.lg, objectFit: 'contain' },
   modalTitle: { fontSize: typography.size.sectionTitle, fontWeight: typography.weight.bold, marginBottom: spacing.md, color: colors.textPrimary, textAlign: 'center' },
-  modalButtonSecondary: { backgroundColor: colors.primary, width: '100%', height: 45, borderRadius: borders.radius.sm, justifyContent: 'center', alignItems: 'center' },
-  modalButtonSecondaryText: { color: colors.black, fontWeight: typography.weight.bold, fontSize: typography.size.bodyLarge }
 });

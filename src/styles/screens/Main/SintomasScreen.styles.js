@@ -2,16 +2,6 @@ import { StyleSheet } from 'react-native';
 import { borders, colors, spacing, typography } from '../../theme';
 
 export default StyleSheet.create({
-  header: {
-    height: 90,
-    paddingTop: spacing.headerTop, // Espaço para a barra de status do celular
-    paddingHorizontal: spacing.xl,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  backButton: { marginRight: spacing.lg },
-  headerTitle: { fontSize: typography.size.header, fontWeight: typography.weight.bold, color: colors.black },
-
   scrollContent: { padding: spacing.lg, paddingBottom: 50 },
 
   infoBox: {

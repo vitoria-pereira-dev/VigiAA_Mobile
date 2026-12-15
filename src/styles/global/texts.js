@@ -19,6 +19,9 @@ export const texts = StyleSheet.create({
     marginBottom: spacing.xl,
     lineHeight: typography.lineHeight.body,
   },
+  authPrompt: {
+    color: colors.textSecondary,
+  },
   authLink: {
     color: colors.link,
     fontWeight: typography.weight.bold,
