@@ -534,3 +534,10 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - Preservados para revisão os estilos sem uso local `modalButtonSecondary` e `modalButtonSecondaryText` em Prevenção e `header`, `backButton` e `headerTitle` em Sintomas.
 - Sintaxe, referências e exportação Android verificadas. Validação visual e funcional pendente.
 - Próxima categoria prevista — Tabs.
+
+### Etapa 5 — Tabs (15/12/2026)
+
+- Extraídos os estilos de `ExploreTab` (21), `HomeTab` (19), `NewTab` (10) e `ProfileTab` (19) de `src/screens/Tabs/` para os arquivos correspondentes em `src/styles/screens/Tabs/`. Nenhum arquivo removido.
+- O carrossel compartilha a largura calculada com o indicador de página. As configurações dos gráficos foram separadas em objetos JavaScript. A opacidade condicional continua no perfil. Removida a referência a `styles.scrollContent`, que já era indefinida.
+- Sintaxe, referências e exportação Android verificadas. No emulador, a navegação entre as quatro abas foi confirmada por textos da interface, com retorno a Explorar. Ainda faltam comparação visual, interação com gráficos e carrossel e teste de edição com teclado.
+- Próxima parte da Etapa 5 — navegação.

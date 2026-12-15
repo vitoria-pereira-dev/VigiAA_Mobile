@@ -5,7 +5,8 @@ import * as FileSystem from 'expo-file-system/legacy';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import styles from '../../styles/screens/Tabs/ProfileTab.styles';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
@@ -226,7 +227,7 @@ export default function ProfileTab({ navigation }) {
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={headerHeight}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scrollContent}>
+      <ScrollView keyboardShouldPersistTaps="handled">
         <View>
           {/* Área do Avatar com Câmera */}
           <View style={styles.headerProfile}>
@@ -260,9 +261,9 @@ export default function ProfileTab({ navigation }) {
               <Text style={styles.menuText}>Sair da conta</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={[styles.menuItem, { borderBottomWidth: 0 }]} onPress={handleDeleteAccount}>
+            <TouchableOpacity style={[styles.menuItem, styles.deleteAccountItem]} onPress={handleDeleteAccount}>
               <MaterialCommunityIcons name="delete-forever-outline" size={24} color="#D9534F" style={styles.menuIcon} />
-              <Text style={[styles.menuText, { color: '#D9534F', fontWeight: 'bold' }]}>Excluir conta</Text>
+              <Text style={[styles.menuText, styles.deleteAccountText]}>Excluir conta</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -270,25 +271,3 @@ export default function ProfileTab({ navigation }) {
     </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFF' },
-  headerProfile: { alignItems: 'center', paddingTop: 30, paddingBottom: 20 },
-  avatarContainer: { width: 110, height: 110, borderRadius: 55, backgroundColor: '#E0E0E0', justifyContent: 'center', alignItems: 'center' },
-  avatar: { width: 110, height: 110, borderRadius: 55 },
-  cameraBadge: { position: 'absolute', bottom: 0, right: 0, backgroundColor: '#3AC0ED', width: 36, height: 36, borderRadius: 18, justifyContent: 'center', alignItems: 'center', borderWidth: 3, borderColor: '#FFF' },
-
-  fieldsSection: { paddingHorizontal: 15, marginBottom: 20 },
-  fieldContainer: { flexDirection: 'row', alignItems: 'center', height: 55, borderBottomWidth: 1, borderBottomColor: '#EEE' },
-  fieldLabel: { width: 90, fontSize: 14, fontWeight: 'bold', color: '#333' },
-  fieldInput: { flex: 1, fontSize: 15, color: '#000', paddingVertical: 5 },
-  fieldInputEditing: { borderBottomWidth: 1, borderBottomColor: '#3AC0ED' },
-  actionIcons: { width: 60, alignItems: 'flex-end', justifyContent: 'center' },
-  editingIcons: { flexDirection: 'row', gap: 10 },
-  iconBtn: { padding: 5 },
-  
-  menuContainer: { borderTopWidth: 1, borderTopColor: '#EEE', marginTop: 10 },
-  menuItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 18, paddingHorizontal: 20, borderBottomWidth: 1, borderBottomColor: '#EEE' },
-  menuIcon: { marginRight: 15 },
-  menuText: { flex: 1, fontSize: 16, fontWeight: '600', color: '#000' },
-});
