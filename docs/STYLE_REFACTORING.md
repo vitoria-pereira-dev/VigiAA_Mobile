@@ -387,17 +387,19 @@ A extração deverá ocorrer de maneira incremental, preferencialmente por categ
 
 ### Etapa 6 — Mapeamento dos padrões visuais
 
-**Status: Pendente.**
+**Status: Concluída.**
 
-- [ ] Identificar cores recorrentes.
-- [ ] Identificar tamanhos e pesos de fontes.
-- [ ] Identificar espaçamentos recorrentes.
-- [ ] Identificar bordas e arredondamentos.
-- [ ] Identificar padrões de layout.
-- [ ] Identificar padrões de botões.
-- [ ] Identificar padrões de formulários.
-- [ ] Identificar inconsistências visuais.
-- [ ] Documentar os resultados do levantamento.
+[Consultar o mapeamento dos padrões visuais](STYLE_MAPPING.md)
+
+- [x] Identificar cores recorrentes.
+- [x] Identificar tamanhos e pesos de fontes.
+- [x] Identificar espaçamentos recorrentes.
+- [x] Identificar bordas e arredondamentos.
+- [x] Identificar padrões de layout.
+- [x] Identificar padrões de botões.
+- [x] Identificar padrões de formulários.
+- [x] Identificar inconsistências visuais.
+- [x] Documentar os resultados do levantamento.
 
 Não alterar a aparência nesta etapa.
 
@@ -548,3 +550,10 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - Mantidos o cálculo dos espaçamentos com `insets.bottom` e os componentes de navegação. `AppNavigator.js` contém apenas rotas, títulos e visibilidade de cabeçalhos, sem estilos próprios a extrair.
 - Confirmada a equivalência das opções da barra para margens inferiores de 0, 1, 16, 24, 34 e 48. Exportação Android concluída. No emulador, as posições do título e das abas coincidiram antes e depois. A seleção passou de Perfil para Início, Novo, Explorar e voltou a Perfil.
 - Extração concluída nas 15 telas e na navegação. Ainda faltam testes visuais e funcionais individuais, incluindo teclado e rolagem dos formulários. Próxima etapa prevista — mapeamento dos padrões visuais.
+
+### Etapa 6 — Mapeamento dos padrões visuais (15/12/2026)
+
+- Criado [STYLE_MAPPING.md](STYLE_MAPPING.md) e atualizado este registro. Nenhum arquivo removido. O código do aplicativo permaneceu intacto.
+- Análise estática de 16 arquivos e seus consumidores no commit `a6be669`. Foram encontrados 284 estilos, 272 com referência e 38 grupos de definições idênticas.
+- Os 12 estilos sem referência permanecem para revisão. A validação individual das telas da Etapa 5 continua pendente.
+- Próxima etapa prevista — implementação do Theme.
