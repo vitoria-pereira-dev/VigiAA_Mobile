@@ -101,3 +101,92 @@ Esse documento contém o contexto, as decisões arquiteturais, as etapas de impl
 - Seja objetivo e tecnicamente preciso.
 - Informe riscos, limitações e inconsistências identificadas.
 - Não presuma informações que possam ser verificadas diretamente nos arquivos do projeto.
+
+## 9. Convenções de commits
+
+O projeto adota uma convenção de mensagens de commit inspirada no Gitmoji, utilizando emojis semânticos acompanhados de títulos descritivos em português brasileiro.
+
+### 9.1. Formato
+
+Todas as mensagens de commit devem seguir o formato:
+
+`<emoji> <título descritivo>`
+
+### 9.2. Padronização dos títulos
+
+- Utilize apenas um emoji no início do título.
+- Selecione o emoji de acordo com a finalidade principal das alterações.
+- Escreva os títulos em português brasileiro.
+- Inicie o título com um verbo de ação no presente do indicativo, como Adiciona, Corrige, Refatora, Atualiza, Remove ou Implementa.
+- Utilize títulos objetivos, concisos e específicos.
+- Evite descrições genéricas, como "Atualizações", "Ajustes gerais" ou "Correções diversas".
+- Não utilize ponto final no título.
+- Não utilize prefixos do Conventional Commits, como `feat:`, `fix:` ou `refactor:`.
+- Quando necessário, utilize o corpo do commit para detalhar alterações mais extensas.
+
+### 9.3. Emojis e suas finalidades
+
+| Emoji | Finalidade |
+| --- | --- |
+| 🎉 | Inicialização de um projeto |
+| ✨ | Adição de novas funcionalidades |
+| 🐛 | Correção de bugs |
+| ♻️ | Refatoração de código sem alteração intencional de comportamento |
+| 🎨 | Melhorias visuais ou de interface |
+| 🚚 | Movimentação ou renomeação de arquivos e diretórios |
+| 🔥 | Remoção de código ou arquivos |
+| 📝 | Criação ou atualização de documentação |
+| 🔧 | Alteração de arquivos de configuração |
+| 🔨 | Criação ou atualização de scripts |
+| ⚡ | Melhorias de desempenho |
+| ⬆️ | Atualização de dependências |
+| ⬇️ | Rebaixamento de versões de dependências |
+| ➕ | Adição de dependências |
+| ➖ | Remoção de dependências |
+| ✅ | Criação ou atualização de testes |
+| 🔒 | Correções ou melhorias de segurança |
+| ♿ | Melhorias de acessibilidade |
+| 🚑 | Correções críticas |
+| 🚀 | Publicação ou disponibilização de uma versão |
+| 🔖 | Criação de versões ou tags de lançamento |
+
+### 9.4. Exemplos de mensagens
+
+- ♻️ Refatora a estrutura de estilos das telas de autenticação
+- ♻️ Refatora a estrutura de estilos das telas de formulários
+- ♻️ Centraliza as constantes da identidade visual
+- ♻️ Consolida os estilos globais reutilizáveis
+- 🎨 Padroniza a identidade visual do aplicativo
+- 🐛 Corrige o comportamento do teclado nas telas de cadastro
+- ✨ Implementa a recuperação de senha
+- 📝 Atualiza a documentação da refatoração de estilos
+- 🔥 Remove arquivos não utilizados do template Expo
+- 🔨 Melhora o script de inicialização do ambiente de desenvolvimento
+- 🔧 Atualiza as configurações do Expo
+- ♿ Melhora a acessibilidade dos campos de formulário
+
+### 9.5. Organização dos commits
+
+- Priorize commits pequenos, coesos e com responsabilidades bem definidas.
+- Evite agrupar alterações não relacionadas em um mesmo commit.
+- Separe refatorações, correções de bugs, novas funcionalidades e melhorias visuais sempre que possível.
+- Atualizações de documentação diretamente relacionadas a uma alteração podem integrar o mesmo commit.
+- Quando um commit envolver diferentes tipos de alterações relacionadas, utilize o emoji correspondente à sua finalidade principal.
+- Analise as alterações efetivamente realizadas antes de sugerir uma mensagem de commit.
+- Não inclua no título funcionalidades ou alterações que não tenham sido implementadas.
+
+### 9.6. Procedimentos de versionamento
+
+Ao concluir uma etapa ou atividade:
+
+1. Revise as alterações realizadas.
+2. Identifique os arquivos adicionados, modificados, renomeados ou removidos.
+3. Informe as validações executadas e eventuais pendências.
+4. Sugira uma mensagem de commit seguindo as convenções deste documento.
+5. Aguarde autorização explícita antes de executar operações de versionamento.
+
+Não execute comandos de commit, push, merge, rebase, reset ou outras operações que modifiquem o histórico ou o estado do repositório sem autorização explícita.
+
+Não inclua automaticamente alterações realizadas pelo desenvolvedor que estejam fora do escopo da atividade atual.
+
+A decisão final sobre a criação, organização e publicação dos commits pertence ao desenvolvedor.
