@@ -2,6 +2,7 @@ import { useHeaderHeight } from '@react-navigation/elements';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
+import { buttons, layout, texts } from '../../styles/global';
 import styles from '../../styles/screens/Auth/ForgotPasswordScreen.styles';
 import { colors } from '../../styles/theme';
 
@@ -44,18 +45,18 @@ export default function ForgotPasswordScreen({ navigation }) {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={layout.screen}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={headerHeight}  
     >
-      <LinearGradient colors={[colors.primary, colors.gradientEnd]} style={styles.headerGradient}>
-        <Image source={require('../../../assets/images/logo-sem-fundo.png')} style={styles.logo} />
-        <Text style={styles.title}>VigiAA</Text>
-        <Text style={styles.subtitle}>Recuperar Senha</Text>
+      <LinearGradient colors={[colors.primary, colors.gradientEnd]} style={layout.authHeader}>
+        <Image source={require('../../../assets/images/logo-sem-fundo.png')} style={layout.authLogo} />
+        <Text style={texts.authTitle}>VigiAA</Text>
+        <Text style={texts.authSubtitle}>Recuperar Senha</Text>
       </LinearGradient>
 
       <ScrollView contentContainerStyle={styles.formContainer} keyboardShouldPersistTaps="handled">
-        <Text style={styles.instructionText}>
+        <Text style={texts.centeredMessage}>
           Insira o e-mail associado à sua conta para receber as instruções de redefinição de senha.
         </Text>
 
@@ -70,11 +71,11 @@ export default function ForgotPasswordScreen({ navigation }) {
         />
 
         <TouchableOpacity style={styles.button} onPress={handlePasswordReset} disabled={loading}>
-          <Text style={styles.buttonText}>{loading ? "Enviando..." : "Enviar Instruções"}</Text>
+          <Text style={buttons.authText}>{loading ? "Enviando..." : "Enviar Instruções"}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backLinkContainer}>
-          <Text style={styles.backLinkText}>Voltar para o Login</Text>
+          <Text style={texts.authLink}>Voltar para o Login</Text>
         </TouchableOpacity>
       </ScrollView>
     </KeyboardAvoidingView>

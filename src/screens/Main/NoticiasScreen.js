@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Image } from 'expo-image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { layout, texts } from '../../styles/global';
 import styles from '../../styles/screens/Main/NoticiasScreen.styles';
 import { colors } from '../../styles/theme';
 
@@ -145,7 +146,7 @@ export default function NoticiasScreen({ navigation }) {
       {/* PÁGINA ANTERIOR */}
       <TouchableOpacity
         style={[
-          styles.paginationArrow,
+          styles.paginationButton,
           currentPage === 1 && styles.paginationDisabled,
         ]}
         onPress={() => handlePageChange(currentPage - 1)}
@@ -166,7 +167,7 @@ export default function NoticiasScreen({ navigation }) {
             <TouchableOpacity
               key={page}
               style={[
-                styles.paginationNumber,
+                styles.paginationButton,
                 currentPage === page && styles.paginationActive,
               ]}
               onPress={() => handlePageChange(page)}
@@ -188,7 +189,7 @@ export default function NoticiasScreen({ navigation }) {
       {/* PRÓXIMA PÁGINA */}
       <TouchableOpacity
         style={[
-          styles.paginationArrow,
+          styles.paginationButton,
           currentPage === totalPages && styles.paginationDisabled,
         ]}
         onPress={() => handlePageChange(currentPage + 1)}
@@ -208,7 +209,7 @@ export default function NoticiasScreen({ navigation }) {
   return (
     <ScrollView
       ref={scrollRef}
-      style={styles.container}
+      style={layout.screen}
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
       refreshControl={
@@ -236,7 +237,7 @@ export default function NoticiasScreen({ navigation }) {
             color={colors.textHint}
           />
 
-          <Text style={styles.messageText}>
+          <Text style={texts.newsMessage}>
             Não foi possível carregar as notícias.
           </Text>
 
@@ -260,7 +261,7 @@ export default function NoticiasScreen({ navigation }) {
             color={colors.textHint}
           />
 
-          <Text style={styles.messageText}>
+          <Text style={texts.newsMessage}>
             Nenhuma notícia disponível no momento.
           </Text>
         </View>

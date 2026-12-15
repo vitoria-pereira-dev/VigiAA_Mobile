@@ -6,6 +6,7 @@ import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { layout } from '../../styles/global';
 import styles from '../../styles/screens/Tabs/ProfileTab.styles';
 import { colors } from '../../styles/theme';
 
@@ -227,7 +228,7 @@ export default function ProfileTab({ navigation }) {
   }
 
   return (
-    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={headerHeight}>
+    <KeyboardAvoidingView style={layout.screen} behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={headerHeight}>
       <ScrollView keyboardShouldPersistTaps="handled">
         <View>
           {/* Área do Avatar com Câmera */}

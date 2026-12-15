@@ -5,6 +5,7 @@ import { useHeaderHeight } from '@react-navigation/elements';
 import * as Location from 'expo-location';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { buttons, forms, layout } from '../../styles/global';
 import styles from '../../styles/screens/Forms/CaseFormScreen.styles';
 import neighborhoodsByCity from '../../../assets/data/bairrosPorCidade.json';
 import { colors } from '../../styles/theme';
@@ -305,33 +306,33 @@ export default function CaseFormScreen({ navigation }) {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={layout.mutedScreen}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={headerHeight}
     >
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={forms.scrollContent}
         keyboardShouldPersistTaps="handled"
       >
-        <TouchableOpacity style={styles.gpsButton} onPress={handleGPS}>
-          <MaterialCommunityIcons name="map-marker" size={18} color={colors.white} style={styles.gpsIcon} />
-          <Text style={styles.gpsButtonText}>Capturar localização pelo GPS</Text>
+        <TouchableOpacity style={buttons.location} onPress={handleGPS}>
+          <MaterialCommunityIcons name="map-marker" size={18} color={colors.white} style={buttons.locationIcon} />
+          <Text style={buttons.locationText}>Capturar localização pelo GPS</Text>
         </TouchableOpacity>
 
-        <Text style={styles.mandatoryText}>Campos marcados com <Text style={styles.requiredMark}>*</Text> são obrigatórios</Text>
+        <Text style={forms.requiredNotice}>Campos marcados com <Text style={forms.requiredMark}>*</Text> são obrigatórios</Text>
 
-        <View style={styles.formContainer}>
-          <View style={styles.formRow}>
+        <View style={forms.rows}>
+          <View style={forms.row}>
             <Text style={styles.label}>
-              Data da notificação<Text style={styles.requiredMark}>*</Text>
+              Data da notificação<Text style={forms.requiredMark}>*</Text>
             </Text>
-            <TextInput style={styles.input} placeholder="DD/MM/AAAA" placeholderTextColor={colors.textHint} value={dataNotificacao} onChangeText={(text) => setDataNotificacao(formatData(text))} keyboardType="numeric" />
+            <TextInput style={forms.rowInput} placeholder="DD/MM/AAAA" placeholderTextColor={colors.textHint} value={dataNotificacao} onChangeText={(text) => setDataNotificacao(formatData(text))} keyboardType="numeric" />
           </View>
 
-          <View style={styles.formRow}>
-            <Text style={styles.label}>CEP<Text style={styles.requiredMark}>*</Text></Text>
+          <View style={forms.row}>
+            <Text style={styles.label}>CEP<Text style={forms.requiredMark}>*</Text></Text>
             <TextInput
-              style={styles.input}
+              style={forms.rowInput}
               placeholder="00000-000"
               placeholderTextColor={colors.textHint}
               value={cep}
@@ -339,13 +340,13 @@ export default function CaseFormScreen({ navigation }) {
               keyboardType="numeric"
               maxLength={9}
             />
-            {carregandoCep && <ActivityIndicator size="small" color={colors.primary} style={styles.cepIndicator} />}
+            {carregandoCep && <ActivityIndicator size="small" color={colors.primary} style={forms.cepIndicator} />}
           </View>
 
           {/* Select de Município (Santa Catarina) */}
-          <View style={styles.formRow}>
-            <Text style={styles.label}>MUNICÍPIO<Text style={styles.requiredMark}>*</Text></Text>
-            <View style={styles.pickerContainer}>
+          <View style={forms.row}>
+            <Text style={styles.label}>MUNICÍPIO<Text style={forms.requiredMark}>*</Text></Text>
+            <View style={forms.pickerContainer}>
               <Picker
                 selectedValue={municipio}
                 onValueChange={(itemValue) => {
@@ -364,13 +365,13 @@ export default function CaseFormScreen({ navigation }) {
           </View>
 
           {/* Campo Bairro: Select se a cidade estiver no JSON, ou Input direto caso contrário */}
-          <View style={styles.formRow}>
-            <Text style={styles.label}>BAIRRO<Text style={styles.requiredMark}>*</Text></Text>
+          <View style={forms.row}>
+            <Text style={styles.label}>BAIRRO<Text style={forms.requiredMark}>*</Text></Text>
             {!municipio || cidadeNoJson ? (
-              <View style={styles.bairroWrapper}>
-                <View style={styles.pickerContainer}>
+              <View style={forms.neighborhoodWrapper}>
+                <View style={forms.pickerContainer}>
                   <Picker
-                    style={styles.pickerElement}
+                    style={forms.picker}
                     selectedValue={outroBairroAtivo ? '__OUTRO__' : bairro}
                     enabled={Boolean(municipio)}
                     onValueChange={(itemValue) => {
@@ -398,7 +399,7 @@ export default function CaseFormScreen({ navigation }) {
 
                 {outroBairroAtivo && (
                   <TextInput
-                    style={styles.customBairroInput}
+                    style={forms.customNeighborhoodInput}
                     placeholder="Digite o nome do bairro"
                     placeholderTextColor={colors.textHint}
                     value={bairro}
@@ -409,7 +410,7 @@ export default function CaseFormScreen({ navigation }) {
               </View>
             ) : (
               <TextInput
-                style={styles.input}
+                style={forms.rowInput}
                 placeholder="Digite o nome do bairro"
                 placeholderTextColor={colors.textHint}
                 value={bairro}
@@ -418,23 +419,23 @@ export default function CaseFormScreen({ navigation }) {
             )}
           </View>
 
-          <View style={styles.formRow}>
-            <Text style={styles.label}>RUA<Text style={styles.requiredMark}>*</Text></Text>
-            <TextInput style={styles.input} placeholder="Digite o nome da rua" placeholderTextColor={colors.textHint} value={rua} onChangeText={setRua} />
+          <View style={forms.row}>
+            <Text style={styles.label}>RUA<Text style={forms.requiredMark}>*</Text></Text>
+            <TextInput style={forms.rowInput} placeholder="Digite o nome da rua" placeholderTextColor={colors.textHint} value={rua} onChangeText={setRua} />
           </View>
 
-          <View style={styles.formRow}>
-            <Text style={styles.label}>NÚMERO<Text style={styles.requiredMark}>*</Text></Text>
-            <TextInput style={styles.input} placeholder="Digite o número" placeholderTextColor={colors.textHint} value={numero} onChangeText={setNumero} keyboardType="numeric" />
+          <View style={forms.row}>
+            <Text style={styles.label}>NÚMERO<Text style={forms.requiredMark}>*</Text></Text>
+            <TextInput style={forms.rowInput} placeholder="Digite o número" placeholderTextColor={colors.textHint} value={numero} onChangeText={setNumero} keyboardType="numeric" />
           </View>
 
-          <View style={styles.formRow}>
-            <Text style={styles.label}>Data de nascimento<Text style={styles.requiredMark}>*</Text></Text>
-            <TextInput style={styles.input} placeholder="DD/MM/AAAA" placeholderTextColor={colors.textHint} value={dataNascimento} onChangeText={(text) => setDataNascimento(formatData(text))} keyboardType="numeric" />
+          <View style={forms.row}>
+            <Text style={styles.label}>Data de nascimento<Text style={forms.requiredMark}>*</Text></Text>
+            <TextInput style={forms.rowInput} placeholder="DD/MM/AAAA" placeholderTextColor={colors.textHint} value={dataNascimento} onChangeText={(text) => setDataNascimento(formatData(text))} keyboardType="numeric" />
           </View>
 
-          <View style={styles.formRow}>
-            <Text style={styles.label}>Teste positivo<Text style={styles.requiredMark}>*</Text></Text>
+          <View style={forms.row}>
+            <Text style={styles.label}>Teste positivo<Text style={forms.requiredMark}>*</Text></Text>
             <View style={styles.radioGroup}>
 
               <TouchableOpacity style={styles.radioOption} onPress={() => setTestePositivo(true)}>
@@ -467,8 +468,8 @@ export default function CaseFormScreen({ navigation }) {
           </View>
         </View>
 
-        <TouchableOpacity style={styles.submitButton} onPress={handleSubmit} disabled={loading}>
-          <Text style={styles.submitButtonText}>
+        <TouchableOpacity style={buttons.submitForm} onPress={handleSubmit} disabled={loading}>
+          <Text style={buttons.primaryText}>
             {loading ? "CADASTRANDO..." : "CADASTRAR"}
           </Text>
         </TouchableOpacity>

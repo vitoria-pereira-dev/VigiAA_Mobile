@@ -219,12 +219,9 @@ export default StyleSheet.create({
   },
 
   // Modal Styles
-  modalOverlay: { flex: 1, backgroundColor: colors.overlay, justifyContent: 'center', alignItems: 'center' },
-  modalContent: { width: '85%', backgroundColor: colors.white, borderRadius: borders.radius.lg, padding: spacing.xxl, alignItems: 'center', elevation: 5 },
   closeButton: { position: 'absolute', top: 12, right: 12, zIndex: 1, padding: 6 },
   modalImage: { width: 100, height: 100, marginBottom: spacing.lg, objectFit: 'contain' },
   modalTitle: { fontSize: typography.size.sectionTitle, fontWeight: typography.weight.bold, marginBottom: spacing.md, color: colors.textPrimary, textAlign: 'center' },
-  modalText: { fontSize: typography.size.body, color: colors.textSecondary, textAlign: 'center', marginBottom: spacing.xl, lineHeight: typography.lineHeight.body },
   modalButtonSecondary: { backgroundColor: colors.primary, width: '100%', height: 45, borderRadius: borders.radius.sm, justifyContent: 'center', alignItems: 'center' },
   modalButtonSecondaryText: { color: colors.black, fontWeight: typography.weight.bold, fontSize: typography.size.bodyLarge }
 });

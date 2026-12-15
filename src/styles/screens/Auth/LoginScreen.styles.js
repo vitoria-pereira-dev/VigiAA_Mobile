@@ -2,7 +2,6 @@ import { StyleSheet } from 'react-native';
 import { borders, colors, spacing, typography } from '../../theme';
 
 export default StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.white },
   headerGradient: {
     flex: 0.65,
     borderBottomLeftRadius: borders.radius.header,
@@ -33,7 +32,6 @@ export default StyleSheet.create({
     alignItems: 'center',
     marginTop: spacing.md,
   },
-  loginButtonText: { color: colors.white, fontWeight: typography.weight.bold, fontSize: typography.size.bodyLarge },
   errorText: { color: colors.error, marginTop: spacing.md, fontSize: typography.size.caption },
   footer: { flex: 0.35, padding: spacing.section, justifyContent: 'center', backgroundColor: colors.white },
   forgotPassword: { color: colors.link, textAlign: 'center', fontWeight: typography.weight.bold, marginBottom: spacing.xl },
@@ -54,15 +52,10 @@ export default StyleSheet.create({
   googleButtonText: { color: colors.black, marginLeft: spacing.md, fontWeight: typography.weight.medium },
   termsText: { textAlign: 'center', color: colors.textHint, fontSize: typography.size.finePrint, marginBottom: spacing.xl },
   termsEmphasis: { fontWeight: typography.weight.bold },
-  registerContainer: { flexDirection: 'row', justifyContent: 'center' },
   registerText: { color: colors.textHint },
-  registerLink: { color: colors.link, fontWeight: typography.weight.bold },
   
   // Modal Styles
-  modalOverlay: { flex: 1, backgroundColor: colors.overlay, justifyContent: 'center', alignItems: 'center' },
-  modalContent: { width: '85%', backgroundColor: colors.white, borderRadius: borders.radius.lg, padding: spacing.xxl, alignItems: 'center', elevation: 5 },
   modalTitle: { fontSize: typography.size.sectionTitle, fontWeight: typography.weight.bold, marginBottom: spacing.md, color: colors.textPrimary },
-  modalText: { fontSize: typography.size.body, color: colors.textSecondary, textAlign: 'center', marginBottom: spacing.xl, lineHeight: typography.lineHeight.body },
   modalButtonPrimary: { backgroundColor: colors.primary, width: '100%', height: 45, borderRadius: borders.radius.sm, justifyContent: 'center', alignItems: 'center', marginBottom: spacing.md },
   modalButtonPrimaryText: { fontWeight: typography.weight.bold, color: colors.black },
   modalButtonSecondary: { width: '100%', height: 45, justifyContent: 'center', alignItems: 'center' },

@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { buttons, forms } from '../../styles/global';
 import styles from '../../styles/screens/Auth/ChangePasswordScreen.styles';
 import { colors } from '../../styles/theme';
 
@@ -61,11 +62,11 @@ export default function ChangePasswordScreen({ navigation }) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={headerHeight}
     >
-      <ScrollView contentContainerStyle={styles.formContainer} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={forms.stackedFields} keyboardShouldPersistTaps="handled">
         <View>
-          <Text style={styles.label}>Senha Atual</Text>
+          <Text style={forms.label}>Senha Atual</Text>
           <TextInput
-            style={styles.input}
+            style={forms.outlinedInput}
             placeholder="Digite sua senha atual"
             value={oldPassword}
             onChangeText={setOldPassword}
@@ -73,9 +74,9 @@ export default function ChangePasswordScreen({ navigation }) {
             placeholderTextColor={colors.textHint}
           />
 
-          <Text style={styles.label}>Nova Senha</Text>
+          <Text style={forms.label}>Nova Senha</Text>
           <TextInput
-            style={styles.input}
+            style={forms.outlinedInput}
             placeholder="Digite a nova senha"
             value={newPassword}
             onChangeText={setNewPassword}
@@ -83,9 +84,9 @@ export default function ChangePasswordScreen({ navigation }) {
             secureTextEntry
           />
 
-          <Text style={styles.label}>Confirmar Nova Senha</Text>
+          <Text style={forms.label}>Confirmar Nova Senha</Text>
           <TextInput
-            style={styles.input}
+            style={forms.outlinedInput}
             placeholder="Confirme a nova senha"
             value={confirmPassword}
             onChangeText={setConfirmPassword}
@@ -93,8 +94,8 @@ export default function ChangePasswordScreen({ navigation }) {
             secureTextEntry
           />
 
-          <TouchableOpacity style={styles.button} onPress={handleChangePassword} disabled={loading}>
-            <Text style={styles.buttonText}>{loading ? "Salvando..." : "Atualizar Senha"}</Text>
+          <TouchableOpacity style={buttons.primary} onPress={handleChangePassword} disabled={loading}>
+            <Text style={buttons.primaryText}>{loading ? "Salvando..." : "Atualizar Senha"}</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

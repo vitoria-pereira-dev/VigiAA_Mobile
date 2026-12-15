@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Modal, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { buttons, layout, texts } from '../../styles/global';
 import styles from '../../styles/screens/Auth/LoginScreen.styles';
 import { colors } from '../../styles/theme';
 WebBrowser.maybeCompleteAuthSession();
@@ -244,7 +245,7 @@ export default function LoginScreen({ navigation }) {
 
   return (
     <KeyboardAvoidingView 
-      style={styles.container} 
+      style={layout.screen}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={headerHeight}
     >
@@ -288,7 +289,7 @@ export default function LoginScreen({ navigation }) {
             </View>
 
           <TouchableOpacity style={styles.loginButton} onPress={handleLogin} disabled={loading}>
-            <Text style={styles.loginButtonText}>{loading ? "Conectando..." : "Continue"}</Text>
+            <Text style={buttons.authText}>{loading ? "Conectando..." : "Continue"}</Text>
           </TouchableOpacity>
 
           {errorMsg ? <Text style={styles.errorText}>{errorMsg}</Text> : null}
@@ -317,10 +318,10 @@ export default function LoginScreen({ navigation }) {
             <Text style={styles.termsEmphasis}>Termos de Serviço</Text> e <Text style={styles.termsEmphasis}>Política de Privacidade</Text>
           </Text>
 
-          <View style={styles.registerContainer}>
+          <View style={layout.authFooter}>
             <Text style={styles.registerText}>Não possui uma conta? </Text>
             <TouchableOpacity onPress={() => navigation.navigate('Register')}>
-              <Text style={styles.registerLink}>Crie sua conta aqui</Text>
+              <Text style={texts.authLink}>Crie sua conta aqui</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -332,10 +333,10 @@ export default function LoginScreen({ navigation }) {
         visible={activeModal === 'inactiveAccount'}
         onRequestClose={() => setActiveModal(null)}
       >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
+        <View style={layout.modalOverlay}>
+          <View style={layout.modalContent}>
             <Text style={styles.modalTitle}>Conta não ativada</Text>
-            <Text style={styles.modalText}>
+            <Text style={texts.centeredMessage}>
               Sua conta ainda não foi ativada. Verifique seu e-mail ou clique no botão abaixo para receber um novo link de confirmação.
             </Text>
 

@@ -3,6 +3,7 @@ import { Picker } from '@react-native-picker/picker';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { buttons, forms, layout } from '../../styles/global';
 import styles from '../../styles/screens/Forms/PositiveCaseFormScreen.styles';
 import { colors } from '../../styles/theme';
 
@@ -72,24 +73,24 @@ export default function PositiveCaseFormScreen({ navigation }) {
 
   return (
     <KeyboardAvoidingView 
-      style={styles.container} 
+      style={layout.mutedScreen}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={headerHeight}
     >
-      <ScrollView contentContainerStyle={styles.formContainer} keyboardShouldPersistTaps="handled" >
+      <ScrollView contentContainerStyle={forms.stackedFields} keyboardShouldPersistTaps="handled" >
         <View>
-          <Text style={styles.label}>Nome do Paciente</Text>
+          <Text style={forms.label}>Nome do Paciente</Text>
           <TextInput
-            style={styles.input}
+            style={forms.outlinedInput}
             placeholder="Nome completo"
             value={nomePaciente}
             onChangeText={setNomePaciente}
             placeholderTextColor={colors.textHint}
           />
 
-          <Text style={styles.label}>CPF</Text>
+          <Text style={forms.label}>CPF</Text>
           <TextInput
-            style={styles.input}
+            style={forms.outlinedInput}
             placeholder="000.000.000-00"
             value={cpf}
             onChangeText={setCpf}
@@ -97,9 +98,9 @@ export default function PositiveCaseFormScreen({ navigation }) {
             placeholderTextColor={colors.textHint}
           />
 
-          <Text style={styles.label}>Telefone</Text>
+          <Text style={forms.label}>Telefone</Text>
           <TextInput
-            style={styles.input}
+            style={forms.outlinedInput}
             placeholder="(00) 00000-0000"
             value={phone}
             onChangeText={setPhone}
@@ -107,7 +108,7 @@ export default function PositiveCaseFormScreen({ navigation }) {
             placeholderTextColor={colors.textHint}
           />
 
-          <Text style={styles.label}>Local do Teste</Text>
+          <Text style={forms.label}>Local do Teste</Text>
           <View style={styles.pickerContainer}>
             <Picker 
               selectedValue={testLocation}
@@ -122,8 +123,8 @@ export default function PositiveCaseFormScreen({ navigation }) {
             </Picker>
           </View>
 
-          <TouchableOpacity style={styles.submitButton} onPress={handleSubmit} disabled={loading}>
-            <Text style={styles.submitButtonText}>{loading ? "Enviando..." : "Salvar Caso Positivo"}</Text>
+          <TouchableOpacity style={buttons.primary} onPress={handleSubmit} disabled={loading}>
+            <Text style={buttons.primaryText}>{loading ? "Enviando..." : "Salvar Caso Positivo"}</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

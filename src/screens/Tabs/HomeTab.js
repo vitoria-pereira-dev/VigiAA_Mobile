@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Dimensions, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { layout } from '../../styles/global';
 import styles, { barChartConfig, lineChartConfig } from '../../styles/screens/Tabs/HomeTab.styles';
 import { BarChart, LineChart } from 'react-native-chart-kit';
 import { WebView } from 'react-native-webview';
@@ -73,7 +74,7 @@ export default function HomeTab() {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
+    <ScrollView style={layout.mutedScreen} contentContainerStyle={layout.tabContent}>
       
       {/* 1. Linha livre de Anos */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.yearScroll}>

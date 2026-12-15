@@ -1,6 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Image, Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { layout, texts } from '../../styles/global';
 import styles from '../../styles/screens/Main/PrevencaoScreen.styles';
 import { colors } from '../../styles/theme';
 
@@ -127,14 +128,14 @@ export default function PrevencaoScreen() {
         visible={activeModal !== null}
         onRequestClose={() => setActiveModal(null)}
       >
-        <Pressable style={styles.modalOverlay} onPress={() => setActiveModal(null)}>
-          <Pressable style={styles.modalContent} onPress={(e) => e.stopPropagation()}>
+        <Pressable style={layout.modalOverlay} onPress={() => setActiveModal(null)}>
+          <Pressable style={layout.modalContent} onPress={(e) => e.stopPropagation()}>
             <Pressable style={styles.closeButton} onPress={() => setActiveModal(null)}>
               <MaterialCommunityIcons name="close" size={24} color={colors.textPrimary} />
             </Pressable>
             <Image source={itemAtual?.image} style={styles.modalImage} />
             <Text style={styles.modalTitle}>{itemAtual?.title}</Text>
-            <Text style={styles.modalText}>
+            <Text style={texts.centeredMessage}>
               {itemAtual?.text}
             </Text>
           </Pressable>

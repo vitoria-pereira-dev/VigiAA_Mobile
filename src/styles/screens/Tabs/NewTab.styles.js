@@ -2,7 +2,6 @@ import { StyleSheet } from 'react-native';
 import { borders, colors, spacing, typography } from '../../theme';
 
 export default StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.white },
   contentContainer: { padding: spacing.xl, paddingBottom: spacing.tabBottom },
   headerTitle: { fontSize: typography.size.title, fontWeight: typography.weight.bold, color: colors.black, marginBottom: spacing.xl },
   card: {
@@ -27,7 +26,6 @@ export default StyleSheet.create({
   },
   textContainer: { flex: 1, paddingRight: spacing.md },
   cardTitle: { fontSize: typography.size.cardTitle, fontWeight: typography.weight.bold, color: colors.black, marginBottom: spacing.xs },
-  cardDescription: { fontSize: typography.size.small, color: colors.textSecondary },
   plusButton: {
     width: 50,
     height: 50,

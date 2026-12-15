@@ -30,8 +30,6 @@ export const lineChartConfig = {
 
 export default StyleSheet.create({
   barChart: { borderRadius: borders.radius.md },
-  container: { flex: 1, backgroundColor: colors.mutedBackground },
-  contentContainer: { padding: spacing.lg, paddingBottom: spacing.tabBottom },
   yearScroll: { marginBottom: spacing.lg },
   yearButton: {
     width: 80,

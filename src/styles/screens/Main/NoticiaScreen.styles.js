@@ -3,11 +3,6 @@ import { borders, colors, spacing, typography } from '../../theme';
 
 export default StyleSheet.create({
 
-  container: {
-    flex: 1,
-    backgroundColor: colors.white,
-  },
-
   contentContainer: {
     padding: spacing.lg,
     paddingBottom: spacing.sectionBottom,
@@ -60,11 +55,4 @@ export default StyleSheet.create({
     padding: spacing.section,
     gap: spacing.regular,
   },
-
-  emptyText: {
-    fontSize: typography.size.body,
-    color: colors.textMuted,
-    textAlign: 'center',
-  },
-
 });

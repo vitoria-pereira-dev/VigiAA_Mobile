@@ -9,8 +9,6 @@ export const BANNER_WIDTH = width - 30;
 export default StyleSheet.create({
   bannerSlide: { width: BANNER_WIDTH, height: (BANNER_WIDTH * 1.25) },
   scientificName: { fontStyle: 'italic' },
-  container: { flex: 1, backgroundColor: colors.white },
-  contentContainer: { padding: spacing.lg, paddingBottom: spacing.tabBottom },
   carouselWrapper: {
     height: (BANNER_WIDTH * 1.25),
     borderRadius: borders.radius.rounded,
@@ -87,5 +85,4 @@ export default StyleSheet.create({
   listLeft: { flexDirection: 'row', alignItems: 'center' },
   listIcon: { marginRight: spacing.lg },
   listTitle: { fontSize: typography.size.bodyLarge, fontWeight: typography.weight.bold, color: colors.black },
-  listSubtitle: { fontSize: typography.size.small, color: colors.textSecondary },
 });

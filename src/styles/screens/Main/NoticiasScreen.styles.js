@@ -2,10 +2,6 @@ import { StyleSheet } from 'react-native';
 import { borders, colors, spacing, typography } from '../../theme';
 
 export default StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.white,
-  },
 
   contentContainer: {
     padding: spacing.lg,
@@ -69,7 +65,7 @@ export default StyleSheet.create({
     gap: spacing.compact,
   },
 
-  paginationArrow: {
+  paginationButton: {
     width: 34,
     height: 34,
     borderRadius: borders.radius.newsImage,
@@ -80,15 +76,6 @@ export default StyleSheet.create({
 
   paginationDisabled: {
     opacity: 0.5,
-  },
-
-  paginationNumber: {
-    width: 34,
-    height: 34,
-    borderRadius: borders.radius.newsImage,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.mutedBackground,
   },
 
   paginationActive: {
@@ -113,12 +100,6 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.regular,
-  },
-
-  messageText: {
-    fontSize: typography.size.body,
-    color: colors.textMuted,
-    textAlign: 'center',
   },
 
   retryButton: {

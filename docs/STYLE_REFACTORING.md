@@ -421,15 +421,15 @@ Diferenças entre valores semelhantes não deverão ser eliminadas automaticamen
 
 ### Etapa 8 — Implementação dos estilos globais
 
-**Status: Pendente.**
+**Status: Consolidação concluída.**
 
-- [ ] Consolidar estilos de layout.
-- [ ] Consolidar estilos de botões.
-- [ ] Consolidar estilos de formulários.
-- [ ] Consolidar estilos de textos.
-- [ ] Identificar outras categorias necessárias.
-- [ ] Substituir estilos duplicados.
-- [ ] Validar a reutilização dos estilos.
+- [x] Consolidar estilos de layout.
+- [x] Consolidar estilos de botões.
+- [x] Consolidar estilos de formulários.
+- [x] Consolidar estilos de textos.
+- [x] Identificar outras categorias necessárias.
+- [x] Substituir estilos duplicados.
+- [x] Validar a reutilização dos estilos.
 
 ### Etapa 9 — Padronização visual
 
@@ -566,3 +566,11 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - A comparação das árvores sintáticas dos 29 consumidores, após resolver os valores do Theme e retirar a nova importação, confirmou equivalência com os originais. Todas as constantes têm referência. O bundle Android foi gerado e as quatro abas exibiram conteúdo no emulador, com retorno a Início.
 - Pendente a comparação visual individual, incluindo formulários, teclado e rolagem. O mapeamento da Etapa 6 continua como registro da versão anterior ao Theme.
 - Próxima etapa prevista — estilos globais compartilhados.
+
+### Etapa 8 — Estilos globais (15/12/2026)
+
+- Base de comparação em `c83bd20`. Criados `layout.js` (8 estilos), `buttons.js` (7), `forms.js` (14), `texts.js` (6) e `index.js` em `src/styles/global/`. As quatro categorias cobrem os padrões selecionados. Atualizadas as 15 telas, seus 15 arquivos de estilos e este registro. Nenhum arquivo removido.
+- 84 definições locais foram substituídas por 35 estilos compartilhados. A paginação de notícias passou a usar uma única definição local. O total passou de 284 para 234 definições (195 específicas das telas, 35 globais e 4 de navegação).
+- Mantidos estilos sem uso identificado e estilos com funções distintas, mesmo quando os valores coincidem. As larguras dos rótulos de Caso e Foco continuam locais.
+- Verificadas a equivalência de 368 referências diretas e a resolução das chaves dinâmicas da tela de prevenção. O bundle Android foi gerado. No emulador, as quatro abas exibiram conteúdo, com retorno a Início.
+- Ainda faltam comparação visual individual e testes funcionais dos formulários, incluindo teclado e rolagem. Próxima etapa prevista — análise e proposta de padronização visual.

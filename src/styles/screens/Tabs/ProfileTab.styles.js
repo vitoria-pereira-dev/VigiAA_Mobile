@@ -4,7 +4,6 @@ import { borders, colors, spacing, typography } from '../../theme';
 export default StyleSheet.create({
   deleteAccountItem: { borderBottomWidth: 0 },
   deleteAccountText: { color: colors.destructive, fontWeight: typography.weight.bold },
-  container: { flex: 1, backgroundColor: colors.white },
   headerProfile: { alignItems: 'center', paddingTop: spacing.section, paddingBottom: spacing.xl },
   avatarContainer: { width: 110, height: 110, borderRadius: 55, backgroundColor: colors.divider, justifyContent: 'center', alignItems: 'center' },
   avatar: { width: 110, height: 110, borderRadius: 55 },

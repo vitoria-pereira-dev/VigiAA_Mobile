@@ -1,6 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { buttons, layout, texts } from '../../styles/global';
 import styles from '../../styles/screens/Auth/RegisterScreen.styles';
 import { colors } from '../../styles/theme';
 
@@ -66,20 +67,20 @@ export default function RegisterScreen({ navigation }) {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={layout.screen}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
-      <View style={styles.container}>
+      <View style={layout.screen}>
         <LinearGradient
           colors={[colors.primary, colors.gradientEnd]}
-          style={styles.headerGradient}
+          style={layout.authHeader}
         >
           <Image 
             source={require('../../../assets/images/logo-sem-fundo.png')}
-            style={styles.logo} 
+            style={layout.authLogo}
           />
-          <Text style={styles.title}>VigiAA</Text>
-          <Text style={styles.subtitle}>Crie sua conta</Text>
+          <Text style={texts.authTitle}>VigiAA</Text>
+          <Text style={texts.authSubtitle}>Crie sua conta</Text>
         </LinearGradient>
 
         <ScrollView contentContainerStyle={styles.formContainer} keyboardShouldPersistTaps="handled">
@@ -134,13 +135,13 @@ export default function RegisterScreen({ navigation }) {
           </View>
 
           <TouchableOpacity style={styles.registerButton} onPress={handleRegister} disabled={loading}>
-            <Text style={styles.registerButtonText}>{loading ? "Cadastrando..." : "Cadastrar"}</Text>
+            <Text style={buttons.authText}>{loading ? "Cadastrando..." : "Cadastrar"}</Text>
           </TouchableOpacity>
 
-          <View style={styles.footerContainer}>
+          <View style={layout.authFooter}>
             <Text style={styles.footerText}>Já possui uma conta? </Text>
             <TouchableOpacity onPress={() => navigation.goBack()}>
-              <Text style={styles.loginLink}>Faça login</Text>
+              <Text style={texts.authLink}>Faça login</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

@@ -2,7 +2,6 @@ import { StyleSheet } from 'react-native';
 import { borders, colors, spacing, typography } from '../../theme';
 
 export default StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.white },
   header: {
     height: 90,
     paddingTop: spacing.headerTop, // Espaço para a barra de status do celular

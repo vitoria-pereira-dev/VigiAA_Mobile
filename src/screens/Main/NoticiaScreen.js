@@ -1,6 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { ScrollView, Text, View } from 'react-native';
+import { layout, texts } from '../../styles/global';
 import styles from '../../styles/screens/Main/NoticiaScreen.styles';
 import { colors } from '../../styles/theme';
 
@@ -18,7 +19,7 @@ export default function NoticiaDetalheScreen({ route }) {
           color={colors.textHint}
         />
 
-        <Text style={styles.emptyText}>
+        <Text style={texts.newsMessage}>
           Não foi possível carregar esta notícia.
         </Text>
       </View>
@@ -27,7 +28,7 @@ export default function NoticiaDetalheScreen({ route }) {
 
   return (
     <ScrollView
-      style={styles.container}
+      style={layout.screen}
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
     >

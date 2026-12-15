@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { layout, texts } from '../../styles/global';
 import styles, { BANNER_WIDTH } from '../../styles/screens/Tabs/ExploreTab.styles';
 import { colors } from '../../styles/theme';
 
@@ -26,7 +27,7 @@ export default function ExploreTab({ navigation }) {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
+    <ScrollView style={layout.screen} contentContainerStyle={layout.tabContent}>
       
       {/* CARROSSEL */}
       <View style={styles.carouselWrapper}>
@@ -94,7 +95,7 @@ export default function ExploreTab({ navigation }) {
             <MaterialCommunityIcons name="thermometer" size={24} color={colors.textPrimary} style={styles.listIcon} />
             <View>
               <Text style={styles.listTitle}>Sintomas</Text>
-              <Text style={styles.listSubtitle}>Conheça os sinais</Text>
+              <Text style={texts.cardSubtitle}>Conheça os sinais</Text>
             </View>
           </View>
           <MaterialCommunityIcons name="chevron-right" size={24} color={colors.textHint} />
@@ -109,7 +110,7 @@ export default function ExploreTab({ navigation }) {
             <MaterialCommunityIcons name="shield-check-outline" size={24} color={colors.textPrimary} style={styles.listIcon} />
             <View>
               <Text style={styles.listTitle}>Prevenção</Text>
-              <Text style={styles.listSubtitle}>Conheça as formas de evitar</Text>
+              <Text style={texts.cardSubtitle}>Conheça as formas de evitar</Text>
             </View>
           </View>
           <MaterialCommunityIcons name="chevron-right" size={24} color={colors.textHint} />
@@ -124,7 +125,7 @@ export default function ExploreTab({ navigation }) {
             <MaterialCommunityIcons name="bullhorn-outline" size={24} color={colors.textPrimary} style={styles.listIcon} />
             <View>
               <Text style={styles.listTitle}>Notícias</Text>
-              <Text style={styles.listSubtitle}>Fique por dentro das notícias e campanhas</Text>
+              <Text style={texts.cardSubtitle}>Fique por dentro das notícias e campanhas</Text>
             </View>
           </View>
           <MaterialCommunityIcons name="chevron-right" size={24} color={colors.textHint} />

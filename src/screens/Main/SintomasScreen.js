@@ -1,6 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { layout } from '../../styles/global';
 import styles from '../../styles/screens/Main/SintomasScreen.styles';
 
 export default function SintomasScreen({ navigation }) {
@@ -35,7 +36,7 @@ export default function SintomasScreen({ navigation }) {
   );
 
   return (
-    <View style={styles.container}>
+    <View style={layout.screen}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         {/* BOX INFORMATIVO */}
         <View style={styles.infoBox}>
