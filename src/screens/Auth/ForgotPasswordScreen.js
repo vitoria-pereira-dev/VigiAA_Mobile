@@ -2,7 +2,7 @@ import { useHeaderHeight } from '@react-navigation/elements';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
-import { buttons, layout, texts } from '../../styles/global';
+import { buttons, forms, layout, texts } from '../../styles/global';
 import styles from '../../styles/screens/Auth/ForgotPasswordScreen.styles';
 import { colors } from '../../styles/theme';
 
@@ -61,7 +61,7 @@ export default function ForgotPasswordScreen({ navigation }) {
         </Text>
 
         <TextInput
-          style={styles.input}
+          style={forms.authInput}
           placeholder="E-mail"
           value={email}
           onChangeText={setEmail}
@@ -70,7 +70,7 @@ export default function ForgotPasswordScreen({ navigation }) {
           placeholderTextColor={colors.textSecondary}
         />
 
-        <TouchableOpacity style={styles.button} onPress={handlePasswordReset} disabled={loading}>
+        <TouchableOpacity style={[buttons.authPrimary, styles.button]} onPress={handlePasswordReset} disabled={loading}>
           <Text style={buttons.authText}>{loading ? "Enviando..." : "Enviar Instruções"}</Text>
         </TouchableOpacity>
 

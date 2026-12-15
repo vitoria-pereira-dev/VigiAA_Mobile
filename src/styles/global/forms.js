@@ -12,6 +12,16 @@ export const forms = StyleSheet.create({
     marginBottom: spacing.compact,
     marginTop: spacing.md,
   },
+  authInput: {
+    borderWidth: borders.width.thin,
+    borderColor: colors.inputBorder,
+    borderRadius: borders.radius.lg,
+    height: 50,
+    paddingHorizontal: spacing.lg,
+    marginBottom: spacing.regular,
+    backgroundColor: colors.inputBackground,
+    color: colors.black,
+  },
   outlinedInput: {
     borderWidth: borders.width.thin,
     borderColor: colors.inputBorder,
@@ -28,7 +38,7 @@ export const forms = StyleSheet.create({
     paddingTop: spacing.xl,
   },
   requiredNotice: {
-    fontSize: typography.size.finePrint,
+    fontSize: typography.size.caption,
     color: colors.textPrimary,
     marginBottom: spacing.lg,
   },

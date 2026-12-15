@@ -25,11 +25,8 @@ export default StyleSheet.create({
   },
   input: { flex: 1, marginLeft: spacing.md, color: colors.black },
   loginButton: {
-    backgroundColor: colors.black,
     width: '100%',
     padding: spacing.lg,
-    borderRadius: borders.radius.sm,
-    alignItems: 'center',
     marginTop: spacing.md,
   },
   errorText: { color: colors.loginError, marginTop: spacing.md, fontSize: typography.size.caption },
@@ -50,7 +47,7 @@ export default StyleSheet.create({
     marginBottom: spacing.xl,
   },
   googleButtonText: { color: colors.black, marginLeft: spacing.md, fontWeight: typography.weight.medium },
-  termsText: { textAlign: 'center', color: colors.textSecondary, fontSize: typography.size.finePrint, marginBottom: spacing.xl },
+  termsText: { textAlign: 'center', color: colors.textSecondary, fontSize: typography.size.caption, marginBottom: spacing.xl },
   termsEmphasis: { fontWeight: typography.weight.bold },
   registerText: { color: colors.textSecondary },
   

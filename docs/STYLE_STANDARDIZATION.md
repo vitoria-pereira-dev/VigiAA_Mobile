@@ -2,7 +2,7 @@
 
 Etapa 9 · 15/12/2026 · Base `f91af2d`
 
-**Lote A aprovado e implementado.** As colunas de comparação registram a situação anterior e os valores aplicados. Os lotes B e C permanecem como propostas.
+**Lotes A e B implementados.** As colunas de comparação registram a situação anterior e os valores aplicados. O lote C permanece como proposta.
 
 ## Lote A — Contraste e estados
 
@@ -36,6 +36,14 @@ O diagnóstico considera as cores declaradas no Theme e os fundos indicados. As 
 | Envio e formulários | Botões azuis têm alturas 50 e 55. Rótulos de Caso e Foco ocupam 110 e 100. | Preservar as duas alturas e as larguras específicas até testar em tela estreita. Manter raio 8 e rótulo preto nos botões de envio. |
 | Conteúdo das abas | Início e Explorar usam padding 15. Novo usa 20. | Avaliar 15 em Novo. Manter o cálculo do carrossel, que desconta 30 da largura. |
 | Cabeçalhos | Login acomoda campos no gradiente. Cadastro e recuperação usam 35% de altura. As abas têm cabeçalho próprio e a pilha usa cabeçalhos nativos. | Manter as estruturas e o gradiente da marca. Verificar área segura e retorno da pilha antes de qualquer mudança de altura. |
+
+### Resultado do lote B
+
+- Termos de uso, aviso de obrigatoriedade e legendas das ações de mídia passaram de 11 para 12. A constante `finePrint` foi mantida sem uso.
+- Os sete campos de cadastro e recuperação usam `forms.authInput` com margem inferior 12. Os três botões principais usam `buttons.authPrimary` com raio 12 e altura mínima 50. O login preserva o preenchimento interno. O botão Google e os modais permanecem como estavam.
+- A aba Novo usa `layout.tabContent` com preenchimento 15. Preservados os cabeçalhos, a geometria do carrossel, os botões azuis e as larguras dos rótulos dos formulários.
+- No emulador Android com escala 1,0, os cartões de Novo passaram de 53 para 39 pixels de margem lateral. O formulário de foco exibiu o aviso e as legendas Galeria e Câmera. O campo de descrição recebeu foco e o teclado abriu. Nenhum dado foi enviado.
+- Ainda faltam testes de autenticação, fonte ampliada, tela estreita e rolagem com teclado, incluindo a verificação de que o campo ativo permanece visível.
 
 ## Lote C — Telas de maior risco
 

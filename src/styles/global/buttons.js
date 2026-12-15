@@ -15,6 +15,13 @@ export const buttons = StyleSheet.create({
     fontWeight: typography.weight.bold,
     fontSize: typography.size.bodyLarge,
   },
+  authPrimary: {
+    backgroundColor: colors.black,
+    minHeight: 50,
+    borderRadius: borders.radius.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   authText: {
     color: colors.white,
     fontWeight: typography.weight.bold,

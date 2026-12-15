@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { buttons, layout, texts } from '../../styles/global';
+import { buttons, forms, layout, texts } from '../../styles/global';
 import styles from '../../styles/screens/Auth/RegisterScreen.styles';
 import { colors } from '../../styles/theme';
 
@@ -86,21 +86,21 @@ export default function RegisterScreen({ navigation }) {
         <ScrollView contentContainerStyle={styles.formContainer} keyboardShouldPersistTaps="handled">
           <View>
             <TextInput
-              style={styles.input}
+              style={forms.authInput}
               placeholder="Nome"
               value={nome}
               onChangeText={setNome}
               placeholderTextColor={colors.textSecondary}
             />
             <TextInput
-              style={styles.input}
+              style={forms.authInput}
               placeholder="Sobrenome"
               value={sobrenome}
               onChangeText={setSobrenome}
               placeholderTextColor={colors.textSecondary}
             />
             <TextInput
-              style={styles.input}
+              style={forms.authInput}
               placeholder="Usuário"
               value={usuario}
               onChangeText={setUsuario}
@@ -108,7 +108,7 @@ export default function RegisterScreen({ navigation }) {
               placeholderTextColor={colors.textSecondary}
             />
             <TextInput
-              style={styles.input}
+              style={forms.authInput}
               placeholder="Email"
               value={email}
               onChangeText={setEmail}
@@ -117,7 +117,7 @@ export default function RegisterScreen({ navigation }) {
               placeholderTextColor={colors.textSecondary}
             />
             <TextInput
-              style={styles.input}
+              style={forms.authInput}
               placeholder="Senha"
               value={senha}
               onChangeText={setSenha}
@@ -125,7 +125,7 @@ export default function RegisterScreen({ navigation }) {
               placeholderTextColor={colors.textSecondary}
             />
             <TextInput
-              style={styles.input}
+              style={forms.authInput}
               placeholder="Confirmar senha"
               value={confirmaSenha}
               onChangeText={setConfirmaSenha}
@@ -134,7 +134,7 @@ export default function RegisterScreen({ navigation }) {
             />
           </View>
 
-          <TouchableOpacity style={styles.registerButton} onPress={handleRegister} disabled={loading}>
+          <TouchableOpacity style={[buttons.authPrimary, styles.registerButton]} onPress={handleRegister} disabled={loading}>
             <Text style={buttons.authText}>{loading ? "Cadastrando..." : "Cadastrar"}</Text>
           </TouchableOpacity>
 

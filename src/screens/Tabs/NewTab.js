@@ -7,7 +7,7 @@ import { colors } from '../../styles/theme';
 
 export default function NewTab({ navigation }) {
   return (
-    <ScrollView style={layout.screen} contentContainerStyle={styles.contentContainer}>
+    <ScrollView style={layout.screen} contentContainerStyle={layout.tabContent}>
       <Text style={styles.headerTitle}>Cadastro</Text>
 
       {/* CARD 1: FOCO DE DENGUE */}

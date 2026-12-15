@@ -12,7 +12,7 @@ export default StyleSheet.create({
   imageLabel: { fontSize: typography.size.caption, fontWeight: typography.weight.bold, color: colors.black, marginBottom: spacing.md },
   imageScrollContainer: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   imageBtn: { width: 80, height: 80, backgroundColor: colors.formDivider, borderRadius: borders.radius.lg, justifyContent: 'center', alignItems: 'center' },
-  imageBtnText: { fontSize: typography.size.finePrint, color: colors.imageAction, marginTop: spacing.compact, fontWeight: typography.weight.medium },
+  imageBtnText: { fontSize: typography.size.caption, color: colors.imageAction, marginTop: spacing.compact, fontWeight: typography.weight.medium },
 
   // Estilo da Miniatura (Thumbnail)
   previewContainer: { width: 80, height: 80, borderRadius: borders.radius.lg, overflow: 'hidden', position: 'relative' },

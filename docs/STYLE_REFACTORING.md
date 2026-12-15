@@ -433,7 +433,7 @@ Diferenças entre valores semelhantes não deverão ser eliminadas automaticamen
 
 ### Etapa 9 — Padronização visual
 
-**Status: Lote A implementado. Lotes B e C aguardando avaliação.**
+**Status: Lotes A e B implementados. Lote C aguardando avaliação.**
 
 [Diagnóstico e proposta de padronização](STYLE_STANDARDIZATION.md)
 
@@ -441,10 +441,10 @@ Diferenças entre valores semelhantes não deverão ser eliminadas automaticamen
 - [x] Propor melhorias de consistência visual.
 - [x] Apresentar as alterações propostas para aprovação.
 - [x] Padronizar cores conforme o lote A.
-- [ ] Padronizar tipografia.
-- [ ] Padronizar espaçamentos.
-- [ ] Padronizar botões.
-- [ ] Padronizar formulários.
+- [x] Padronizar tipografia conforme o lote B.
+- [x] Padronizar espaçamentos conforme o lote B.
+- [x] Padronizar botões conforme o lote B.
+- [x] Padronizar formulários conforme o lote B.
 - [ ] Validar as alterações visuais.
 
 Esta etapa poderá modificar a aparência do aplicativo mediante aprovação.
@@ -589,3 +589,10 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - Ajustados os 28 textos de exemplo, GPS, rodapé e modal do login, erro no gradiente, datas de notícias, exclusão de conta e indicação de obrigatoriedade. Mantidos os ícones não relacionados, as mensagens de lista vazia e a constante original `colors.error`, agora sem referências.
 - Verificadas a sintaxe e oito combinações de contraste. Bundle Android gerado. Com Perfil aberto no emulador, a captura em memória continha a nova cor de exclusão e nenhum pixel da antiga. Retorno a Explorar confirmado.
 - Pendente a conferência visual dos formulários, notícias, login e seus estados. Os lotes B e C ainda não foram aplicados.
+
+### Etapa 9 — Lote B (15/12/2026)
+
+- Base `9581a9f`. Atualizados os estilos globais de botões e formulários, os estilos de Login, Cadastro, Recuperação, Foco e Novo, as três telas de autenticação correspondentes, a aba Novo e os dois documentos da etapa. Nenhum arquivo criado ou removido.
+- Aplicados os ajustes de tipografia, botões, campos e espaçamentos descritos em [STYLE_STANDARDIZATION.md](STYLE_STANDARDIZATION.md).
+- Sintaxe e exportação Android verificadas. Conferidos a aba Novo, o formulário de foco, a abertura do teclado e o retorno a Início. Validação visual de autenticação, fonte ampliada, tela estreita e rolagem pendente.
+- Próxima decisão — avaliar o lote C antes da implementação.

@@ -288,7 +288,7 @@ export default function LoginScreen({ navigation }) {
               />
             </View>
 
-          <TouchableOpacity style={styles.loginButton} onPress={handleLogin} disabled={loading}>
+          <TouchableOpacity style={[buttons.authPrimary, styles.loginButton]} onPress={handleLogin} disabled={loading}>
             <Text style={buttons.authText}>{loading ? "Conectando..." : "Continue"}</Text>
           </TouchableOpacity>
 

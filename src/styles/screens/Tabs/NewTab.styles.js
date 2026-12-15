@@ -2,7 +2,6 @@ import { StyleSheet } from 'react-native';
 import { borders, colors, spacing, typography } from '../../theme';
 
 export default StyleSheet.create({
-  contentContainer: { padding: spacing.xl, paddingBottom: spacing.tabBottom },
   headerTitle: { fontSize: typography.size.title, fontWeight: typography.weight.bold, color: colors.black, marginBottom: spacing.xl },
   card: {
     height: 260,
