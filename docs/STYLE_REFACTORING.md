@@ -371,16 +371,16 @@ Não implementar constantes visuais ou extrair estilos nesta etapa.
 
 ### Etapa 5 — Extração dos estilos existentes
 
-**Status: Em andamento.**
+**Status: Extração concluída. Validação individual das telas pendente.**
 
-- [ ] Identificar os StyleSheets existentes.
-- [ ] Identificar estilos inline estáticos.
-- [ ] Identificar estilos dinâmicos e condicionais.
-- [ ] Criar os arquivos de estilo correspondentes.
-- [ ] Mover os estilos sem modificar seus valores.
-- [ ] Ajustar as importações.
-- [ ] Remover importações que se tornarem desnecessárias.
-- [ ] Preservar a lógica de funcionamento.
+- [x] Identificar os StyleSheets existentes.
+- [x] Identificar estilos inline estáticos.
+- [x] Identificar estilos dinâmicos e condicionais.
+- [x] Criar os arquivos de estilo correspondentes.
+- [x] Mover os estilos sem modificar seus valores.
+- [x] Ajustar as importações.
+- [x] Remover importações que se tornarem desnecessárias.
+- [x] Preservar a lógica de funcionamento.
 - [ ] Validar as telas individualmente.
 
 A extração deverá ocorrer de maneira incremental, preferencialmente por categoria de telas.
@@ -541,3 +541,10 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - O carrossel compartilha a largura calculada com o indicador de página. As configurações dos gráficos foram separadas em objetos JavaScript. A opacidade condicional continua no perfil. Removida a referência a `styles.scrollContent`, que já era indefinida.
 - Sintaxe, referências e exportação Android verificadas. No emulador, a navegação entre as quatro abas foi confirmada por textos da interface, com retorno a Explorar. Ainda faltam comparação visual, interação com gráficos e carrossel e teste de edição com teclado.
 - Próxima parte da Etapa 5 — navegação.
+
+### Etapa 5 — Navigation (15/12/2026)
+
+- Criado `src/styles/navigation/MainApp.styles.js` com os quatro estilos do cabeçalho, o gradiente, a aparência do sino e as opções da barra de abas. Atualizados `src/navigation/MainApp.js` e este documento. Nenhum arquivo removido.
+- Mantidos o cálculo dos espaçamentos com `insets.bottom` e os componentes de navegação. `AppNavigator.js` contém apenas rotas, títulos e visibilidade de cabeçalhos, sem estilos próprios a extrair.
+- Confirmada a equivalência das opções da barra para margens inferiores de 0, 1, 16, 24, 34 e 48. Exportação Android concluída. No emulador, as posições do título e das abas coincidiram antes e depois. A seleção passou de Perfil para Início, Novo, Explorar e voltou a Perfil.
+- Extração concluída nas 15 telas e na navegação. Ainda faltam testes visuais e funcionais individuais, incluindo teclado e rolagem dos formulários. Próxima etapa prevista — mapeamento dos padrões visuais.
