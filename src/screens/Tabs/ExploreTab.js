@@ -3,8 +3,9 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import styles, { BANNER_WIDTH } from '../../styles/screens/Tabs/ExploreTab.styles';
+import { colors } from '../../styles/theme';
 
-const LINK_COLOR = "#0077B6";
+const LINK_COLOR = colors.newsAccent;
 
 export default function ExploreTab({ navigation }) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -90,13 +91,13 @@ export default function ExploreTab({ navigation }) {
           onPress={() => navigation.navigate('Sintomas')}
         >
           <View style={styles.listLeft}>
-            <MaterialCommunityIcons name="thermometer" size={24} color="#333" style={styles.listIcon} />
+            <MaterialCommunityIcons name="thermometer" size={24} color={colors.textPrimary} style={styles.listIcon} />
             <View>
               <Text style={styles.listTitle}>Sintomas</Text>
               <Text style={styles.listSubtitle}>Conheça os sinais</Text>
             </View>
           </View>
-          <MaterialCommunityIcons name="chevron-right" size={24} color="#999" />
+          <MaterialCommunityIcons name="chevron-right" size={24} color={colors.textHint} />
         </TouchableOpacity>
 
         {/* Item Prevenção */}
@@ -105,13 +106,13 @@ export default function ExploreTab({ navigation }) {
           onPress={() => navigation.navigate('Prevencao')}
         >
           <View style={styles.listLeft}>
-            <MaterialCommunityIcons name="shield-check-outline" size={24} color="#333" style={styles.listIcon} />
+            <MaterialCommunityIcons name="shield-check-outline" size={24} color={colors.textPrimary} style={styles.listIcon} />
             <View>
               <Text style={styles.listTitle}>Prevenção</Text>
               <Text style={styles.listSubtitle}>Conheça as formas de evitar</Text>
             </View>
           </View>
-          <MaterialCommunityIcons name="chevron-right" size={24} color="#999" />
+          <MaterialCommunityIcons name="chevron-right" size={24} color={colors.textHint} />
         </TouchableOpacity>
           
         {/* Item Campanhas (MANTIDO NO SINGULAR PARA NÃO QUEBRAR SUA ROTA) */}
@@ -120,13 +121,13 @@ export default function ExploreTab({ navigation }) {
           onPress={() => navigation.navigate('Noticias')}
         >
           <View style={styles.listLeft}>
-            <MaterialCommunityIcons name="bullhorn-outline" size={24} color="#333" style={styles.listIcon} />
+            <MaterialCommunityIcons name="bullhorn-outline" size={24} color={colors.textPrimary} style={styles.listIcon} />
             <View>
               <Text style={styles.listTitle}>Notícias</Text>
               <Text style={styles.listSubtitle}>Fique por dentro das notícias e campanhas</Text>
             </View>
           </View>
-          <MaterialCommunityIcons name="chevron-right" size={24} color="#999" />
+          <MaterialCommunityIcons name="chevron-right" size={24} color={colors.textHint} />
         </TouchableOpacity>
 
       </View>

@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Image, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import styles from '../../styles/screens/Main/PrevencaoScreen.styles';
+import { colors } from '../../styles/theme';
 
 const PREVENCAO_DADOS = {
   lixo: {
@@ -129,7 +130,7 @@ export default function PrevencaoScreen() {
         <Pressable style={styles.modalOverlay} onPress={() => setActiveModal(null)}>
           <Pressable style={styles.modalContent} onPress={(e) => e.stopPropagation()}>
             <Pressable style={styles.closeButton} onPress={() => setActiveModal(null)}>
-              <MaterialCommunityIcons name="close" size={24} color="#333" />
+              <MaterialCommunityIcons name="close" size={24} color={colors.textPrimary} />
             </Pressable>
             <Image source={itemAtual?.image} style={styles.modalImage} />
             <Text style={styles.modalTitle}>{itemAtual?.title}</Text>

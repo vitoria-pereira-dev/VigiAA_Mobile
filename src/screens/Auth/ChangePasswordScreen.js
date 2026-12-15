@@ -3,6 +3,7 @@ import { useHeaderHeight } from '@react-navigation/elements';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from '../../styles/screens/Auth/ChangePasswordScreen.styles';
+import { colors } from '../../styles/theme';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
@@ -69,7 +70,7 @@ export default function ChangePasswordScreen({ navigation }) {
             value={oldPassword}
             onChangeText={setOldPassword}
             secureTextEntry
-            placeholderTextColor="#999"
+            placeholderTextColor={colors.textHint}
           />
 
           <Text style={styles.label}>Nova Senha</Text>
@@ -78,7 +79,7 @@ export default function ChangePasswordScreen({ navigation }) {
             placeholder="Digite a nova senha"
             value={newPassword}
             onChangeText={setNewPassword}
-            placeholderTextColor="#999"
+            placeholderTextColor={colors.textHint}
             secureTextEntry
           />
 
@@ -88,7 +89,7 @@ export default function ChangePasswordScreen({ navigation }) {
             placeholder="Confirme a nova senha"
             value={confirmPassword}
             onChangeText={setConfirmPassword}
-            placeholderTextColor="#999"
+            placeholderTextColor={colors.textHint}
             secureTextEntry
           />
 

@@ -1,55 +1,56 @@
 import { StyleSheet } from 'react-native';
+import { borders, colors, spacing, typography } from '../../theme';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFF',
+    backgroundColor: colors.white,
   },
 
   contentContainer: {
-    padding: 15,
-    paddingBottom: 40,
+    padding: spacing.lg,
+    paddingBottom: spacing.sectionBottom,
     flexGrow: 1,
   },
 
   // CARD
   newsCard: {
-    backgroundColor: '#FFF',
-    borderWidth: 1,
-    borderColor: '#E5E5E5',
-    borderRadius: 11,
+    backgroundColor: colors.white,
+    borderWidth: borders.width.thin,
+    borderColor: colors.newsBorder,
+    borderRadius: borders.radius.newsCard,
     overflow: 'hidden',
-    marginBottom: 16,
+    marginBottom: spacing.gutter,
   },
 
   newsImage: {
     width: '100%',
     aspectRatio: 1.6,
-    backgroundColor: '#F0F0F0',
+    backgroundColor: colors.formDivider,
   },
 
   newsInfo: {
-    paddingHorizontal: 12,
-    paddingVertical: 16,
-    gap: 12,
+    paddingHorizontal: spacing.regular,
+    paddingVertical: spacing.gutter,
+    gap: spacing.regular,
   },
 
   newsTitle: {
-    fontSize: 16,
-    fontWeight: '500',
-    color: '#222',
-    lineHeight: 20,
+    fontSize: typography.size.bodyLarge,
+    fontWeight: typography.weight.medium,
+    color: colors.newsTitle,
+    lineHeight: typography.lineHeight.body,
   },
 
   newsDateContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: spacing.xs,
   },
 
   newsDate: {
-    fontSize: 14,
-    color: '#777',
+    fontSize: typography.size.body,
+    color: colors.textMuted,
   },
 
   // PAGINAÇÃO
@@ -57,24 +58,24 @@ export default StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 5,
+    gap: spacing.compact,
     marginTop: 'auto',
-    marginBottom: 10,
+    marginBottom: spacing.md,
   },
 
   paginationNumbers: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: spacing.compact,
   },
 
   paginationArrow: {
     width: 34,
     height: 34,
-    borderRadius: 7,
+    borderRadius: borders.radius.newsImage,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F5F5F5',
+    backgroundColor: colors.mutedBackground,
   },
 
   paginationDisabled: {
@@ -84,25 +85,25 @@ export default StyleSheet.create({
   paginationNumber: {
     width: 34,
     height: 34,
-    borderRadius: 7,
+    borderRadius: borders.radius.newsImage,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F5F5F5',
+    backgroundColor: colors.mutedBackground,
   },
 
   paginationActive: {
-    backgroundColor: '#0077B6',
+    backgroundColor: colors.newsAccent,
   },
 
   paginationNumberText: {
-    fontSize: 13,
-    color: '#444',
-    fontWeight: '500',
+    fontSize: typography.size.small,
+    color: colors.paginationText,
+    fontWeight: typography.weight.medium,
   },
 
   paginationActiveText: {
-    color: '#FFF',
-    fontWeight: 'bold',
+    color: colors.white,
+    fontWeight: typography.weight.bold,
   },
 
   // ESTADOS DA LISTAGEM
@@ -111,25 +112,25 @@ export default StyleSheet.create({
     minHeight: 250,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 12,
+    gap: spacing.regular,
   },
 
   messageText: {
-    fontSize: 14,
-    color: '#777',
+    fontSize: typography.size.body,
+    color: colors.textMuted,
     textAlign: 'center',
   },
 
   retryButton: {
     paddingVertical: 9,
-    paddingHorizontal: 18,
-    backgroundColor: '#0077B6',
-    borderRadius: 8,
+    paddingHorizontal: spacing.comfortable,
+    backgroundColor: colors.newsAccent,
+    borderRadius: borders.radius.sm,
   },
 
   retryButtonText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#FFF',
+    fontSize: typography.size.small,
+    fontWeight: typography.weight.semibold,
+    color: colors.white,
   },
 });

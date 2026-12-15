@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from '../../styles/screens/Forms/CaseFormScreen.styles';
 import neighborhoodsByCity from '../../../assets/data/bairrosPorCidade.json';
+import { colors } from '../../styles/theme';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
@@ -313,7 +314,7 @@ export default function CaseFormScreen({ navigation }) {
         keyboardShouldPersistTaps="handled"
       >
         <TouchableOpacity style={styles.gpsButton} onPress={handleGPS}>
-          <MaterialCommunityIcons name="map-marker" size={18} color="#FFF" style={styles.gpsIcon} />
+          <MaterialCommunityIcons name="map-marker" size={18} color={colors.white} style={styles.gpsIcon} />
           <Text style={styles.gpsButtonText}>Capturar localização pelo GPS</Text>
         </TouchableOpacity>
 
@@ -324,7 +325,7 @@ export default function CaseFormScreen({ navigation }) {
             <Text style={styles.label}>
               Data da notificação<Text style={styles.requiredMark}>*</Text>
             </Text>
-            <TextInput style={styles.input} placeholder="DD/MM/AAAA" placeholderTextColor="#999" value={dataNotificacao} onChangeText={(text) => setDataNotificacao(formatData(text))} keyboardType="numeric" />
+            <TextInput style={styles.input} placeholder="DD/MM/AAAA" placeholderTextColor={colors.textHint} value={dataNotificacao} onChangeText={(text) => setDataNotificacao(formatData(text))} keyboardType="numeric" />
           </View>
 
           <View style={styles.formRow}>
@@ -332,13 +333,13 @@ export default function CaseFormScreen({ navigation }) {
             <TextInput
               style={styles.input}
               placeholder="00000-000"
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textHint}
               value={cep}
               onChangeText={handleCepChange}
               keyboardType="numeric"
               maxLength={9}
             />
-            {carregandoCep && <ActivityIndicator size="small" color="#3AC0ED" style={styles.cepIndicator} />}
+            {carregandoCep && <ActivityIndicator size="small" color={colors.primary} style={styles.cepIndicator} />}
           </View>
 
           {/* Select de Município (Santa Catarina) */}
@@ -399,7 +400,7 @@ export default function CaseFormScreen({ navigation }) {
                   <TextInput
                     style={styles.customBairroInput}
                     placeholder="Digite o nome do bairro"
-                    placeholderTextColor="#999"
+                    placeholderTextColor={colors.textHint}
                     value={bairro}
                     onChangeText={setBairro}
                     autoFocus
@@ -410,7 +411,7 @@ export default function CaseFormScreen({ navigation }) {
               <TextInput
                 style={styles.input}
                 placeholder="Digite o nome do bairro"
-                placeholderTextColor="#999"
+                placeholderTextColor={colors.textHint}
                 value={bairro}
                 onChangeText={setBairro}
               />
@@ -419,17 +420,17 @@ export default function CaseFormScreen({ navigation }) {
 
           <View style={styles.formRow}>
             <Text style={styles.label}>RUA<Text style={styles.requiredMark}>*</Text></Text>
-            <TextInput style={styles.input} placeholder="Digite o nome da rua" placeholderTextColor="#999" value={rua} onChangeText={setRua} />
+            <TextInput style={styles.input} placeholder="Digite o nome da rua" placeholderTextColor={colors.textHint} value={rua} onChangeText={setRua} />
           </View>
 
           <View style={styles.formRow}>
             <Text style={styles.label}>NÚMERO<Text style={styles.requiredMark}>*</Text></Text>
-            <TextInput style={styles.input} placeholder="Digite o número" placeholderTextColor="#999" value={numero} onChangeText={setNumero} keyboardType="numeric" />
+            <TextInput style={styles.input} placeholder="Digite o número" placeholderTextColor={colors.textHint} value={numero} onChangeText={setNumero} keyboardType="numeric" />
           </View>
 
           <View style={styles.formRow}>
             <Text style={styles.label}>Data de nascimento<Text style={styles.requiredMark}>*</Text></Text>
-            <TextInput style={styles.input} placeholder="DD/MM/AAAA" placeholderTextColor="#999" value={dataNascimento} onChangeText={(text) => setDataNascimento(formatData(text))} keyboardType="numeric" />
+            <TextInput style={styles.input} placeholder="DD/MM/AAAA" placeholderTextColor={colors.textHint} value={dataNascimento} onChangeText={(text) => setDataNascimento(formatData(text))} keyboardType="numeric" />
           </View>
 
           <View style={styles.formRow}>
@@ -444,7 +445,7 @@ export default function CaseFormScreen({ navigation }) {
                       : "radiobox-blank"
                   }
                   size={22}
-                  color="#000"
+                  color={colors.black}
                 />
                 <Text style={styles.radioText}>Sim</Text>
               </TouchableOpacity>
@@ -457,7 +458,7 @@ export default function CaseFormScreen({ navigation }) {
                       : "radiobox-blank"
                   }
                   size={22}
-                  color="#000"
+                  color={colors.black}
                 />
                 <Text style={styles.radioText}>Não</Text>
               </TouchableOpacity>

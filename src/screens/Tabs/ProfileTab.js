@@ -7,6 +7,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from '../../styles/screens/Tabs/ProfileTab.styles';
+import { colors } from '../../styles/theme';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
@@ -50,15 +51,15 @@ const ProfileField = ({ label, fieldKey, value, isReadOnly, onSave }) => {
             disabled={isReadOnly}
             style={{ opacity: isReadOnly ? 0.3 : 1 }}
           >
-            <MaterialCommunityIcons name="pencil-outline" size={22} color="#777" />
+            <MaterialCommunityIcons name="pencil-outline" size={22} color={colors.textMuted} />
           </TouchableOpacity>
         ) : (
           <View style={styles.editingIcons}>
             <TouchableOpacity onPress={handleSave} style={styles.iconBtn}>
-              <MaterialCommunityIcons name="check" size={24} color="#28A745" />
+              <MaterialCommunityIcons name="check" size={24} color={colors.confirm} />
             </TouchableOpacity>
             <TouchableOpacity onPress={handleCancel} style={styles.iconBtn}>
-              <MaterialCommunityIcons name="close" size={24} color="#DC3545" />
+              <MaterialCommunityIcons name="close" size={24} color={colors.cancel} />
             </TouchableOpacity>
           </View>
         )}
@@ -234,7 +235,7 @@ export default function ProfileTab({ navigation }) {
             <View style={styles.avatarContainer}>
               <Image source={getAvatarSource()} style={styles.avatar} contentFit="cover" />
               <TouchableOpacity style={styles.cameraBadge} onPress={alterarFoto}>
-                <MaterialCommunityIcons name="camera" size={20} color="#FFF" />
+                <MaterialCommunityIcons name="camera" size={20} color={colors.white} />
               </TouchableOpacity>
             </View>
           </View>
@@ -251,18 +252,18 @@ export default function ProfileTab({ navigation }) {
           <View style={styles.menuContainer}>
             {userData.tem_senha !== false && (
               <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('ChangePassword')}>
-                <MaterialCommunityIcons name="key-outline" size={22} color="#333" style={styles.menuIcon} />
+                <MaterialCommunityIcons name="key-outline" size={22} color={colors.textPrimary} style={styles.menuIcon} />
                 <Text style={styles.menuText}>Redefinir senha</Text>
               </TouchableOpacity>
             )}
 
             <TouchableOpacity style={styles.menuItem} onPress={handleLogout}>
-              <MaterialCommunityIcons name="logout" size={22} color="#333" style={styles.menuIcon} />
+              <MaterialCommunityIcons name="logout" size={22} color={colors.textPrimary} style={styles.menuIcon} />
               <Text style={styles.menuText}>Sair da conta</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={[styles.menuItem, styles.deleteAccountItem]} onPress={handleDeleteAccount}>
-              <MaterialCommunityIcons name="delete-forever-outline" size={24} color="#D9534F" style={styles.menuIcon} />
+              <MaterialCommunityIcons name="delete-forever-outline" size={24} color={colors.destructive} style={styles.menuIcon} />
               <Text style={[styles.menuText, styles.deleteAccountText]}>Excluir conta</Text>
             </TouchableOpacity>
           </View>

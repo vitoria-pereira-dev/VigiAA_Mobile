@@ -6,6 +6,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Modal, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from '../../styles/screens/Auth/LoginScreen.styles';
+import { colors } from '../../styles/theme';
 WebBrowser.maybeCompleteAuthSession();
 
 // Substitua pelo seu IP ou link do Ngrok
@@ -251,7 +252,7 @@ export default function LoginScreen({ navigation }) {
         keyboardShouldPersistTaps="handled"
       >
         <LinearGradient
-          colors={['#3AC0ED', '#72FC90']}
+          colors={[colors.primary, colors.gradientEnd]}
           style={styles.headerGradient}
         >
           <Image 
@@ -262,7 +263,7 @@ export default function LoginScreen({ navigation }) {
           <Text style={styles.subtitle}>Entre na sua conta</Text>
 
             <View style={styles.inputContainer}>
-              <MaterialCommunityIcons name="email-outline" size={20} color="#777" />
+              <MaterialCommunityIcons name="email-outline" size={20} color={colors.textMuted} />
               <TextInput
                 style={styles.input}
                 placeholder="Nome de Usuário ou Email"
@@ -270,11 +271,11 @@ export default function LoginScreen({ navigation }) {
                 onChangeText={setIdentifier}
                 keyboardType="email-address"
                 autoCapitalize="none"
-                placeholderTextColor="#999"
+                placeholderTextColor={colors.textHint}
               />
             </View>
             <View style={styles.inputContainer}>
-              <MaterialCommunityIcons name="lock-outline" size={20} color="#777" />
+              <MaterialCommunityIcons name="lock-outline" size={20} color={colors.textMuted} />
               <TextInput
                 style={styles.input}
                 placeholder="Senha"
@@ -282,7 +283,7 @@ export default function LoginScreen({ navigation }) {
                 onChangeText={setPassword}
                 secureTextEntry
                 autoCapitalize="none"
-                placeholderTextColor="#999"
+                placeholderTextColor={colors.textHint}
               />
             </View>
 
@@ -307,7 +308,7 @@ export default function LoginScreen({ navigation }) {
 
           {/* --- O BOTÃO AGORA CHAMA A FUNÇÃO --- */}
           <TouchableOpacity style={styles.googleButton} onPress={handleGoogleLogin} disabled={loading}>
-            <MaterialCommunityIcons name="google" size={20} color="#DB4437" />
+            <MaterialCommunityIcons name="google" size={20} color={colors.google} />
             <Text style={styles.googleButtonText}>Continue com Google</Text>
           </TouchableOpacity>
 

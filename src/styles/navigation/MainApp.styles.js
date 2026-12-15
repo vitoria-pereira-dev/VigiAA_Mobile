@@ -1,31 +1,32 @@
 import { StyleSheet } from 'react-native';
+import { colors, spacing, typography } from '../theme';
 
 export const headerGradient = {
-  colors: ['#3AC0ED', '#72FC90'],
+  colors: [colors.primary, colors.gradientEnd],
   start: { x: 0, y: 0 },
   end: { x: 1, y: 0 },
 };
 
-export const notificationIcon = { size: 26, color: '#000' };
+export const notificationIcon = { size: 26, color: colors.black };
 
 export const getTabBarOptions = (bottomInset) => ({
   tabBarStyle: {
-    backgroundColor: '#3AC0ED',
+    backgroundColor: colors.primary,
     // Altura base (60) + o tamanho da barra do sistema
     height: 60 + bottomInset,
     // Empurra os ícones para cima exatamente o tamanho da barra
-    paddingBottom: bottomInset > 0 ? bottomInset : 10,
-    paddingTop: 10,
+    paddingBottom: bottomInset > 0 ? bottomInset : spacing.md,
+    paddingTop: spacing.md,
   },
-  tabBarActiveTintColor: '#000',
-  tabBarInactiveTintColor: 'rgba(0,0,0,0.5)',
+  tabBarActiveTintColor: colors.black,
+  tabBarInactiveTintColor: colors.overlay,
 });
 
 export default StyleSheet.create({
   header: {
     height: 100,
-    paddingTop: 45,
-    paddingHorizontal: 20,
+    paddingTop: spacing.headerTop,
+    paddingHorizontal: spacing.xl,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -38,11 +39,11 @@ export default StyleSheet.create({
     width: 35,
     height: 35,
     resizeMode: 'contain',
-    marginRight: 10,
+    marginRight: spacing.md,
   },
   headerTitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#000',
+    fontSize: typography.size.header,
+    fontWeight: typography.weight.bold,
+    color: colors.black,
   },
 });

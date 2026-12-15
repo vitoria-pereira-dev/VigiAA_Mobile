@@ -4,6 +4,7 @@ import { useHeaderHeight } from '@react-navigation/elements';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from '../../styles/screens/Forms/PositiveCaseFormScreen.styles';
+import { colors } from '../../styles/theme';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
@@ -83,7 +84,7 @@ export default function PositiveCaseFormScreen({ navigation }) {
             placeholder="Nome completo"
             value={nomePaciente}
             onChangeText={setNomePaciente}
-            placeholderTextColor="#999"
+            placeholderTextColor={colors.textHint}
           />
 
           <Text style={styles.label}>CPF</Text>
@@ -93,7 +94,7 @@ export default function PositiveCaseFormScreen({ navigation }) {
             value={cpf}
             onChangeText={setCpf}
             keyboardType="numeric"
-            placeholderTextColor="#999"
+            placeholderTextColor={colors.textHint}
           />
 
           <Text style={styles.label}>Telefone</Text>
@@ -103,7 +104,7 @@ export default function PositiveCaseFormScreen({ navigation }) {
             value={phone}
             onChangeText={setPhone}
             keyboardType="phone-pad"
-            placeholderTextColor="#999"
+            placeholderTextColor={colors.textHint}
           />
 
           <Text style={styles.label}>Local do Teste</Text>

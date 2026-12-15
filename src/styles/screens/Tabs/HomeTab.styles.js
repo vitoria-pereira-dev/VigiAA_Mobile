@@ -1,99 +1,100 @@
 import { StyleSheet } from 'react-native';
+import { borders, colors, spacing, typography } from '../../theme';
 
 export const barChartConfig = {
-  backgroundColor: '#ffffff',
-  backgroundGradientFrom: '#ffffff',
-  backgroundGradientTo: '#ffffff',
+  backgroundColor: colors.chartBackground,
+  backgroundGradientFrom: colors.chartBackground,
+  backgroundGradientTo: colors.chartBackground,
   decimalPlaces: 0,
   color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
   labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-  style: { borderRadius: 16 },
+  style: { borderRadius: borders.radius.xl },
 };
 
 export const lineChartConfig = {
-  backgroundColor: '#ffffff',
-  backgroundGradientFrom: '#ffffff',
-  backgroundGradientTo: '#ffffff',
+  backgroundColor: colors.chartBackground,
+  backgroundGradientFrom: colors.chartBackground,
+  backgroundGradientTo: colors.chartBackground,
   decimalPlaces: 0,
   color: (opacity = 1) => `rgba(0, 122, 255, ${opacity})`,
   labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
   style: {
-    borderRadius: 16
+    borderRadius: borders.radius.xl
   },
   propsForDots: {
     r: '4',
     strokeWidth: '2',
-    stroke: '#007AFF'
+    stroke: colors.chartAccent
   }
 };
 
 export default StyleSheet.create({
-  barChart: { borderRadius: 10 },
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  contentContainer: { padding: 15, paddingBottom: 100 },
-  yearScroll: { marginBottom: 15 },
+  barChart: { borderRadius: borders.radius.md },
+  container: { flex: 1, backgroundColor: colors.mutedBackground },
+  contentContainer: { padding: spacing.lg, paddingBottom: spacing.tabBottom },
+  yearScroll: { marginBottom: spacing.lg },
   yearButton: {
     width: 80,
     height: 40,
-    borderRadius: 20,
+    borderRadius: borders.radius.rounded,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 10,
+    marginRight: spacing.md,
   },
-  yearButtonSelected: { backgroundColor: '#000' },
-  yearButtonUnselected: { backgroundColor: '#E0E0E0' },
-  yearText: { fontSize: 14, fontWeight: 'bold' },
-  yearTextSelected: { color: '#FFF' },
-  yearTextUnselected: { color: '#000' },
+  yearButtonSelected: { backgroundColor: colors.black },
+  yearButtonUnselected: { backgroundColor: colors.divider },
+  yearText: { fontSize: typography.size.body, fontWeight: typography.weight.bold },
+  yearTextSelected: { color: colors.white },
+  yearTextUnselected: { color: colors.black },
   statsScroll: {
     flexDirection: 'row',
-    marginBottom: 15,
+    marginBottom: spacing.lg,
   },
   statCard: {
     width: 140,
-    backgroundColor: '#FFF',
-    padding: 15,
-    borderRadius: 10,
+    backgroundColor: colors.white,
+    padding: spacing.lg,
+    borderRadius: borders.radius.md,
     elevation: 1,
-    marginRight: 10,
+    marginRight: spacing.md,
     height: 100,
     justifyContent: 'space-between',
   },
-  cardTitle: { fontSize: 13, fontWeight: 'bold', color: '#333' },
-  cardValue: { fontSize: 24, fontWeight: 'bold', color: '#000' },
+  cardTitle: { fontSize: typography.size.small, fontWeight: typography.weight.bold, color: colors.textPrimary },
+  cardValue: { fontSize: typography.size.title, fontWeight: typography.weight.bold, color: colors.black },
   chartCard: {
-    backgroundColor: '#FFF',
-    padding: 15,
-    borderRadius: 10,
+    backgroundColor: colors.white,
+    padding: spacing.lg,
+    borderRadius: borders.radius.md,
     elevation: 1,
-    marginBottom: 15,
+    marginBottom: spacing.lg,
     height: 280,
     justifyContent: 'space-between',
   },
   mapCard: {
-    backgroundColor: '#FFF',
-    padding: 15,
-    borderRadius: 10,
+    backgroundColor: colors.white,
+    padding: spacing.lg,
+    borderRadius: borders.radius.md,
     elevation: 1,
-    marginBottom: 15,
+    marginBottom: spacing.lg,
   },
   chartTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 10
+    fontSize: typography.size.bodyLarge,
+    fontWeight: typography.weight.bold,
+    color: colors.black,
+    marginBottom: spacing.md
   },
   mapWrapper: {
     width: '100%',
     height: 350,
-    borderRadius: 12,
+    borderRadius: borders.radius.lg,
     overflow: 'hidden',
-    marginTop: 15,
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
+    marginTop: spacing.lg,
+    borderWidth: borders.width.thin,
+    borderColor: colors.divider,
   },
   mapWebView: {
     flex: 1,
-    backgroundColor: 'transparent',
+    backgroundColor: colors.transparent,
   },
 });

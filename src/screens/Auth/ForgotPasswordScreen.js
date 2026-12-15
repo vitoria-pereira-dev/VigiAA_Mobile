@@ -3,6 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
 import styles from '../../styles/screens/Auth/ForgotPasswordScreen.styles';
+import { colors } from '../../styles/theme';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
@@ -47,7 +48,7 @@ export default function ForgotPasswordScreen({ navigation }) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={headerHeight}  
     >
-      <LinearGradient colors={['#3AC0ED', '#72FC90']} style={styles.headerGradient}>
+      <LinearGradient colors={[colors.primary, colors.gradientEnd]} style={styles.headerGradient}>
         <Image source={require('../../../assets/images/logo-sem-fundo.png')} style={styles.logo} />
         <Text style={styles.title}>VigiAA</Text>
         <Text style={styles.subtitle}>Recuperar Senha</Text>
@@ -65,7 +66,7 @@ export default function ForgotPasswordScreen({ navigation }) {
           onChangeText={setEmail}
           keyboardType="email-address"
           autoCapitalize="none"
-          placeholderTextColor="#999"
+          placeholderTextColor={colors.textHint}
         />
 
         <TouchableOpacity style={styles.button} onPress={handlePasswordReset} disabled={loading}>

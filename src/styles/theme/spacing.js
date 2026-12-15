@@ -1,0 +1,18 @@
+export const spacing = {
+  xxs: 2,
+  xs: 4,
+  compact: 5,
+  sm: 8,
+  md: 10,
+  regular: 12,
+  lg: 15,
+  gutter: 16,
+  comfortable: 18,
+  xl: 20,
+  xxl: 25,
+  section: 30,
+  sectionLarge: 35,
+  sectionBottom: 40,
+  headerTop: 45,
+  tabBottom: 100,
+};

@@ -1,68 +1,69 @@
 import { StyleSheet } from 'react-native';
+import { borders, colors, spacing, typography } from '../../theme';
 
 export default StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: '#FFF',
+    backgroundColor: colors.white,
   },
 
   contentContainer: {
-    padding: 15,
-    paddingBottom: 40,
+    padding: spacing.lg,
+    paddingBottom: spacing.sectionBottom,
   },
 
   // IMAGEM
   newsImage: {
     width: '100%',
     aspectRatio: 1.6,
-    borderRadius: 8,
-    backgroundColor: '#F0F0F0',
-    marginBottom: 12,
+    borderRadius: borders.radius.sm,
+    backgroundColor: colors.formDivider,
+    marginBottom: spacing.regular,
   },
 
   newsDateContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    marginBottom: 8,
+    gap: spacing.xs,
+    marginBottom: spacing.sm,
   },
 
   newsDate: {
-    fontSize: 16,
-    color: '#777',
+    fontSize: typography.size.bodyLarge,
+    color: colors.textMuted,
   },
 
   // TÍTULO
   newsTitle: {
-    fontSize: 18,
-    fontWeight: '500',
-    color: '#222',
-    lineHeight: 24,
+    fontSize: typography.size.sectionTitle,
+    fontWeight: typography.weight.medium,
+    color: colors.newsTitle,
+    lineHeight: typography.lineHeight.relaxed,
     marginBottom: 14,
   },
 
   // TEXTO
   newsText: {
-    fontSize: 14,
-    color: '#333',
-    lineHeight: 24,
+    fontSize: typography.size.body,
+    color: colors.textPrimary,
+    lineHeight: typography.lineHeight.relaxed,
     textAlign: 'left',
   },
 
   // ESTADO VAZIO
   emptyContainer: {
     flex: 1,
-    backgroundColor: '#FFF',
+    backgroundColor: colors.white,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 30,
-    gap: 12,
+    padding: spacing.section,
+    gap: spacing.regular,
   },
 
   emptyText: {
-    fontSize: 14,
-    color: '#777',
+    fontSize: typography.size.body,
+    color: colors.textMuted,
     textAlign: 'center',
   },
 

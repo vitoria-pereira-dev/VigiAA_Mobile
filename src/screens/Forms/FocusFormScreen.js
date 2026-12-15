@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from '../../styles/screens/Forms/FocusFormScreen.styles';
 import neighborhoodsByCity from '../../../assets/data/bairrosPorCidade.json';
+import { colors } from '../../styles/theme';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
 
@@ -355,7 +356,7 @@ export default function FocusFormScreen({ navigation }) {
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
 
         <TouchableOpacity style={styles.gpsButton} onPress={handleGPS}>
-          <MaterialCommunityIcons name="map-marker" size={18} color="#FFF" style={styles.gpsIcon} />
+          <MaterialCommunityIcons name="map-marker" size={18} color={colors.white} style={styles.gpsIcon} />
           <Text style={styles.gpsButtonText}>Capturar localização pelo GPS</Text>
         </TouchableOpacity>
 
@@ -369,13 +370,13 @@ export default function FocusFormScreen({ navigation }) {
             <TextInput
               style={styles.input}
               placeholder="00000-000"
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textHint}
               value={cep}
               onChangeText={handleCepChange}
               keyboardType="numeric"
               maxLength={9}
             />
-            {carregandoCep && <ActivityIndicator size="small" color="#3AC0ED" style={styles.cepIndicator} />}
+            {carregandoCep && <ActivityIndicator size="small" color={colors.primary} style={styles.cepIndicator} />}
           </View>
 
           {/* Select de Município (Santa Catarina) */}
@@ -436,7 +437,7 @@ export default function FocusFormScreen({ navigation }) {
                   <TextInput
                     style={styles.customBairroInput}
                     placeholder="Digite o nome do bairro"
-                    placeholderTextColor="#999"
+                    placeholderTextColor={colors.textHint}
                     value={bairro}
                     onChangeText={setBairro}
                     autoFocus
@@ -447,7 +448,7 @@ export default function FocusFormScreen({ navigation }) {
               <TextInput
                 style={styles.input}
                 placeholder="Digite o nome do bairro"
-                placeholderTextColor="#999"
+                placeholderTextColor={colors.textHint}
                 value={bairro}
                 onChangeText={setBairro}
               />
@@ -456,12 +457,12 @@ export default function FocusFormScreen({ navigation }) {
 
           <View style={styles.formRow}>
             <Text style={styles.label}>RUA<Text style={styles.requiredMark}>*</Text></Text>
-            <TextInput style={styles.input} placeholder="Digite o nome da rua" placeholderTextColor="#999" value={rua} onChangeText={setRua} />
+            <TextInput style={styles.input} placeholder="Digite o nome da rua" placeholderTextColor={colors.textHint} value={rua} onChangeText={setRua} />
           </View>
 
           <View style={styles.formRow}>
             <Text style={styles.label}>NÚMERO<Text style={styles.requiredMark}>*</Text></Text>
-            <TextInput style={styles.input} placeholder="Digite o número" placeholderTextColor="#999" value={numero} onChangeText={setNumero} keyboardType="numeric" />
+            <TextInput style={styles.input} placeholder="Digite o número" placeholderTextColor={colors.textHint} value={numero} onChangeText={setNumero} keyboardType="numeric" />
           </View>
 
           <View style={[styles.formRow, styles.descriptionRow]}>
@@ -469,7 +470,7 @@ export default function FocusFormScreen({ navigation }) {
             <TextInput
               style={[styles.input, styles.textArea]}
               placeholder="Descreva a situação do local."
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textHint}
               value={descricao}
               onChangeText={setDescricao}
               multiline
@@ -485,11 +486,11 @@ export default function FocusFormScreen({ navigation }) {
             {images.length < 5 && (
               <>
                 <TouchableOpacity style={styles.imageBtn} onPress={pickImageGaleria}>
-                  <MaterialCommunityIcons name="image-multiple-outline" size={28} color="#555" />
+                  <MaterialCommunityIcons name="image-multiple-outline" size={28} color={colors.imageAction} />
                   <Text style={styles.imageBtnText}>Galeria</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.imageBtn} onPress={pickImageCamera}>
-                  <MaterialCommunityIcons name="camera-outline" size={28} color="#555" />
+                  <MaterialCommunityIcons name="camera-outline" size={28} color={colors.imageAction} />
                   <Text style={styles.imageBtnText}>Câmera</Text>
                 </TouchableOpacity>
               </>
@@ -499,7 +500,7 @@ export default function FocusFormScreen({ navigation }) {
               <View key={index} style={styles.previewContainer}>
                 <Image source={{ uri }} style={styles.previewImage} />
                 <TouchableOpacity style={styles.removeImageBtn} onPress={() => removerImagem(index)}>
-                  <MaterialCommunityIcons name="close" size={16} color="#FFF" />
+                  <MaterialCommunityIcons name="close" size={16} color={colors.white} />
                 </TouchableOpacity>
               </View>
             ))}

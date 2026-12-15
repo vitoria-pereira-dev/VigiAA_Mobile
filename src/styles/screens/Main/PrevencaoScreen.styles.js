@@ -1,4 +1,5 @@
 import { Dimensions, StyleSheet } from 'react-native';
+import { borders, colors, spacing, typography } from '../../theme';
 
 const screenWidth = Dimensions.get('window').width;
 const MAX_WIDTH = Math.min(screenWidth, 450);
@@ -18,7 +19,7 @@ export default StyleSheet.create({
   container: {
     flex: 1,
     height: '100%',
-    backgroundColor: '#FFF',
+    backgroundColor: colors.white,
   },
   scrollContent: {
     display: 'flex',
@@ -28,16 +29,16 @@ export default StyleSheet.create({
     paddingBottom: 80,
   },
   infoBoxTitleContainer: {
-    backgroundColor: '#fafafa',
-    borderWidth: 2,
-    borderColor: '#F0F0F0',
-    padding: 12,
-    marginBottom: 20,
-    borderRadius: 16,
-    gap: 4,
+    backgroundColor: colors.lightBackground,
+    borderWidth: borders.width.medium,
+    borderColor: colors.formDivider,
+    padding: spacing.regular,
+    marginBottom: spacing.xl,
+    borderRadius: borders.radius.xl,
+    gap: spacing.xs,
   },
-  infoBoxText: { fontSize: 16, color: '#333', lineHeight: 24, fontStyle: 'italic' },
-  infoBoxTitle: { fontSize: 16, fontWeight: 'bold', color: '#000' },
+  infoBoxText: { fontSize: typography.size.bodyLarge, color: colors.textPrimary, lineHeight: typography.lineHeight.relaxed, fontStyle: 'italic' },
+  infoBoxTitle: { fontSize: typography.size.bodyLarge, fontWeight: typography.weight.bold, color: colors.black },
   interactiveArea: {
     position: 'relative',
     width: USABLE_WIDTH,
@@ -71,29 +72,29 @@ export default StyleSheet.create({
   infoBox: {
     position: 'relative',
     zIndex: 2,
-    backgroundColor: '#f7f7f7',
-    padding: 4,
-    borderRadius: 8,
+    backgroundColor: colors.diagramBackground,
+    padding: spacing.xs,
+    borderRadius: borders.radius.sm,
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 4,
-    borderWidth: 1,
-    borderColor: '#04183b36',
+    gap: spacing.xs,
+    borderWidth: borders.width.thin,
+    borderColor: colors.diagramBorder,
     width: ELEMENT_BOX_SIZE_WIDTH,
     height: ELEMENT_BOX_SIZE_HEIGHT,
-    shadowColor: '#000',
+    shadowColor: colors.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.15,
     shadowRadius: 4,
   },
   infoBoxPressed: {
-    backgroundColor: '#e4e4e4',
+    backgroundColor: colors.diagramPressed,
   },
   infoText: {
-    fontSize: 9,
+    fontSize: typography.size.diagram,
     textAlign: 'center',
-    color: '#04183B',
-    fontWeight: '500',
+    color: colors.diagramLine,
+    fontWeight: typography.weight.medium,
   },
   iconImage: {
     flexGrow: 1,
@@ -106,7 +107,7 @@ export default StyleSheet.create({
     position: 'absolute',
     width: 0,
     height: 0,
-    borderColor: '#04183B',
+    borderColor: colors.diagramLine,
     opacity: 0.4,
     borderWidth: 0,
     zIndex: 1,
@@ -218,12 +219,12 @@ export default StyleSheet.create({
   },
 
   // Modal Styles
-  modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center' },
-  modalContent: { width: '85%', backgroundColor: '#FFF', borderRadius: 12, padding: 25, alignItems: 'center', elevation: 5 },
+  modalOverlay: { flex: 1, backgroundColor: colors.overlay, justifyContent: 'center', alignItems: 'center' },
+  modalContent: { width: '85%', backgroundColor: colors.white, borderRadius: borders.radius.lg, padding: spacing.xxl, alignItems: 'center', elevation: 5 },
   closeButton: { position: 'absolute', top: 12, right: 12, zIndex: 1, padding: 6 },
-  modalImage: { width: 100, height: 100, marginBottom: 15, objectFit: 'contain' },
-  modalTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 10, color: '#333', textAlign: 'center' },
-  modalText: { fontSize: 14, color: '#666', textAlign: 'center', marginBottom: 20, lineHeight: 20 },
-  modalButtonSecondary: { backgroundColor: '#3AC0ED', width: '100%', height: 45, borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
-  modalButtonSecondaryText: { color: '#000', fontWeight: 'bold', fontSize: 16 }
+  modalImage: { width: 100, height: 100, marginBottom: spacing.lg, objectFit: 'contain' },
+  modalTitle: { fontSize: typography.size.sectionTitle, fontWeight: typography.weight.bold, marginBottom: spacing.md, color: colors.textPrimary, textAlign: 'center' },
+  modalText: { fontSize: typography.size.body, color: colors.textSecondary, textAlign: 'center', marginBottom: spacing.xl, lineHeight: typography.lineHeight.body },
+  modalButtonSecondary: { backgroundColor: colors.primary, width: '100%', height: 45, borderRadius: borders.radius.sm, justifyContent: 'center', alignItems: 'center' },
+  modalButtonSecondaryText: { color: colors.black, fontWeight: typography.weight.bold, fontSize: typography.size.bodyLarge }
 });

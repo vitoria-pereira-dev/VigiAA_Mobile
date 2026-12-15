@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import styles from '../../styles/screens/Tabs/NewTab.styles';
+import { colors } from '../../styles/theme';
 
 export default function NewTab({ navigation }) {
   return (
@@ -24,7 +25,7 @@ export default function NewTab({ navigation }) {
             <Text style={styles.cardDescription}>Forneça informações necessárias para o cadastro de um local com possíveis focos do mosquito.</Text>
           </View>
           <View style={styles.plusButton}>
-            <MaterialCommunityIcons name="plus" size={24} color="#FFF" />
+            <MaterialCommunityIcons name="plus" size={24} color={colors.white} />
           </View>
         </View>
       </TouchableOpacity>
@@ -45,7 +46,7 @@ export default function NewTab({ navigation }) {
             <Text style={styles.cardDescription}>Forneça informações necessárias para o cadastro de um paciente.</Text>
           </View>
           <View style={styles.plusButton}>
-            <MaterialCommunityIcons name="plus" size={24} color="#FFF" />
+            <MaterialCommunityIcons name="plus" size={24} color={colors.white} />
           </View>
         </View>
       </TouchableOpacity>

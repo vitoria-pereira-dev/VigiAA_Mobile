@@ -4,6 +4,7 @@ import { Image } from 'expo-image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import styles from '../../styles/screens/Main/NoticiasScreen.styles';
+import { colors } from '../../styles/theme';
 
 // CONFIGURAÇÃO DA API
 const API_URL = 'https://froglike-cataleya-quirkily.ngrok-free.dev/api/noticias';
@@ -126,7 +127,7 @@ export default function NoticiasScreen({ navigation }) {
           <MaterialCommunityIcons
             name="calendar-outline"
             size={18}
-            color="#888"
+            color={colors.textSubtle}
           />
 
           <Text style={styles.newsDate}>
@@ -154,7 +155,7 @@ export default function NoticiasScreen({ navigation }) {
         <MaterialCommunityIcons
           name="chevron-left"
           size={22}
-          color={currentPage === 1 ? '#BBB' : '#333'}
+          color={currentPage === 1 ? colors.disabled : colors.textPrimary}
         />
       </TouchableOpacity>
 
@@ -197,7 +198,7 @@ export default function NoticiasScreen({ navigation }) {
         <MaterialCommunityIcons
           name="chevron-right"
           size={22}
-          color={currentPage === totalPages ? '#BBB' : '#333'}
+          color={currentPage === totalPages ? colors.disabled : colors.textPrimary}
         />
       </TouchableOpacity>
 
@@ -214,7 +215,7 @@ export default function NoticiasScreen({ navigation }) {
         <RefreshControl
           refreshing={refreshing}
           onRefresh={handleRefresh}
-          colors={['#0077B6']}
+          colors={[colors.newsAccent]}
         />
       }
     >
@@ -222,7 +223,7 @@ export default function NoticiasScreen({ navigation }) {
       {/* CARREGAMENTO */}
       {loading ? (
         <View style={styles.messageContainer}>
-          <ActivityIndicator size="large" color="#0077B6" />
+          <ActivityIndicator size="large" color={colors.newsAccent} />
         </View>
 
       ) : error ? (
@@ -232,7 +233,7 @@ export default function NoticiasScreen({ navigation }) {
           <MaterialCommunityIcons
             name="alert-circle-outline"
             size={36}
-            color="#999"
+            color={colors.textHint}
           />
 
           <Text style={styles.messageText}>
@@ -256,7 +257,7 @@ export default function NoticiasScreen({ navigation }) {
           <MaterialCommunityIcons
             name="newspaper-variant-outline"
             size={40}
-            color="#999"
+            color={colors.textHint}
           />
 
           <Text style={styles.messageText}>

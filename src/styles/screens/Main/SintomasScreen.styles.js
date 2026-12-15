@@ -1,28 +1,29 @@
 import { StyleSheet } from 'react-native';
+import { borders, colors, spacing, typography } from '../../theme';
 
 export default StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFF' },
+  container: { flex: 1, backgroundColor: colors.white },
   header: {
     height: 90,
-    paddingTop: 45, // Espaço para a barra de status do celular
-    paddingHorizontal: 20,
+    paddingTop: spacing.headerTop, // Espaço para a barra de status do celular
+    paddingHorizontal: spacing.xl,
     flexDirection: 'row',
     alignItems: 'center',
   },
-  backButton: { marginRight: 15 },
-  headerTitle: { fontSize: 22, fontWeight: 'bold', color: '#000' },
+  backButton: { marginRight: spacing.lg },
+  headerTitle: { fontSize: typography.size.header, fontWeight: typography.weight.bold, color: colors.black },
 
-  scrollContent: { padding: 15, paddingBottom: 50 },
+  scrollContent: { padding: spacing.lg, paddingBottom: 50 },
 
   infoBox: {
-    backgroundColor: '#E0F7FA', // Azul claro correspondente ao do Kivy
-    padding: 15,
-    borderRadius: 15,
-    marginBottom: 20,
+    backgroundColor: colors.symptomBackground, // Azul claro correspondente ao do Kivy
+    padding: spacing.lg,
+    borderRadius: borders.radius.card,
+    marginBottom: spacing.xl,
   },
-  infoText: { fontSize: 14, fontWeight: 'bold', color: '#333', textAlign: 'center' },
+  infoText: { fontSize: typography.size.body, fontWeight: typography.weight.bold, color: colors.textPrimary, textAlign: 'center' },
 
-  sectionTitle: { fontSize: 18, fontWeight: 'bold', color: '#000', marginBottom: 15, marginTop: 10 },
+  sectionTitle: { fontSize: typography.size.sectionTitle, fontWeight: typography.weight.bold, color: colors.black, marginBottom: spacing.lg, marginTop: spacing.md },
 
   // O truque para simular o GridLayout de 3 colunas
   gridContainer: {
@@ -34,17 +35,17 @@ export default StyleSheet.create({
   card: {
     width: '31%', // Deixa espaço para o respiro entre os 3 itens
     height: 130, // Mesma altura aproximada do Kivy
-    backgroundColor: '#FFF',
-    borderRadius: 12,
+    backgroundColor: colors.white,
+    borderRadius: borders.radius.lg,
     elevation: 2, // Sombra no Android
-    shadowColor: '#000', // Sombra no iOS
+    shadowColor: colors.black, // Sombra no iOS
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.2,
     shadowRadius: 1.41,
-    marginBottom: 15,
+    marginBottom: spacing.lg,
     overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: '#F0F0F0',
+    borderWidth: borders.width.thin,
+    borderColor: colors.formDivider,
   },
   cardImage: {
     width: '100%',
@@ -55,13 +56,13 @@ export default StyleSheet.create({
     height: '25%',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 2,
-    paddingTop: 2,
+    paddingHorizontal: spacing.xxs,
+    paddingTop: spacing.xxs,
   },
   cardText: {
-    fontSize: 10,
+    fontSize: typography.size.micro,
     textAlign: 'center',
-    color: '#000',
-    fontWeight: '500',
+    color: colors.black,
+    fontWeight: typography.weight.medium,
   },
 });

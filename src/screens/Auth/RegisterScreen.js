@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from '../../styles/screens/Auth/RegisterScreen.styles';
+import { colors } from '../../styles/theme';
 
 // O mesmo endereço do seu config.py / ngrok
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
@@ -70,7 +71,7 @@ export default function RegisterScreen({ navigation }) {
     >
       <View style={styles.container}>
         <LinearGradient
-          colors={['#3AC0ED', '#72FC90']}
+          colors={[colors.primary, colors.gradientEnd]}
           style={styles.headerGradient}
         >
           <Image 
@@ -88,14 +89,14 @@ export default function RegisterScreen({ navigation }) {
               placeholder="Nome"
               value={nome}
               onChangeText={setNome}
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textHint}
             />
             <TextInput
               style={styles.input}
               placeholder="Sobrenome"
               value={sobrenome}
               onChangeText={setSobrenome}
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textHint}
             />
             <TextInput
               style={styles.input}
@@ -103,7 +104,7 @@ export default function RegisterScreen({ navigation }) {
               value={usuario}
               onChangeText={setUsuario}
               autoCapitalize="none"
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textHint}
             />
             <TextInput
               style={styles.input}
@@ -112,7 +113,7 @@ export default function RegisterScreen({ navigation }) {
               onChangeText={setEmail}
               keyboardType="email-address"
               autoCapitalize="none"
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textHint}
             />
             <TextInput
               style={styles.input}
@@ -120,7 +121,7 @@ export default function RegisterScreen({ navigation }) {
               value={senha}
               onChangeText={setSenha}
               secureTextEntry
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textHint}
             />
             <TextInput
               style={styles.input}
@@ -128,7 +129,7 @@ export default function RegisterScreen({ navigation }) {
               value={confirmaSenha}
               onChangeText={setConfirmaSenha}
               secureTextEntry
-              placeholderTextColor="#999"
+              placeholderTextColor={colors.textHint}
             />
           </View>
 

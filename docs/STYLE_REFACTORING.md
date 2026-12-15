@@ -405,16 +405,17 @@ Não alterar a aparência nesta etapa.
 
 ### Etapa 7 — Implementação do Theme
 
-**Status: Pendente.**
+**Status: Implementada. Validação visual individual pendente.**
 
-- [ ] Definir a paleta de cores.
-- [ ] Definir a tipografia.
-- [ ] Definir os espaçamentos.
-- [ ] Definir as bordas.
-- [ ] Definir outras constantes necessárias.
-- [ ] Centralizar as exportações.
-- [ ] Substituir valores existentes pelas constantes correspondentes.
-- [ ] Validar as alterações.
+- [x] Definir a paleta de cores.
+- [x] Definir a tipografia.
+- [x] Definir os espaçamentos.
+- [x] Definir as bordas.
+- [x] Definir outras constantes necessárias.
+- [x] Centralizar as exportações.
+- [x] Substituir valores existentes pelas constantes correspondentes.
+- [x] Validar a equivalência dos valores, a exportação Android e a navegação nas abas.
+- [ ] Comparar visualmente as telas individuais.
 
 Diferenças entre valores semelhantes não deverão ser eliminadas automaticamente sem aprovação.
 
@@ -557,3 +558,11 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - Análise estática de 16 arquivos e seus consumidores no commit `a6be669`. Foram encontrados 284 estilos, 272 com referência e 38 grupos de definições idênticas.
 - Os 12 estilos sem referência permanecem para revisão. A validação individual das telas da Etapa 5 continua pendente.
 - Próxima etapa prevista — implementação do Theme.
+
+### Etapa 7 — Implementação do Theme (15/12/2026)
+
+- Base de comparação em `d460bdd`. Criados `colors.js`, `typography.js`, `spacing.js`, `borders.js` e `index.js` em `src/styles/theme/`, com exportações nomeadas. Atualizados os 16 arquivos de estilos, 13 telas com propriedades visuais e este registro. Nenhum arquivo removido.
+- Foram substituídos 675 valores por referências a 88 constantes. Mantidas as grafias originais de cores equivalentes. Fórmulas responsivas, geometria da ilustração, valores específicos de componentes e funções de opacidade dos gráficos continuam locais.
+- A comparação das árvores sintáticas dos 29 consumidores, após resolver os valores do Theme e retirar a nova importação, confirmou equivalência com os originais. Todas as constantes têm referência. O bundle Android foi gerado e as quatro abas exibiram conteúdo no emulador, com retorno a Início.
+- Pendente a comparação visual individual, incluindo formulários, teclado e rolagem. O mapeamento da Etapa 6 continua como registro da versão anterior ao Theme.
+- Próxima etapa prevista — estilos globais compartilhados.

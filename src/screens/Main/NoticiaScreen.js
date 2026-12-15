@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { ScrollView, Text, View } from 'react-native';
 import styles from '../../styles/screens/Main/NoticiaScreen.styles';
+import { colors } from '../../styles/theme';
 
 export default function NoticiaDetalheScreen({ route }) {
   // RECEBE OS DADOS DA NOTÍCIA
@@ -14,7 +15,7 @@ export default function NoticiaDetalheScreen({ route }) {
         <MaterialCommunityIcons
           name="newspaper-variant-outline"
           size={42}
-          color="#999"
+          color={colors.textHint}
         />
 
         <Text style={styles.emptyText}>
@@ -44,7 +45,7 @@ export default function NoticiaDetalheScreen({ route }) {
         <MaterialCommunityIcons
           name="calendar-outline"
           size={20}
-          color="#888"
+          color={colors.textSubtle}
         />
 
         <Text style={styles.newsDate}>
