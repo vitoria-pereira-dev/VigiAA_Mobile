@@ -4,7 +4,8 @@ import { Picker } from '@react-native-picker/picker';
 import { useHeaderHeight } from '@react-navigation/elements';
 import * as Location from 'expo-location';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import styles from '../../styles/screens/Forms/CaseFormScreen.styles';
 import neighborhoodsByCity from '../../../assets/data/bairrosPorCidade.json';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
@@ -312,22 +313,22 @@ export default function CaseFormScreen({ navigation }) {
         keyboardShouldPersistTaps="handled"
       >
         <TouchableOpacity style={styles.gpsButton} onPress={handleGPS}>
-          <MaterialCommunityIcons name="map-marker" size={18} color="#FFF" style={{ marginRight: 8 }} />
+          <MaterialCommunityIcons name="map-marker" size={18} color="#FFF" style={styles.gpsIcon} />
           <Text style={styles.gpsButtonText}>Capturar localização pelo GPS</Text>
         </TouchableOpacity>
 
-        <Text style={styles.mandatoryText}>Campos marcados com <Text style={{ color: 'red' }}>*</Text> são obrigatórios</Text>
+        <Text style={styles.mandatoryText}>Campos marcados com <Text style={styles.requiredMark}>*</Text> são obrigatórios</Text>
 
         <View style={styles.formContainer}>
           <View style={styles.formRow}>
             <Text style={styles.label}>
-              Data da notificação<Text style={{ color: 'red' }}>*</Text>
+              Data da notificação<Text style={styles.requiredMark}>*</Text>
             </Text>
             <TextInput style={styles.input} placeholder="DD/MM/AAAA" placeholderTextColor="#999" value={dataNotificacao} onChangeText={(text) => setDataNotificacao(formatData(text))} keyboardType="numeric" />
           </View>
 
           <View style={styles.formRow}>
-            <Text style={styles.label}>CEP<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>CEP<Text style={styles.requiredMark}>*</Text></Text>
             <TextInput
               style={styles.input}
               placeholder="00000-000"
@@ -337,12 +338,12 @@ export default function CaseFormScreen({ navigation }) {
               keyboardType="numeric"
               maxLength={9}
             />
-            {carregandoCep && <ActivityIndicator size="small" color="#3AC0ED" style={{ marginLeft: 8 }} />}
+            {carregandoCep && <ActivityIndicator size="small" color="#3AC0ED" style={styles.cepIndicator} />}
           </View>
 
           {/* Select de Município (Santa Catarina) */}
           <View style={styles.formRow}>
-            <Text style={styles.label}>MUNICÍPIO<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>MUNICÍPIO<Text style={styles.requiredMark}>*</Text></Text>
             <View style={styles.pickerContainer}>
               <Picker
                 selectedValue={municipio}
@@ -363,7 +364,7 @@ export default function CaseFormScreen({ navigation }) {
 
           {/* Campo Bairro: Select se a cidade estiver no JSON, ou Input direto caso contrário */}
           <View style={styles.formRow}>
-            <Text style={styles.label}>BAIRRO<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>BAIRRO<Text style={styles.requiredMark}>*</Text></Text>
             {!municipio || cidadeNoJson ? (
               <View style={styles.bairroWrapper}>
                 <View style={styles.pickerContainer}>
@@ -417,22 +418,22 @@ export default function CaseFormScreen({ navigation }) {
           </View>
 
           <View style={styles.formRow}>
-            <Text style={styles.label}>RUA<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>RUA<Text style={styles.requiredMark}>*</Text></Text>
             <TextInput style={styles.input} placeholder="Digite o nome da rua" placeholderTextColor="#999" value={rua} onChangeText={setRua} />
           </View>
 
           <View style={styles.formRow}>
-            <Text style={styles.label}>NÚMERO<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>NÚMERO<Text style={styles.requiredMark}>*</Text></Text>
             <TextInput style={styles.input} placeholder="Digite o número" placeholderTextColor="#999" value={numero} onChangeText={setNumero} keyboardType="numeric" />
           </View>
 
           <View style={styles.formRow}>
-            <Text style={styles.label}>Data de nascimento<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>Data de nascimento<Text style={styles.requiredMark}>*</Text></Text>
             <TextInput style={styles.input} placeholder="DD/MM/AAAA" placeholderTextColor="#999" value={dataNascimento} onChangeText={(text) => setDataNascimento(formatData(text))} keyboardType="numeric" />
           </View>
 
           <View style={styles.formRow}>
-            <Text style={styles.label}>Teste positivo<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>Teste positivo<Text style={styles.requiredMark}>*</Text></Text>
             <View style={styles.radioGroup}>
 
               <TouchableOpacity style={styles.radioOption} onPress={() => setTestePositivo(true)}>
@@ -475,24 +476,3 @@ export default function CaseFormScreen({ navigation }) {
     </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  scrollContent: { paddingHorizontal: 20, paddingBottom: 40, paddingTop: 20 },
-  gpsButton: { backgroundColor: '#3AC0ED', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, borderRadius: 8, marginBottom: 15, marginHorizontal: 30 },
-  gpsButtonText: { color: '#FFF', fontWeight: 'bold', fontSize: 14 },
-  mandatoryText: { fontSize: 11, color: '#333', marginBottom: 15 },
-  formContainer: { borderTopWidth: 1, borderTopColor: '#F0F0F0' },
-  formRow: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: '#F0F0F0', minHeight: 60 },
-  label: { width: 110, fontSize: 12, fontWeight: 'bold', color: '#000' },
-  input: { flex: 1, fontSize: 14, color: '#333', paddingVertical: 10, height: 50 },
-  pickerContainer: { flex: 1, justifyContent: 'center', color: '#333' },
-  pickerElement: { color: '#333', fontSize: 14 },
-  bairroWrapper: { flex: 1 },
-  customBairroInput: { height: 50, fontSize: 14, paddingVertical: 10, color: '#333' },
-  radioGroup: { flex: 1, flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },
-  radioOption: { flexDirection: 'row', alignItems: 'center', marginRight: 25 },
-  radioText: { fontSize: 14, color: '#000', marginLeft: 8 },
-  submitButton: { backgroundColor: '#3AC0ED', height: 55, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginTop: 35 },
-  submitButtonText: { color: '#000', fontWeight: 'bold', fontSize: 16 },
-});

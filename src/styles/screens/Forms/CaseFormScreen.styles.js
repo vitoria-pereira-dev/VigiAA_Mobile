@@ -1,0 +1,25 @@
+import { StyleSheet } from 'react-native';
+
+export default StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#F5F5F5' },
+  scrollContent: { paddingHorizontal: 20, paddingBottom: 40, paddingTop: 20 },
+  gpsButton: { backgroundColor: '#3AC0ED', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, borderRadius: 8, marginBottom: 15, marginHorizontal: 30 },
+  gpsButtonText: { color: '#FFF', fontWeight: 'bold', fontSize: 14 },
+  mandatoryText: { fontSize: 11, color: '#333', marginBottom: 15 },
+  gpsIcon: { marginRight: 8 },
+  requiredMark: { color: 'red' },
+  cepIndicator: { marginLeft: 8 },
+  formContainer: { borderTopWidth: 1, borderTopColor: '#F0F0F0' },
+  formRow: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: '#F0F0F0', minHeight: 60 },
+  label: { width: 110, fontSize: 12, fontWeight: 'bold', color: '#000' },
+  input: { flex: 1, fontSize: 14, color: '#333', paddingVertical: 10, height: 50 },
+  pickerContainer: { flex: 1, justifyContent: 'center', color: '#333' },
+  pickerElement: { color: '#333', fontSize: 14 },
+  bairroWrapper: { flex: 1 },
+  customBairroInput: { height: 50, fontSize: 14, paddingVertical: 10, color: '#333' },
+  radioGroup: { flex: 1, flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },
+  radioOption: { flexDirection: 'row', alignItems: 'center', marginRight: 25 },
+  radioText: { fontSize: 14, color: '#000', marginLeft: 8 },
+  submitButton: { backgroundColor: '#3AC0ED', height: 55, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginTop: 35 },
+  submitButtonText: { color: '#000', fontWeight: 'bold', fontSize: 16 },
+});

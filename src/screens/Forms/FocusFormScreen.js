@@ -6,7 +6,8 @@ import * as FileSystem from 'expo-file-system/legacy';
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import styles from '../../styles/screens/Forms/FocusFormScreen.styles';
 import neighborhoodsByCity from '../../../assets/data/bairrosPorCidade.json';
 
 const API_URL = "https://froglike-cataleya-quirkily.ngrok-free.dev";
@@ -354,17 +355,17 @@ export default function FocusFormScreen({ navigation }) {
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
 
         <TouchableOpacity style={styles.gpsButton} onPress={handleGPS}>
-          <MaterialCommunityIcons name="map-marker" size={18} color="#FFF" style={{ marginRight: 8 }} />
+          <MaterialCommunityIcons name="map-marker" size={18} color="#FFF" style={styles.gpsIcon} />
           <Text style={styles.gpsButtonText}>Capturar localização pelo GPS</Text>
         </TouchableOpacity>
 
         <Text style={styles.mandatoryText}>
-          Campos marcados com <Text style={{ color: 'red' }}>*</Text> são obrigatórios
+          Campos marcados com <Text style={styles.requiredMark}>*</Text> são obrigatórios
         </Text>
 
         <View style={styles.formContainer}>
           <View style={styles.formRow}>
-            <Text style={styles.label}>CEP<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>CEP<Text style={styles.requiredMark}>*</Text></Text>
             <TextInput
               style={styles.input}
               placeholder="00000-000"
@@ -374,12 +375,12 @@ export default function FocusFormScreen({ navigation }) {
               keyboardType="numeric"
               maxLength={9}
             />
-            {carregandoCep && <ActivityIndicator size="small" color="#3AC0ED" style={{ marginLeft: 8 }} />}
+            {carregandoCep && <ActivityIndicator size="small" color="#3AC0ED" style={styles.cepIndicator} />}
           </View>
 
           {/* Select de Município (Santa Catarina) */}
           <View style={styles.formRow}>
-            <Text style={styles.label}>MUNICÍPIO<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>MUNICÍPIO<Text style={styles.requiredMark}>*</Text></Text>
             <View style={styles.pickerContainer}>
               <Picker
                 selectedValue={municipio}
@@ -400,7 +401,7 @@ export default function FocusFormScreen({ navigation }) {
 
           {/* Campo Bairro: Select se a cidade estiver no JSON, ou Input direto caso contrário */}
           <View style={styles.formRow}>
-            <Text style={styles.label}>BAIRRO<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>BAIRRO<Text style={styles.requiredMark}>*</Text></Text>
             {!municipio || cidadeNoJson ? (
               <View style={styles.bairroWrapper}>
                 <View style={styles.pickerContainer}>
@@ -454,17 +455,17 @@ export default function FocusFormScreen({ navigation }) {
           </View>
 
           <View style={styles.formRow}>
-            <Text style={styles.label}>RUA<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>RUA<Text style={styles.requiredMark}>*</Text></Text>
             <TextInput style={styles.input} placeholder="Digite o nome da rua" placeholderTextColor="#999" value={rua} onChangeText={setRua} />
           </View>
 
           <View style={styles.formRow}>
-            <Text style={styles.label}>NÚMERO<Text style={{ color: 'red' }}>*</Text></Text>
+            <Text style={styles.label}>NÚMERO<Text style={styles.requiredMark}>*</Text></Text>
             <TextInput style={styles.input} placeholder="Digite o número" placeholderTextColor="#999" value={numero} onChangeText={setNumero} keyboardType="numeric" />
           </View>
 
-          <View style={[styles.formRow, { alignItems: 'flex-start', borderBottomWidth: 0 }]}>
-            <Text style={[styles.label, { marginTop: 15 }]}>DESCRIÇÃO</Text>
+          <View style={[styles.formRow, styles.descriptionRow]}>
+            <Text style={[styles.label, styles.descriptionLabel]}>DESCRIÇÃO</Text>
             <TextInput
               style={[styles.input, styles.textArea]}
               placeholder="Descreva a situação do local."
@@ -513,35 +514,3 @@ export default function FocusFormScreen({ navigation }) {
     </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  scrollContent: { paddingHorizontal: 20, paddingBottom: 40, paddingTop: 20 },
-  gpsButton: { backgroundColor: '#3AC0ED', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, borderRadius: 8, marginBottom: 15, marginHorizontal: 30 },
-  gpsButtonText: { color: '#FFF', fontWeight: 'bold', fontSize: 14 },
-  mandatoryText: { fontSize: 11, color: '#333', marginBottom: 15 },
-  formContainer: { borderTopWidth: 1, borderTopColor: '#F0F0F0' },
-  formRow: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: '#F0F0F0', minHeight: 60 },
-  label: { width: 100, fontSize: 12, fontWeight: 'bold', color: '#000' },
-  input: { flex: 1, fontSize: 14, color: '#333', paddingVertical: 10, height: 50 },
-  pickerContainer: { flex: 1, justifyContent: 'center', color: '#333' },
-  pickerElement: { color: '#333', fontSize: 14 },
-  bairroWrapper: { flex: 1 },
-  customBairroInput: { height: 50, fontSize: 14, paddingVertical: 10, color: '#333' },
-  textArea: { height: 80, textAlignVertical: 'top', marginTop: 5 },
-
-  // Estilos da Galeria
-  imageSection: { marginTop: 10, borderTopWidth: 1, borderTopColor: '#F0F0F0', paddingTop: 15 },
-  imageLabel: { fontSize: 12, fontWeight: 'bold', color: '#000', marginBottom: 10 },
-  imageScrollContainer: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  imageBtn: { width: 80, height: 80, backgroundColor: '#F0F0F0', borderRadius: 12, justifyContent: 'center', alignItems: 'center' },
-  imageBtnText: { fontSize: 11, color: '#555', marginTop: 5, fontWeight: '500' },
-
-  // Estilo da Miniatura (Thumbnail)
-  previewContainer: { width: 80, height: 80, borderRadius: 12, overflow: 'hidden', position: 'relative' },
-  previewImage: { width: '100%', height: '100%', resizeMode: 'cover' },
-  removeImageBtn: { position: 'absolute', top: 4, right: 4, backgroundColor: 'rgba(255,0,0,0.8)', width: 24, height: 24, borderRadius: 12, justifyContent: 'center', alignItems: 'center' },
-
-  submitButton: { backgroundColor: '#3AC0ED', height: 55, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginTop: 35 },
-  submitButtonText: { color: '#000', fontWeight: 'bold', fontSize: 16 },
-});

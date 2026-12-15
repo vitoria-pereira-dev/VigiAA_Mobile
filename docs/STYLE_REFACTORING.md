@@ -519,3 +519,10 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - Em 15/12/2026, os 29 estilos de `src/screens/Auth/LoginScreen.js` foram movidos para `src/styles/screens/Auth/LoginScreen.styles.js`. O negrito dos dois textos legais passou a usar `termsEmphasis`. Sintaxe, equivalência dos estilos e exportação Android verificadas. Testes em dispositivo pendentes.
 - Em 15/12/2026, os 12 estilos de `src/screens/Auth/RegisterScreen.js` foram movidos para `src/styles/screens/Auth/RegisterScreen.styles.js`. Todos são usados. Sintaxe, equivalência dos estilos e exportação Android verificadas.
 - Extração concluída nas quatro telas de Auth. Validação visual e funcional em dispositivo pendente.
+
+### Etapa 5 — Forms (15/12/2026)
+
+- Extraídos os estilos de `CaseFormScreen.js` (21), `FocusFormScreen.js` (29) e `PositiveCaseFormScreen.js` (11) de `src/screens/Forms/` para os respectivos arquivos `.styles.js` em `src/styles/screens/Forms/`. Nenhum arquivo removido.
+- Mantidos os valores, a ordem dos estilos combinados e os ajustes de teclado. Em PositiveCaseFormScreen, preservados quatro estilos sem uso local para revisão posterior (`header`, `backButton`, `headerTitle` e `textArea`).
+- Sintaxe, referências, equivalência e exportação Android verificadas. O emulador estava no login. A validação visual e funcional dos formulários permanece pendente.
+- Próxima categoria prevista — Main.
