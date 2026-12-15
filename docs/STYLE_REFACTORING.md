@@ -526,3 +526,11 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - Mantidos os valores, a ordem dos estilos combinados e os ajustes de teclado. Em PositiveCaseFormScreen, preservados quatro estilos sem uso local para revisão posterior (`header`, `backButton`, `headerTitle` e `textArea`).
 - Sintaxe, referências, equivalência e exportação Android verificadas. O emulador estava no login. A validação visual e funcional dos formulários permanece pendente.
 - Próxima categoria prevista — Main.
+
+### Etapa 5 — Main (15/12/2026)
+
+- Extraídos os estilos de `NoticiaScreen` (9), `NoticiasScreen` (20), `PrevencaoScreen` (45) e `SintomasScreen` (13) de `src/screens/Main/` para os respectivos arquivos `.styles.js` em `src/styles/screens/Main/`. Nenhum arquivo removido.
+- Os cálculos de dimensões e as 12 posições dos pontos interativos ficaram em `PrevencaoScreen.styles.js`. As condições da paginação continuam na tela de notícias.
+- Preservados para revisão os estilos sem uso local `modalButtonSecondary` e `modalButtonSecondaryText` em Prevenção e `header`, `backButton` e `headerTitle` em Sintomas.
+- Sintaxe, referências e exportação Android verificadas. Validação visual e funcional pendente.
+- Próxima categoria prevista — Tabs.
