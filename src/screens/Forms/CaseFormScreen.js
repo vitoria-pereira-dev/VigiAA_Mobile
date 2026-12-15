@@ -315,7 +315,7 @@ export default function CaseFormScreen({ navigation }) {
         keyboardShouldPersistTaps="handled"
       >
         <TouchableOpacity style={buttons.location} onPress={handleGPS}>
-          <MaterialCommunityIcons name="map-marker" size={18} color={colors.white} style={buttons.locationIcon} />
+          <MaterialCommunityIcons name="map-marker" size={18} color={colors.black} style={buttons.locationIcon} />
           <Text style={buttons.locationText}>Capturar localização pelo GPS</Text>
         </TouchableOpacity>
 
@@ -326,7 +326,7 @@ export default function CaseFormScreen({ navigation }) {
             <Text style={styles.label}>
               Data da notificação<Text style={forms.requiredMark}>*</Text>
             </Text>
-            <TextInput style={forms.rowInput} placeholder="DD/MM/AAAA" placeholderTextColor={colors.textHint} value={dataNotificacao} onChangeText={(text) => setDataNotificacao(formatData(text))} keyboardType="numeric" />
+            <TextInput style={forms.rowInput} placeholder="DD/MM/AAAA" placeholderTextColor={colors.textSecondary} value={dataNotificacao} onChangeText={(text) => setDataNotificacao(formatData(text))} keyboardType="numeric" />
           </View>
 
           <View style={forms.row}>
@@ -334,7 +334,7 @@ export default function CaseFormScreen({ navigation }) {
             <TextInput
               style={forms.rowInput}
               placeholder="00000-000"
-              placeholderTextColor={colors.textHint}
+              placeholderTextColor={colors.textSecondary}
               value={cep}
               onChangeText={handleCepChange}
               keyboardType="numeric"
@@ -401,7 +401,7 @@ export default function CaseFormScreen({ navigation }) {
                   <TextInput
                     style={forms.customNeighborhoodInput}
                     placeholder="Digite o nome do bairro"
-                    placeholderTextColor={colors.textHint}
+                    placeholderTextColor={colors.textSecondary}
                     value={bairro}
                     onChangeText={setBairro}
                     autoFocus
@@ -412,7 +412,7 @@ export default function CaseFormScreen({ navigation }) {
               <TextInput
                 style={forms.rowInput}
                 placeholder="Digite o nome do bairro"
-                placeholderTextColor={colors.textHint}
+                placeholderTextColor={colors.textSecondary}
                 value={bairro}
                 onChangeText={setBairro}
               />
@@ -421,17 +421,17 @@ export default function CaseFormScreen({ navigation }) {
 
           <View style={forms.row}>
             <Text style={styles.label}>RUA<Text style={forms.requiredMark}>*</Text></Text>
-            <TextInput style={forms.rowInput} placeholder="Digite o nome da rua" placeholderTextColor={colors.textHint} value={rua} onChangeText={setRua} />
+            <TextInput style={forms.rowInput} placeholder="Digite o nome da rua" placeholderTextColor={colors.textSecondary} value={rua} onChangeText={setRua} />
           </View>
 
           <View style={forms.row}>
             <Text style={styles.label}>NÚMERO<Text style={forms.requiredMark}>*</Text></Text>
-            <TextInput style={forms.rowInput} placeholder="Digite o número" placeholderTextColor={colors.textHint} value={numero} onChangeText={setNumero} keyboardType="numeric" />
+            <TextInput style={forms.rowInput} placeholder="Digite o número" placeholderTextColor={colors.textSecondary} value={numero} onChangeText={setNumero} keyboardType="numeric" />
           </View>
 
           <View style={forms.row}>
             <Text style={styles.label}>Data de nascimento<Text style={forms.requiredMark}>*</Text></Text>
-            <TextInput style={forms.rowInput} placeholder="DD/MM/AAAA" placeholderTextColor={colors.textHint} value={dataNascimento} onChangeText={(text) => setDataNascimento(formatData(text))} keyboardType="numeric" />
+            <TextInput style={forms.rowInput} placeholder="DD/MM/AAAA" placeholderTextColor={colors.textSecondary} value={dataNascimento} onChangeText={(text) => setDataNascimento(formatData(text))} keyboardType="numeric" />
           </View>
 
           <View style={forms.row}>

@@ -33,7 +33,7 @@ export const forms = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   requiredMark: {
-    color: colors.error,
+    color: colors.requiredMark,
   },
   cepIndicator: {
     marginLeft: spacing.sm,

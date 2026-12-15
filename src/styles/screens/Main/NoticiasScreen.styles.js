@@ -46,7 +46,7 @@ export default StyleSheet.create({
 
   newsDate: {
     fontSize: typography.size.body,
-    color: colors.textMuted,
+    color: colors.textSecondary,
   },
 
   // PAGINAÇÃO

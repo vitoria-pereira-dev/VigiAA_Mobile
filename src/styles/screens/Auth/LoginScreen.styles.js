@@ -32,12 +32,12 @@ export default StyleSheet.create({
     alignItems: 'center',
     marginTop: spacing.md,
   },
-  errorText: { color: colors.error, marginTop: spacing.md, fontSize: typography.size.caption },
+  errorText: { color: colors.loginError, marginTop: spacing.md, fontSize: typography.size.caption },
   footer: { flex: 0.35, padding: spacing.section, justifyContent: 'center', backgroundColor: colors.white },
   forgotPassword: { color: colors.link, textAlign: 'center', fontWeight: typography.weight.bold, marginBottom: spacing.xl },
   dividerContainer: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.xl },
   dividerLine: { flex: 1, height: 1, backgroundColor: colors.divider },
-  dividerText: { marginHorizontal: spacing.md, color: colors.textHint, fontSize: typography.size.caption },
+  dividerText: { marginHorizontal: spacing.md, color: colors.textSecondary, fontSize: typography.size.caption },
   googleButton: {
     flexDirection: 'row',
     backgroundColor: colors.mutedBackground,
@@ -50,14 +50,14 @@ export default StyleSheet.create({
     marginBottom: spacing.xl,
   },
   googleButtonText: { color: colors.black, marginLeft: spacing.md, fontWeight: typography.weight.medium },
-  termsText: { textAlign: 'center', color: colors.textHint, fontSize: typography.size.finePrint, marginBottom: spacing.xl },
+  termsText: { textAlign: 'center', color: colors.textSecondary, fontSize: typography.size.finePrint, marginBottom: spacing.xl },
   termsEmphasis: { fontWeight: typography.weight.bold },
-  registerText: { color: colors.textHint },
+  registerText: { color: colors.textSecondary },
   
   // Modal Styles
   modalTitle: { fontSize: typography.size.sectionTitle, fontWeight: typography.weight.bold, marginBottom: spacing.md, color: colors.textPrimary },
   modalButtonPrimary: { backgroundColor: colors.primary, width: '100%', height: 45, borderRadius: borders.radius.sm, justifyContent: 'center', alignItems: 'center', marginBottom: spacing.md },
   modalButtonPrimaryText: { fontWeight: typography.weight.bold, color: colors.black },
   modalButtonSecondary: { width: '100%', height: 45, justifyContent: 'center', alignItems: 'center' },
-  modalButtonSecondaryText: { color: colors.textSubtle, fontWeight: typography.weight.bold },
+  modalButtonSecondaryText: { color: colors.textSecondary, fontWeight: typography.weight.bold },
 })

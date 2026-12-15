@@ -26,7 +26,7 @@ export default StyleSheet.create({
 
   newsDate: {
     fontSize: typography.size.bodyLarge,
-    color: colors.textMuted,
+    color: colors.textSecondary,
   },
 
   // TÍTULO

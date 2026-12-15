@@ -272,7 +272,7 @@ export default function LoginScreen({ navigation }) {
                 onChangeText={setIdentifier}
                 keyboardType="email-address"
                 autoCapitalize="none"
-                placeholderTextColor={colors.textHint}
+                placeholderTextColor={colors.textSecondary}
               />
             </View>
             <View style={styles.inputContainer}>
@@ -284,7 +284,7 @@ export default function LoginScreen({ navigation }) {
                 onChangeText={setPassword}
                 secureTextEntry
                 autoCapitalize="none"
-                placeholderTextColor={colors.textHint}
+                placeholderTextColor={colors.textSecondary}
               />
             </View>
 

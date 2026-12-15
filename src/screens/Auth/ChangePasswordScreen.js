@@ -71,7 +71,7 @@ export default function ChangePasswordScreen({ navigation }) {
             value={oldPassword}
             onChangeText={setOldPassword}
             secureTextEntry
-            placeholderTextColor={colors.textHint}
+            placeholderTextColor={colors.textSecondary}
           />
 
           <Text style={forms.label}>Nova Senha</Text>
@@ -80,7 +80,7 @@ export default function ChangePasswordScreen({ navigation }) {
             placeholder="Digite a nova senha"
             value={newPassword}
             onChangeText={setNewPassword}
-            placeholderTextColor={colors.textHint}
+            placeholderTextColor={colors.textSecondary}
             secureTextEntry
           />
 
@@ -90,7 +90,7 @@ export default function ChangePasswordScreen({ navigation }) {
             placeholder="Confirme a nova senha"
             value={confirmPassword}
             onChangeText={setConfirmPassword}
-            placeholderTextColor={colors.textHint}
+            placeholderTextColor={colors.textSecondary}
             secureTextEntry
           />
 

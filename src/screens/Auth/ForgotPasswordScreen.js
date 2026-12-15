@@ -67,7 +67,7 @@ export default function ForgotPasswordScreen({ navigation }) {
           onChangeText={setEmail}
           keyboardType="email-address"
           autoCapitalize="none"
-          placeholderTextColor={colors.textHint}
+          placeholderTextColor={colors.textSecondary}
         />
 
         <TouchableOpacity style={styles.button} onPress={handlePasswordReset} disabled={loading}>

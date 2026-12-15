@@ -90,14 +90,14 @@ export default function RegisterScreen({ navigation }) {
               placeholder="Nome"
               value={nome}
               onChangeText={setNome}
-              placeholderTextColor={colors.textHint}
+              placeholderTextColor={colors.textSecondary}
             />
             <TextInput
               style={styles.input}
               placeholder="Sobrenome"
               value={sobrenome}
               onChangeText={setSobrenome}
-              placeholderTextColor={colors.textHint}
+              placeholderTextColor={colors.textSecondary}
             />
             <TextInput
               style={styles.input}
@@ -105,7 +105,7 @@ export default function RegisterScreen({ navigation }) {
               value={usuario}
               onChangeText={setUsuario}
               autoCapitalize="none"
-              placeholderTextColor={colors.textHint}
+              placeholderTextColor={colors.textSecondary}
             />
             <TextInput
               style={styles.input}
@@ -114,7 +114,7 @@ export default function RegisterScreen({ navigation }) {
               onChangeText={setEmail}
               keyboardType="email-address"
               autoCapitalize="none"
-              placeholderTextColor={colors.textHint}
+              placeholderTextColor={colors.textSecondary}
             />
             <TextInput
               style={styles.input}
@@ -122,7 +122,7 @@ export default function RegisterScreen({ navigation }) {
               value={senha}
               onChangeText={setSenha}
               secureTextEntry
-              placeholderTextColor={colors.textHint}
+              placeholderTextColor={colors.textSecondary}
             />
             <TextInput
               style={styles.input}
@@ -130,7 +130,7 @@ export default function RegisterScreen({ navigation }) {
               value={confirmaSenha}
               onChangeText={setConfirmaSenha}
               secureTextEntry
-              placeholderTextColor={colors.textHint}
+              placeholderTextColor={colors.textSecondary}
             />
           </View>
 

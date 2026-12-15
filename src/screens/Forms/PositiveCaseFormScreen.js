@@ -85,7 +85,7 @@ export default function PositiveCaseFormScreen({ navigation }) {
             placeholder="Nome completo"
             value={nomePaciente}
             onChangeText={setNomePaciente}
-            placeholderTextColor={colors.textHint}
+            placeholderTextColor={colors.textSecondary}
           />
 
           <Text style={forms.label}>CPF</Text>
@@ -95,7 +95,7 @@ export default function PositiveCaseFormScreen({ navigation }) {
             value={cpf}
             onChangeText={setCpf}
             keyboardType="numeric"
-            placeholderTextColor={colors.textHint}
+            placeholderTextColor={colors.textSecondary}
           />
 
           <Text style={forms.label}>Telefone</Text>
@@ -105,7 +105,7 @@ export default function PositiveCaseFormScreen({ navigation }) {
             value={phone}
             onChangeText={setPhone}
             keyboardType="phone-pad"
-            placeholderTextColor={colors.textHint}
+            placeholderTextColor={colors.textSecondary}
           />
 
           <Text style={forms.label}>Local do Teste</Text>

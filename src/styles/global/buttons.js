@@ -31,7 +31,7 @@ export const buttons = StyleSheet.create({
     marginHorizontal: spacing.section,
   },
   locationText: {
-    color: colors.white,
+    color: colors.black,
     fontWeight: typography.weight.bold,
     fontSize: typography.size.body,
   },

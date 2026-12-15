@@ -433,12 +433,14 @@ Diferenças entre valores semelhantes não deverão ser eliminadas automaticamen
 
 ### Etapa 9 — Padronização visual
 
-**Status: Pendente.**
+**Status: Lote A implementado. Lotes B e C aguardando avaliação.**
 
-- [ ] Revisar inconsistências identificadas.
-- [ ] Propor melhorias de consistência visual.
-- [ ] Apresentar as alterações propostas para aprovação.
-- [ ] Padronizar cores.
+[Diagnóstico e proposta de padronização](STYLE_STANDARDIZATION.md)
+
+- [x] Revisar inconsistências identificadas.
+- [x] Propor melhorias de consistência visual.
+- [x] Apresentar as alterações propostas para aprovação.
+- [x] Padronizar cores conforme o lote A.
 - [ ] Padronizar tipografia.
 - [ ] Padronizar espaçamentos.
 - [ ] Padronizar botões.
@@ -574,3 +576,16 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - Mantidos estilos sem uso identificado e estilos com funções distintas, mesmo quando os valores coincidem. As larguras dos rótulos de Caso e Foco continuam locais.
 - Verificadas a equivalência de 368 referências diretas e a resolução das chaves dinâmicas da tela de prevenção. O bundle Android foi gerado. No emulador, as quatro abas exibiram conteúdo, com retorno a Início.
 - Ainda faltam comparação visual individual e testes funcionais dos formulários, incluindo teclado e rolagem. Próxima etapa prevista — análise e proposta de padronização visual.
+
+### Etapa 9 — Diagnóstico e propostas (15/12/2026)
+
+- Criado [STYLE_STANDARDIZATION.md](STYLE_STANDARDIZATION.md) e atualizado este documento. Código e aparência preservados.
+- Revisados os valores de contraste e os padrões de tipografia, espaçamento, controles e cabeçalhos no commit `f91af2d`. A validação individual em dispositivo continua pendente.
+- Próxima decisão — aprovar ou ajustar o lote A antes de implementar mudanças de contraste. Os demais lotes aguardam avaliação separada.
+
+### Etapa 9 — Lote A (15/12/2026)
+
+- Alterados o Theme, dois arquivos globais, três arquivos de estilos de tela e sete telas. Atualizados os dois documentos desta etapa. Nenhum arquivo de código criado ou removido.
+- Ajustados os 28 textos de exemplo, GPS, rodapé e modal do login, erro no gradiente, datas de notícias, exclusão de conta e indicação de obrigatoriedade. Mantidos os ícones não relacionados, as mensagens de lista vazia e a constante original `colors.error`, agora sem referências.
+- Verificadas a sintaxe e oito combinações de contraste. Bundle Android gerado. Com Perfil aberto no emulador, a captura em memória continha a nova cor de exclusão e nenhum pixel da antiga. Retorno a Explorar confirmado.
+- Pendente a conferência visual dos formulários, notícias, login e seus estados. Os lotes B e C ainda não foram aplicados.
