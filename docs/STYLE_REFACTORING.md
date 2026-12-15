@@ -356,22 +356,22 @@ Essa implementação deverá ser preservada nas telas em que estiver presente.
 
 ### Etapa 4 — Criação da estrutura de estilos
 
-**Status: Pendente — próxima etapa.**
+**Status: Estrutura concluída. Execução em dispositivo pendente.**
 
-- [ ] Verificar a estrutura atual do projeto.
-- [ ] Confirmar as alterações realizadas nas etapas anteriores.
-- [ ] Verificar o estado atual do Git.
+- [x] Verificar a estrutura atual do projeto.
+- [x] Confirmar as alterações realizadas nas etapas anteriores.
+- [x] Verificar o estado atual do Git.
 - [ ] Validar a execução do aplicativo, quando possível.
-- [ ] Criar o diretório `src/styles/`.
-- [ ] Criar os subdiretórios necessários.
-- [ ] Espelhar as categorias existentes em `src/screens/`.
-- [ ] Validar a estrutura criada.
+- [x] Criar o diretório `src/styles/`.
+- [x] Criar os subdiretórios necessários.
+- [x] Espelhar as categorias existentes em `src/screens/`.
+- [x] Validar a estrutura criada.
 
 Não implementar constantes visuais ou extrair estilos nesta etapa.
 
 ### Etapa 5 — Extração dos estilos existentes
 
-**Status: Pendente.**
+**Status: Em andamento.**
 
 - [ ] Identificar os StyleSheets existentes.
 - [ ] Identificar estilos inline estáticos.
@@ -501,3 +501,21 @@ Etapa 3 executada pelo desenvolvedor. A validação da execução do aplicativo 
 Próxima etapa: criação da estrutura de estilos.
 
 A implementação deverá ser iniciada somente após a análise do estado atual do projeto e a aprovação do desenvolvedor.
+
+### Etapa 4 — Estrutura de estilos (14/12/2026)
+
+- Diretório existente reaproveitado em `src/styles/`. Criados `theme/`, `global/`, `navigation/`, `screens/` e as quatro subpastas de `screens/` (`Auth`, `Forms`, `Main` e `Tabs`).
+- Apenas este documento foi modificado no projeto. Nenhum arquivo criado ou removido. O Git passará a rastrear o conteúdo das pastas quando elas receberem arquivos.
+- A comparação com `src/screens/` confirmou as quatro categorias. No commit de referência `fd2d588`, `HomeScreen.js` já estava ausente. A referência anterior a `react-logo.png` não foi encontrada em `src/` ou `App.js`.
+- Exportação Android concluída com o Expo local (1.691 módulos e 68 recursos). O ADB não detectou dispositivo ou emulador conectado. A execução após a limpeza continua pendente.
+- Próxima etapa mediante aprovação do desenvolvedor — extração incremental dos estilos existentes.
+
+### Etapa 5 — Auth (14/12/2026)
+
+- Extraídos os nove estilos de `src/screens/Auth/ChangePasswordScreen.js` para `src/styles/screens/Auth/ChangePasswordScreen.styles.js`. Nenhum arquivo removido.
+- O bloco de estilos é idêntico ao original. JSX e lógica preservados. Mantidos os estilos sem uso local `header`, `backButton` e `headerTitle` para revisão posterior.
+- Sintaxe, diff e exportação Android verificados. Testes visuais, teclado, rolagem e envio pendentes por ausência de dispositivo conectado.
+- Extraídos os 12 estilos de `src/screens/Auth/ForgotPasswordScreen.js` para `src/styles/screens/Auth/ForgotPasswordScreen.styles.js`. Todos são usados. Sintaxe e exportação Android verificadas. Testes em dispositivo pendentes.
+- Em 15/12/2026, os 29 estilos de `src/screens/Auth/LoginScreen.js` foram movidos para `src/styles/screens/Auth/LoginScreen.styles.js`. O negrito dos dois textos legais passou a usar `termsEmphasis`. Sintaxe, equivalência dos estilos e exportação Android verificadas. Testes em dispositivo pendentes.
+- Em 15/12/2026, os 12 estilos de `src/screens/Auth/RegisterScreen.js` foram movidos para `src/styles/screens/Auth/RegisterScreen.styles.js`. Todos são usados. Sintaxe, equivalência dos estilos e exportação Android verificadas.
+- Extração concluída nas quatro telas de Auth. Validação visual e funcional em dispositivo pendente.
