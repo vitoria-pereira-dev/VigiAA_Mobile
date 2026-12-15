@@ -30,7 +30,7 @@ export default function SintomasScreen({ navigation }) {
     <View key={item.id} style={styles.card}>
       <Image source={item.image} style={styles.cardImage} />
       <View style={styles.cardTextContainer}>
-        <Text style={styles.cardText} numberOfLines={3}>{item.text}</Text>
+        <Text style={styles.cardText}>{item.text}</Text>
       </View>
     </View>
   );

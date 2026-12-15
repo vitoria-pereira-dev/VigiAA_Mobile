@@ -433,7 +433,7 @@ Diferenças entre valores semelhantes não deverão ser eliminadas automaticamen
 
 ### Etapa 9 — Padronização visual
 
-**Status: Lotes A e B implementados. Lote C aguardando avaliação.**
+**Status: Lotes A, B e C implementados. Validação visual parcial.**
 
 [Diagnóstico e proposta de padronização](STYLE_STANDARDIZATION.md)
 
@@ -596,3 +596,9 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - Aplicados os ajustes de tipografia, botões, campos e espaçamentos descritos em [STYLE_STANDARDIZATION.md](STYLE_STANDARDIZATION.md).
 - Sintaxe e exportação Android verificadas. Conferidos a aba Novo, o formulário de foco, a abertura do teclado e o retorno a Início. Validação visual de autenticação, fonte ampliada, tela estreita e rolagem pendente.
 - Próxima decisão — avaliar o lote C antes da implementação.
+
+### Etapa 9 — Lote C (15/12/2026)
+
+- Base `0d2d253`. Alteradas as telas de Prevenção, Sintomas e Foco, seus estilos e o arquivo de estilos de Notícias. Atualizados os dois documentos da etapa. Nenhum arquivo criado ou removido no projeto.
+- Sintaxe e exportação Android verificadas. Os resultados de geometria, navegação, legibilidade e as limitações do emulador estão no [relatório do lote C](STYLE_STANDARDIZATION.md#resultado-do-lote-c).
+- Ainda faltam testes de fonte ampliada, anexos, paginação com vários resultados e revisão visual dos gráficos. Próxima etapa prevista — validação final.

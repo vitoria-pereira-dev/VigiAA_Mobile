@@ -108,18 +108,28 @@ export default function PrevencaoScreen() {
 
       <View style={[styles.interactiveArea]}>
         <Image source={require("../../../assets/images/prevencao/prevencao-casa.png")} style={styles.baseImage} />
-        {Object.entries(PREVENCAO_DADOS).map(([key, item]) => (
-          <View key={key} style={[styles.infoBoxWrapper, item.wrapperStyle]}>
-            <View style={[styles.elementLine, styles[item.lineStyle]]} />
-            <Pressable 
-              style={({ pressed }) => [styles.infoBox, pressed && styles.infoBoxPressed]} 
-              onPress={() => setActiveModal(key)}
-            >
-              <Text style={styles.infoText}>{item.title}</Text>
-              <Image source={item.image} style={styles.iconImage} />
-            </Pressable>
-          </View>
-        ))}
+        {Object.entries(PREVENCAO_DADOS).map(([key, item]) => {
+          const singleWord = !item.title.includes(' ');
+          return (
+            <View key={key} style={[styles.infoBoxWrapper, item.wrapperStyle]}>
+              <View style={[styles.elementLine, styles[item.lineStyle]]} />
+              <Pressable
+                style={({ pressed }) => [styles.infoBox, pressed && styles.infoBoxPressed]}
+                onPress={() => setActiveModal(key)}
+              >
+                <Text
+                  style={[styles.infoText, singleWord && styles.singleWord]}
+                  adjustsFontSizeToFit
+                  minimumFontScale={singleWord ? undefined : 0.82}
+                  numberOfLines={singleWord ? 1 : 4}
+                >
+                  {item.title}
+                </Text>
+                <Image source={item.image} style={styles.iconImage} />
+              </Pressable>
+            </View>
+          );
+        })}
       </View>
 
       <Modal

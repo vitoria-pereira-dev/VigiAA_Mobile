@@ -33,7 +33,7 @@ export default StyleSheet.create({
 
   card: {
     width: '31%', // Deixa espaço para o respiro entre os 3 itens
-    height: 130, // Mesma altura aproximada do Kivy
+    minHeight: 130,
     backgroundColor: colors.white,
     borderRadius: borders.radius.lg,
     elevation: 2, // Sombra no Android
@@ -48,18 +48,18 @@ export default StyleSheet.create({
   },
   cardImage: {
     width: '100%',
-    height: '75%', // Ocupa a maior parte do topo
+    height: 96,
     resizeMode: 'cover',
   },
   cardTextContainer: {
-    height: '25%',
+    flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: spacing.xxs,
-    paddingTop: spacing.xxs,
+    paddingVertical: spacing.xs,
   },
   cardText: {
-    fontSize: typography.size.micro,
+    fontSize: typography.size.caption,
     textAlign: 'center',
     color: colors.black,
     fontWeight: typography.weight.medium,

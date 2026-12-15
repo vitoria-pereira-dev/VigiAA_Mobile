@@ -17,5 +17,5 @@ export default StyleSheet.create({
   // Estilo da Miniatura (Thumbnail)
   previewContainer: { width: 80, height: 80, borderRadius: borders.radius.lg, overflow: 'hidden', position: 'relative' },
   previewImage: { width: '100%', height: '100%', resizeMode: 'cover' },
-  removeImageBtn: { position: 'absolute', top: 4, right: 4, backgroundColor: colors.removeImage, width: 24, height: 24, borderRadius: borders.radius.lg, justifyContent: 'center', alignItems: 'center' },
+  removeImageBtn: { position: 'absolute', top: 4, right: 4, backgroundColor: colors.removeImage, width: 32, height: 32, borderRadius: borders.radius.xl, justifyContent: 'center', alignItems: 'center' },
 });

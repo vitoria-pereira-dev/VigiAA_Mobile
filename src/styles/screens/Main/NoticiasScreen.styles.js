@@ -60,14 +60,17 @@ export default StyleSheet.create({
   },
 
   paginationNumbers: {
+    flexShrink: 1,
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
     alignItems: 'center',
     gap: spacing.compact,
   },
 
   paginationButton: {
-    width: 34,
-    height: 34,
+    width: 48,
+    height: 48,
     borderRadius: borders.radius.newsImage,
     alignItems: 'center',
     justifyContent: 'center',

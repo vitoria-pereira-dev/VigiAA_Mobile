@@ -2,7 +2,7 @@
 
 Etapa 9 · 15/12/2026 · Base `f91af2d`
 
-**Lotes A e B implementados.** As colunas de comparação registram a situação anterior e os valores aplicados. O lote C permanece como proposta.
+**Lotes A, B e C implementados.** As colunas de comparação registram a situação anterior e os valores aplicados. As verificações pendentes estão registradas por lote.
 
 ## Lote A — Contraste e estados
 
@@ -50,6 +50,15 @@ O diagnóstico considera as cores declaradas no Theme e os fundos indicados. As 
 - **Prevenção e Sintomas.** Os textos usam tamanhos 9 e 10. Simular 11 e 12 em telas pequenas. Conferir as 12 ligações da ilustração e a grade de três colunas. Se houver sobreposição, ajustar o layout antes de ampliar a fonte. Evitar modificar a escala global.
 - **Notícias e anexos.** Os controles de página medem 34 × 34 e a remoção de imagem mede 24 × 24. Verificar a área efetiva de toque, inclusive no limite do componente pai. Testar ampliação sem sobrepor ações vizinhas ou aumentar a chance de remoção acidental.
 - **Navegação e gráficos.** Conferir abas inativas, legendas, seleção de ano e contraste de elementos sobre imagens no dispositivo. Preservar cálculos de área segura, opacidade e dimensões.
+
+### Resultado do lote C
+
+- Em Prevenção, títulos de uma palavra usam tamanho 10 com ajuste automático em linha única. Frases mantêm tamanho 11, até quatro linhas e escala mínima de 0,82. Na simulação com a fonte do emulador, “Reservatórios” passou de 180 para 167 pixels em uma área de 171. Falta confirmar a renderização após recarregar o aplicativo. O conteúdo pode crescer verticalmente. Preservadas as posições e fórmulas das linhas. Sintomas usa tamanho 12, cartões com altura mínima de 130 e imagem de altura 96. Removido o corte após três linhas.
+- A paginação usa controles de 48 × 48 com quebra da sequência de números. O botão de remoção de anexo passou de 24 para 32, com 4 unidades extras de toque por lado e identificação acessível por índice. A área prevista de 40 × 40 fica dentro da miniatura de 80 × 80. Não houve remoção de arquivo durante o teste.
+- No emulador a 1080 × 2400 e escala 1,0, foram observados 12 rótulos da ilustração, abertura e retorno de um modal, três colunas de sintomas e acesso à última legenda por rolagem. Notícias exibiu uma página com três controles de 126 × 126 pixels na densidade de 420 dpi. As duas setas estavam sem páginas adjacentes.
+- Simulação geométrica em larguras 320, 360, 375, 411, 450 e 768 confirmou 12 caixas sem interseção entre si, as referências das linhas e espaço para três colunas. Não mede a renderização de texto. A tentativa de testar largura 320 e fonte 1,3 foi interrompida por erro de inicialização do Expo Go. Resolução e escala restauradas.
+- Início exibiu os dois títulos de gráficos. Seleção de 2025 e retorno a 2026 acionados. Faltam confirmar a atualização dos dados, as legendas internas e o contraste sobre as imagens. O contraste calculado do texto das abas inativas sobre o azul é de aproximadamente 3,32:1 considerando a opacidade atual. Registrar para revisão sem mudar as cores ou a opacidade nesta etapa.
+- Pendentes testes com fonte ampliada, múltiplas páginas, anexos de teste, conferência visual das 12 ligações e validação dos demais modais.
 
 ## Critérios de aceite por lote
 

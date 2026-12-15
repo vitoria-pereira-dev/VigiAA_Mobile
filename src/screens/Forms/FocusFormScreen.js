@@ -500,7 +500,13 @@ export default function FocusFormScreen({ navigation }) {
             {images.map((uri, index) => (
               <View key={index} style={styles.previewContainer}>
                 <Image source={{ uri }} style={styles.previewImage} />
-                <TouchableOpacity style={styles.removeImageBtn} onPress={() => removerImagem(index)}>
+                <TouchableOpacity
+                  style={styles.removeImageBtn}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Remover imagem ${index + 1}`}
+                  hitSlop={4}
+                  onPress={() => removerImagem(index)}
+                >
                   <MaterialCommunityIcons name="close" size={16} color={colors.white} />
                 </TouchableOpacity>
               </View>
