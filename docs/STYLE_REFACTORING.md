@@ -616,3 +616,19 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 - Removidos 12 estilos, três constantes e três importações ociosas. Preservados os dois estilos do banner comentado. Compartilhados os textos auxiliares de autenticação e o espaçamento dos ícones de lista.
 - Alterados 17 arquivos em `src/` e atualizados os dois documentos da etapa. Nenhum arquivo de código criado ou excluído.
 - Auditoria estática e exportações Android e iOS concluídas. [Resultados após a limpeza](STYLE_VALIDATION.md#etapa-102--resultado-da-limpeza). A validação funcional complementar permanece em aberto.
+
+### Etapa 10.3 — Validação funcional complementar
+
+- Base `910e87d`. Atualizados este registro e [STYLE_VALIDATION.md](STYLE_VALIDATION.md). Nenhum código do aplicativo modificado.
+- Conferidos os ícones após a limpeza, seis árvores de componentes simuladas e 39 cenários isolados de manipuladores. Em um deles, o envio de imagem com retorno HTTP 500 gerou confirmação indevida de sucesso. Comportamento anterior à refatoração.
+- Validação parcial. Faltam os testes de teclado com altura efetiva, responsividade e integração descritos no relatório. A correção do envio de anexos está fora da alteração de estilos.
+
+### Etapa 10.3 — Reverificação de 16/12/2026
+
+- Atualizados este registro e [STYLE_VALIDATION.md](STYLE_VALIDATION.md). Preservadas as anotações locais. Nenhum código modificado.
+- Oito combinações de autenticação e onze cenários de seleção e remoção de anexos passaram em simulação. Reproduzida a confirmação indevida de sucesso com HTTP 403, 413 e 500 em testes isolados.
+- O teclado flutuante no emulador não reservou altura inferior. A validação funcional permanece parcial. A correção dos uploads exige decisão separada antes de alterar a lógica de envio.
+
+### Correção funcional de 16/12/2026 — Imagens de foco
+
+Após aprovação separada, FocusFormScreen.js passou a verificar cada resposta HTTP e a permitir reenvio das imagens pendentes para o mesmo foco enquanto a tela estiver aberta. A validação visual da etapa 10.3 continua parcial.

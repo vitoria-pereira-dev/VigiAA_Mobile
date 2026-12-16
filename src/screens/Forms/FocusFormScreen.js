@@ -36,6 +36,8 @@ export default function FocusFormScreen({ navigation }) {
   // Array para guardar até 5 imagens
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [pendingUpload, setPendingUpload] = useState(null);
+  const submitting = useRef(false);
   
   const ignorarBuscaReversa = useRef(false);
 
@@ -284,69 +286,136 @@ export default function FocusFormScreen({ navigation }) {
   };
 
   // === LÓGICA DE ENVIO ===
+  const createFocus = (token) => {
+    return fetch(`${API_URL}/api/app-focos/`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+        'ngrok-skip-browser-warning': 'true'
+      },
+      body: JSON.stringify({
+        cep: cep,
+        city: municipio,
+        neighborhood: bairro.trim(),
+        street: rua,
+        number: numero,
+        description: descricao,
+        latitude: latitude,
+        longitude: longitude
+      })
+    });
+  };
+
   const handleSubmit = async () => {
-    if (!municipio || !bairro.trim() || !rua || !numero) {
+    if (submitting.current || (pendingUpload && !pendingUpload.focusId)) return;
+
+    if (!pendingUpload && (!municipio || !bairro.trim() || !rua || !numero)) {
       Alert.alert("Aviso", "Preencha todos os campos obrigatórios (*).");
       return;
     }
 
+    submitting.current = true;
     setLoading(true);
     try {
       const token = await AsyncStorage.getItem('session_token');
+      let focusId = pendingUpload?.focusId;
 
-      const responseText = await fetch(`${API_URL}/api/app-focos/`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
-          'ngrok-skip-browser-warning': 'true'
-        },
-        body: JSON.stringify({
-          cep: cep,
-          city: municipio,
-          neighborhood: bairro.trim(),
-          street: rua,
-          number: numero,
-          description: descricao,
-          latitude: latitude,
-          longitude: longitude
-        })
-      });
-
-      if (responseText.ok) {
-        const responseData = await responseText.json();
-        const focusId = responseData.id;
-
-        if (images.length > 0) {
-          for (let uri of images) {
-            await FileSystem.uploadAsync(
-              `${API_URL}/api/app-focos/${focusId}/images/`,
-              uri,
-              {
-                httpMethod: 'POST',
-                uploadType: 1,
-                fieldName: 'photo',
-                mimeType: 'image/jpeg',
-                headers: {
-                  'Authorization': `Bearer ${token}`,
-                  'ngrok-skip-browser-warning': 'true'
-                },
-              }
-            );
-          }
+      if (!pendingUpload) {
+        const response = await createFocus(token);
+        if (!response.ok) {
+          Alert.alert("Erro", "Falha ao salvar os dados do foco no banco.");
+          return;
         }
 
-        Alert.alert("Sucesso", "Foco e imagens cadastrados com sucesso!");
-        navigation.goBack();
-      } else {
-        Alert.alert("Erro", "Falha ao salvar os dados do foco no banco.");
+        if (images.length === 0) {
+          Alert.alert("Sucesso", "Foco cadastrado com sucesso!");
+          navigation.goBack();
+          return;
+        }
+
+        const data = await response.json().catch(() => null);
+        focusId = data?.id;
+        if (!(Number.isInteger(focusId) && focusId > 0) &&
+            !(typeof focusId === 'string' && focusId.trim())) {
+          setPendingUpload({ focusId: null });
+          return;
+        }
       }
-    } catch (error) {
-      Alert.alert("Erro", "Erro de conexão com o servidor.");
+
+      const remaining = [];
+      for (const uri of pendingUpload?.images ?? images) {
+        try {
+          const result = await FileSystem.uploadAsync(
+            `${API_URL}/api/app-focos/${encodeURIComponent(focusId)}/images/`,
+            uri,
+            {
+              httpMethod: 'POST',
+              uploadType: FileSystem.FileSystemUploadType.MULTIPART,
+              fieldName: 'photo',
+              mimeType: 'image/jpeg',
+              headers: {
+                'Authorization': `Bearer ${token}`,
+                'ngrok-skip-browser-warning': 'true'
+              },
+            }
+          );
+          if (!(result.status >= 200 && result.status < 300)) remaining.push(uri);
+        } catch {
+          // Sem confirmação do servidor, mantenha a foto para reenvio.
+          remaining.push(uri);
+        }
+      }
+
+      if (remaining.length) {
+        setPendingUpload({ focusId, images: remaining });
+        return;
+      }
+
+      Alert.alert("Sucesso", "Foco e imagens cadastrados com sucesso!");
+      navigation.goBack();
+    } catch {
+      Alert.alert("Erro", "Não foi possível confirmar o envio. Verifique sua conexão.");
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   };
+
+  if (loading) {
+    return <ActivityIndicator style={layout.mutedScreen} size="large" accessibilityLabel="Enviando" />;
+  }
+
+  if (pendingUpload) {
+    return (
+      <ScrollView style={layout.mutedScreen} contentContainerStyle={forms.scrollContent}>
+        <Text style={styles.imageLabel}>Foco cadastrado</Text>
+        {pendingUpload.focusId ? (
+          <>
+            <Text style={forms.requiredNotice}>
+              Imagens confirmadas pelo servidor: {images.length - pendingUpload.images.length} de {images.length}.
+              {' '}Reenvie as fotos abaixo antes de sair. Ao sair, você perderá a opção de reenvio.
+            </Text>
+            <ScrollView horizontal contentContainerStyle={styles.imageScrollContainer}>
+              {pendingUpload.images.map((uri, index) => (
+                <View key={index} style={styles.previewContainer}>
+                  <Image source={{ uri }} style={styles.previewImage} />
+                </View>
+              ))}
+            </ScrollView>
+            <TouchableOpacity style={buttons.submitForm} onPress={handleSubmit}>
+              <Text style={buttons.primaryText}>REENVIAR IMAGENS PENDENTES</Text>
+            </TouchableOpacity>
+          </>
+        ) : (
+          <Text style={forms.requiredNotice}>
+            O servidor não informou o identificador do foco. As imagens não foram enviadas.
+            {' '}Verifique o cadastro antes de registrar outro foco.
+          </Text>
+        )}
+      </ScrollView>
+    );
+  }
 
   return (
     <KeyboardAvoidingView
@@ -514,8 +583,8 @@ export default function FocusFormScreen({ navigation }) {
           </ScrollView>
         </View>
 
-        <TouchableOpacity style={buttons.submitForm} onPress={handleSubmit} disabled={loading}>
-          <Text style={buttons.primaryText}>{loading ? "CADASTRANDO..." : "CADASTRAR"}</Text>
+        <TouchableOpacity style={buttons.submitForm} onPress={handleSubmit}>
+          <Text style={buttons.primaryText}>CADASTRAR</Text>
         </TouchableOpacity>
 
       </ScrollView>

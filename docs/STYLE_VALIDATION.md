@@ -56,9 +56,62 @@ Quatro estilos locais deram lugar a `texts.authPrompt` e `layout.listIcon`. As o
 
 A nova verificação dos 44 arquivos não encontrou ciclos locais, caminhos quebrados, destinos literais de navegação desconhecidos ou referências ausentes no Theme e nos estilos. Exportações concluídas para Android (1.715 módulos) e iOS (1.719 módulos). Os testes em dispositivo e os 12 cenários de validação acima pertencem à auditoria inicial. Não foram repetidos após a limpeza.
 
+## Etapa 10.3 — Validação complementar após a limpeza
+
+Base de código `910e87d`. A auditoria inicial e os testes abaixo ocorreram em momentos diferentes. Os testes complementares foram executados em memória, sem instalar pacotes nem enviar dados reais.
+
+### Achado prioritário — confirmação incorreta de anexos
+
+Em [FocusFormScreen.js](../src/screens/Forms/FocusFormScreen.js#L322), a tela aguarda o upload de cada imagem e ignora o status retornado. Após o laço, a linha 339 anuncia sucesso e volta à tela anterior. O comportamento já existia em `fd2d588`. O módulo Android instalado de expo-file-system/legacy entrega o status HTTP no resultado de uploadAsync.
+
+| Simulação após a criação do foco | Resultado |
+|---|---|
+| Dois uploads com status 201 | A tela percorreu os dois anexos, informou sucesso e voltou. |
+| Exceção no upload | A tela informou erro e permaneceu no formulário. A mensagem não distingue o foco já criado do anexo que falhou. |
+| Upload resolvido com status 500 | **Falha.** A tela informou sucesso e voltou apesar da rejeição do anexo. |
+
+Reprodução isolada: simular resposta positiva na criação com identificador fictício e fazer uploadAsync resolver com `{ status: 500 }`. Verificar o alerta e a chamada a goBack. Não houve envio ao backend. Recomenda-se validar cada resposta, informar o sucesso parcial e evitar recriar o foco em uma nova tentativa. Tratar em correção funcional separada.
+
+### Testes dos manipuladores
+
+Os testes executaram as funções extraídas por análise sintática, com rede, armazenamento, navegação e APIs nativas simulados. Os 37 cenários da tabela passaram. Os dois testes adicionais de falha de upload estão descritos acima, com uma falha observada.
+
+| Grupo | Cenários | Resultado |
+|---|---:|---|
+| Login, cadastro, recuperação, alteração de senha, Caso, Foco e Caso Positivo | 21 | Sucesso, rejeição HTTP e indisponibilidade de rede para cada operação. |
+| Conta inativa e transição para Caso Positivo | 2 | Abertura do modal e navegação após confirmar o alerta. |
+| GPS de Caso e Foco | 4 | Permissão concedida e negada com respostas simuladas. |
+| Galeria, câmera e remoção | 5 | Concessão, recusa e remoção por índice com imagens fictícias. |
+| Paginação | 5 | Com três páginas, a segunda aceita a primeira e a terceira e ignora 0, 2 e 4. |
+
+### Conferência das interfaces
+
+- **No Android**, os três ícones de Explorar e os três de Perfil estavam presentes e alinhados em cada lista. No formulário de Foco, o último campo recebeu foco. O teclado continuou com área reservada de zero pixels. A presença do foco não comprova a rolagem com teclado ocupando espaço.
+- **Em memória**, foram avaliadas seis árvores de componentes com controles nativos simulados. Conferidos os campos das quatro telas de autenticação, a cor #666 dos dois rodapés, os três campos e seis itens do seletor de Caso Positivo e os seis controles de Notícias para dez registros fictícios (quatro páginas e duas setas). A árvore não mede o desenho final no dispositivo.
+- **Ainda pendente**, validar os rodapés em execução, teclado com altura efetiva, telas estreitas, fonte ampliada, gráficos, múltiplas páginas reais, permissões nativas, anexos e integração em ambiente de teste. Não houve logout nem alteração de dados da sessão.
+
+### Reverificação de 16/12/2026
+
+Base `910e87d`. Esta rodada repete parte dos cenários anteriores e não deve ser somada à contagem anterior. Os testes foram executados em memória, sem instalar dependências, enviar dados ou alterar a sessão.
+
+| Verificação | Resultado |
+|---|---|
+| Autenticação em ambiente simulado | Oito combinações passaram. Login, Cadastro, Recuperação e Alteração de senha foram avaliados com as opções de Android e iOS. Conferidos quantidade de campos, cor dos textos de exemplo, comportamento declarado do teclado e, onde aplicável, deslocamento do cabeçalho. Conferidos também a cor dos rodapés e os destinos dos links entre Login e Cadastro. Não houve renderização nativa dessas telas nesta rodada. |
+| Anexos em ambiente simulado | Onze cenários passaram. Para galeria e câmera foram testados permissão negada, cancelamento, adição a partir de quatro itens e bloqueio ao atingir cinco. A remoção preservou os demais itens nos índices 0, 2 e 4. |
+| Envio após criação simulada do foco | Dois retornos 201 produziram sucesso. Uma exceção gerou erro. As respostas 500, 201 seguido de 413 e 403 seguido de 201 produziram sucesso indevido e retorno à tela anterior. A correção funcional segue pendente. |
+| Teclado no Android | O campo de descrição de Foco recebeu foco. O Gboard exibiu uma barra lateral e depois um teclado flutuante. O Android registrou o intervalo vertical de 2400 a 2400 pixels, sem área inferior ocupada. A configuração de teclado físico foi restaurada para 0 e o aplicativo voltou a Início. |
+
+**Critério de reteste dos anexos.** Após a criação do foco, verificar cada status HTTP. Simular rejeição do primeiro, do último e de todos os anexos, bem como uma exceção de rede. Informar o resultado parcial e impedir a criação de um segundo foco ao repetir o envio. Confirmar o fluxo de sucesso com e sem imagens. Nenhuma correção foi aplicada na etapa de validação.
+
 ## Como concluir a validação
 
 1. Usar dispositivo com teclado virtual ocupando espaço e confirmar o limite superior do teclado. Focar o último campo, verificar sua visibilidade, rolar nas duas direções e retornar pelo cabeçalho. Repetir nos formulários e na autenticação.
 2. Em ambiente de teste, cobrir os fluxos autenticados e de cadastro, simular sucesso e falha de envio, acessar Caso Positivo e verificar permissões e anexos descartáveis.
 3. Repetir as telas críticas em largura próxima de 320 e fonte ampliada. Conferir gráficos, paginação com várias páginas e contraste das abas. Registrar a versão testada e os resultados por plataforma.
-4. Conferir os rodapés de Login e Cadastro e os ícones de Explorar e Perfil na versão após a limpeza.
+4. Conferir os rodapés de Login e Cadastro no dispositivo e repetir os testes de anexos após a correção funcional.
+
+## Reteste do envio de imagens em 16/12/2026
+
+Após a correção, passaram 12 cenários isolados com respostas simuladas. Foram cobertos cadastro com e sem fotos, limites HTTP 199, 299 e 300, rejeições 403, 413 e 500, falha de rede, resposta sem status, cadastro recusado e identificador ausente ou JSON inválido. Toques simultâneos geraram uma só criação. O reenvio usou o mesmo identificador e somente as fotos sem confirmação. A renderização simulada confirmou as prévias pendentes e o aviso de identificador ausente.
+
+Ainda é preciso testar em dispositivo com API de homologação. Conferir a quantidade de fotos no servidor após perda de conexão, pois uma resposta perdida pode levar ao reenvio de uma foto já salva. As pendências ficam apenas na memória da tela.
