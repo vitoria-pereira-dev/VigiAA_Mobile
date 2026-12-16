@@ -1,3 +1,4 @@
+import { uuid } from 'expo';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
@@ -320,6 +321,7 @@ export default function FocusFormScreen({ navigation }) {
     try {
       const token = await AsyncStorage.getItem('session_token');
       let focusId = pendingUpload?.focusId;
+      const attachments = pendingUpload?.images ?? images.map(uri => ({ uri, uploadId: uuid.v4() }));
 
       if (!pendingUpload) {
         const response = await createFocus(token);
@@ -344,15 +346,16 @@ export default function FocusFormScreen({ navigation }) {
       }
 
       const remaining = [];
-      for (const uri of pendingUpload?.images ?? images) {
+      for (const attachment of attachments) {
         try {
           const result = await FileSystem.uploadAsync(
             `${API_URL}/api/app-focos/${encodeURIComponent(focusId)}/images/`,
-            uri,
+            attachment.uri,
             {
               httpMethod: 'POST',
               uploadType: FileSystem.FileSystemUploadType.MULTIPART,
               fieldName: 'photo',
+              parameters: { upload_id: attachment.uploadId },
               mimeType: 'image/jpeg',
               headers: {
                 'Authorization': `Bearer ${token}`,
@@ -360,10 +363,10 @@ export default function FocusFormScreen({ navigation }) {
               },
             }
           );
-          if (!(result.status >= 200 && result.status < 300)) remaining.push(uri);
+          if (!(result.status >= 200 && result.status < 300)) remaining.push(attachment);
         } catch {
           // Sem confirmação do servidor, mantenha a foto para reenvio.
-          remaining.push(uri);
+          remaining.push(attachment);
         }
       }
 
@@ -397,8 +400,8 @@ export default function FocusFormScreen({ navigation }) {
               {' '}Reenvie as fotos abaixo antes de sair. Ao sair, você perderá a opção de reenvio.
             </Text>
             <ScrollView horizontal contentContainerStyle={styles.imageScrollContainer}>
-              {pendingUpload.images.map((uri, index) => (
-                <View key={index} style={styles.previewContainer}>
+              {pendingUpload.images.map(({ uri, uploadId }) => (
+                <View key={uploadId} style={styles.previewContainer}>
                   <Image source={{ uri }} style={styles.previewImage} />
                 </View>
               ))}

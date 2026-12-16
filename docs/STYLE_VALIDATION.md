@@ -115,3 +115,35 @@ Base `910e87d`. Esta rodada repete parte dos cenários anteriores e não deve se
 Após a correção, passaram 12 cenários isolados com respostas simuladas. Foram cobertos cadastro com e sem fotos, limites HTTP 199, 299 e 300, rejeições 403, 413 e 500, falha de rede, resposta sem status, cadastro recusado e identificador ausente ou JSON inválido. Toques simultâneos geraram uma só criação. O reenvio usou o mesmo identificador e somente as fotos sem confirmação. A renderização simulada confirmou as prévias pendentes e o aviso de identificador ausente.
 
 Ainda é preciso testar em dispositivo com API de homologação. Conferir a quantidade de fotos no servidor após perda de conexão, pois uma resposta perdida pode levar ao reenvio de uma foto já salva. As pendências ficam apenas na memória da tela.
+
+## Integração local com Django em 16/12/2026
+
+Testado o código de envio do commit 53ab221 com as rotas reais do Django em localhost, autenticação JWT, usuário fictício, SQLite e mídia temporários. O Node executou o manipulador do formulário e substituiu o transporte nativo do Expo por requisições multipart via HTTP.
+
+O primeiro foco recebeu três tentativas de envio. A segunda omitiu o campo photo de propósito e recebeu HTTP 400. As demais receberam 201. O reenvio incluiu apenas a segunda foto, com o mesmo ID de foco, e recebeu 201. Os três JPEGs gravados eram idênticos aos originais, byte a byte. Um segundo cadastro sem fotos gerou um foco sem anexos.
+
+Faltam validar o transporte nativo em dispositivo e a perda de resposta após gravação no servidor.
+
+## Envio nativo no Android em 16/12/2026
+
+No emulador Android com Expo Go, uma cópia temporária de FocusFormScreen.js do commit 53ab221 usou dados preenchidos, JWT de teste e três JPEGs no cache. O teste exercitou os botões da tela e FileSystem.uploadAsync com o Django local, SQLite e mídia temporários. A seleção pela galeria, a câmera, a autenticação pela tela de login e a navegação de retorno ficaram fora deste teste.
+
+| Cenário | Resultado observado |
+|---|---|
+| Rejeição antes de gravar | O ambiente de teste alterou o nome do campo multipart da segunda foto. O Django respondeu 201, 400 e 201. A tela informou 2 de 3 e ofereceu reenvio. Só a segunda foto foi reenviada, com resposta 201. O alerta de sucesso apareceu após o reenvio. Um foco e três arquivos idênticos aos originais. |
+| Conexão interrompida após gravar | O Django salvou a segunda foto antes de o ambiente de teste interromper a conexão. A tela informou 2 de 3. O reenvio da segunda foto resultou em alerta de sucesso, mas havia um foco e quatro arquivos. A comparação byte a byte confirmou a duplicação da segunda foto. |
+
+**Pendência confirmada.** Para evitar duplicação após perda de resposta, recomenda-se gerar um identificador por anexo no aplicativo, conservá-lo nas tentativas e garantir unicidade por foco e identificador no backend. O reteste deve produzir três arquivos nos dois cenários.
+
+## Correção e reteste de idempotência em 16/12/2026
+
+A duplicação reproduzida acima foi corrigida para clientes que enviam upload_id. O formulário gera um UUID por anexo no início do envio e o mantém nas tentativas seguintes. A API valida a propriedade do foco e bloqueia a linha do foco dentro da transação antes de verificar o UUID e gravar o arquivo. A migração api.0007_focus_upload_id adiciona a coluna opcional e a restrição de unicidade por foco. Foi aplicada no PostgreSQL configurado localmente.
+
+Os dois testes anteriores foram repetidos no Expo Go com o transporte nativo, Django local, SQLite e mídia temporários. Nos dois casos, o botão de reenvio repetiu apenas a segunda foto. Cada execução terminou com um foco, três registros com UUID e três JPEGs fisicamente presentes, idênticos aos originais.
+
+- Rejeição HTTP 400 antes da gravação. O reenvio criou a foto e retornou 201.
+- Conexão interrompida após a gravação. O reenvio reconheceu a foto existente e retornou 200.
+
+Os cinco testes de api.test_focus_upload passaram em SQLite. Cobrem repetição, escopo dos identificadores, compatibilidade sem UUID, UUID inválido e propriedade do foco. A concorrência em PostgreSQL não foi exercitada.
+
+Para outros ambientes, aplicar a migração e publicar a API antes de distribuir o aplicativo atualizado. Clientes antigos continuam enviando fotos sem proteção contra repetição. A proteção cobre tentativas do mesmo anexo na tela aberta. Selecionar a mesma foto duas vezes gera dois anexos distintos. Não há remoção retroativa de fotos duplicadas.
