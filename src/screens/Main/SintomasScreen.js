@@ -1,8 +1,12 @@
-import { Image, ScrollView, Text, View } from 'react-native';
+import { Image, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { layout } from '../../styles/global';
 import styles from '../../styles/screens/Main/SintomasScreen.styles';
 
 export default function SintomasScreen({ navigation }) {
+  const { width, fontScale } = useWindowDimensions();
+  const scaledWidth = width / fontScale;
+  const cardWidth = scaledWidth < 210 ? styles.fullCard : scaledWidth < 320 ? styles.wideCard : null;
+
   // Lista 1: Principais Sintomas
   const principaisSintomas = [
     { id: '1', text: 'Febre', image: require('../../../assets/images/termometro.png') },
@@ -25,7 +29,7 @@ export default function SintomasScreen({ navigation }) {
 
   // Componente que renderiza cada Card
   const renderCard = (item) => (
-    <View key={item.id} style={styles.card}>
+    <View key={item.id} style={[styles.card, cardWidth]}>
       <Image source={item.image} style={styles.cardImage} />
       <View style={styles.cardTextContainer}>
         <Text style={styles.cardText}>{item.text}</Text>

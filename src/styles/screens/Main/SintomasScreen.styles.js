@@ -14,7 +14,6 @@ export default StyleSheet.create({
 
   sectionTitle: { fontSize: typography.size.sectionTitle, fontWeight: typography.weight.bold, color: colors.black, marginBottom: spacing.lg, marginTop: spacing.md },
 
-  // O truque para simular o GridLayout de 3 colunas
   gridContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -22,7 +21,7 @@ export default StyleSheet.create({
   },
 
   card: {
-    width: '31%', // Deixa espaço para o respiro entre os 3 itens
+    width: '31%',
     minHeight: 130,
     backgroundColor: colors.white,
     borderRadius: borders.radius.lg,
@@ -36,6 +35,8 @@ export default StyleSheet.create({
     borderWidth: borders.width.thin,
     borderColor: colors.formDivider,
   },
+  wideCard: { width: '48%' },
+  fullCard: { width: '100%' },
   cardImage: {
     width: '100%',
     height: 96,

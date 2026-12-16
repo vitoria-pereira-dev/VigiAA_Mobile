@@ -648,3 +648,11 @@ Caso, Foco e Caso Positivo foram avaliados no Android em 320 dp nas escalas de 1
 ### Etapa 10.3 — Responsividade dos formulários em 16/12/2026
 
 Ajustados o espaçamento e a quebra de linha do botão de GPS em src/styles/global/buttons.js. Simplificadas as instruções de endereço em CaseFormScreen.js e FocusFormScreen.js. A indicação de que o município deve ser escolhido primeiro foi mantida no rótulo de acessibilidade do seletor de bairro. Em AppNavigator.js, o título passou a Caso Positivo. Reteste visual em 320 dp com fontes a 100% e 130% registrado em [STYLE_VALIDATION.md](STYLE_VALIDATION.md). A etapa permanece parcial.
+
+### Etapa 10.3 — Validação de Main em 16/12/2026
+
+Verificadas Prevenção, Sintomas, Notícias e a leitura do artigo em 320 dp no Android. Reservatórios permaneceu inteiro. Outras palavras foram divididas em Prevenção e Sintomas. A paginação com dez itens fictícios funcionou em duas linhas. Resultados em [STYLE_VALIDATION.md](STYLE_VALIDATION.md). Nenhuma alteração de código nesta rodada.
+
+### Etapa 10.3 — Ajustes de Main em 16/12/2026
+
+PrevencaoScreen.js separa as linhas de dois rótulos do diagrama sem alterar os títulos dos modais. SintomasScreen.js e SintomasScreen.styles.js adaptam a grade à largura e à escala da fonte. NoticiasScreen.styles.js redistribui a paginação mantendo botões de 48 dp. Reteste em 320 dp no Android registrado em [STYLE_VALIDATION.md](STYLE_VALIDATION.md). A etapa 10.3 continua parcial.

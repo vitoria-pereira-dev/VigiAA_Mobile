@@ -192,3 +192,26 @@ Expo Go no Android em 320 dp, com uma entrada temporária de navegação e munic
 - Caso Positivo. O título apareceu por inteiro nas duas escalas.
 
 Não houve captura de GPS nem envio de formulários. TalkBack, nomes longos de bairros, teclado ancorado e iOS não foram validados nesta rodada. A entrada de teste foi removida e os ajustes originais do emulador foram restaurados.
+
+### Etapa 10.3 — Main em 16/12/2026
+
+Base fcc8125. Expo Go em emulador Android com 320 dp e fonte a 100% e 130%. Entrada temporária com os componentes do aplicativo, dados locais e dez notícias fictícias. A validação não cobriu a API real.
+
+| Tela | Resultado |
+|---|---|
+| Prevenção | Reservatórios permaneceu na mesma linha nos dois perfis, em tamanho pequeno no diagrama. O modal exibiu o título inteiro e foi fechado pelo X a 130% e pelo botão Voltar a 100%. Tratamento foi dividido nas duas escalas. Descarte também foi dividido a 130%. |
+| Sintomas | Rolagem pelas duas seções e doze cartões. A 100%, os textos ficaram legíveis. A 130%, articulações ficou com o s isolado e Sangramento foi dividido no meio da palavra. |
+| Notícias | A 130%, foram percorridas quatro páginas com setas e números. Ao voltar do detalhe do item 10, a seta anterior levou à página 3. A 100%, o botão 4 abriu a última página. Em ambos os perfis, o número 4 ficou sozinho na segunda linha e continuou acessível. |
+| Detalhe da notícia | Nas duas escalas, o título longo abreviado na lista apareceu completo no detalhe. A rolagem chegou ao marcador final do artigo. |
+
+A entrada temporária foi removida. A densidade, a escala de fonte e o ajuste de teclado do emulador foram restaurados. Pendentes as correções das quebras de palavras, o reteste e a validação em iOS.
+
+### Reteste da responsividade de Main em 16/12/2026
+
+Expo Go no Android em 320 dp. Foram usados os componentes do aplicativo com uma entrada temporária de navegação e dez notícias fictícias.
+
+- Prevenção. Descarte, Tratamento e Reservatórios permaneceram inteiros a 100%, 130% e 160%. Reservatórios continua pequeno no diagrama. Conferidos os títulos completos dos modais de Descarte de lixo a 100% e de Tratamento da piscina e Reservatórios a 130%.
+- Sintomas. Os 12 cartões foram percorridos em três colunas a 100% e duas a 130%. Articulações e Sangramento ficaram inteiros. A 160%, uma conferência do início da tela confirmou a disposição em uma coluna.
+- Notícias. Em 100% e 130%, as duas setas e os quatro números de página couberam em uma linha. O botão 2 exibiu a página iniciada pelo item 4 a 100%. A 130%, o botão 4 mostrou o item 10 e a seta anterior retornou ao item 7.
+
+O teste não abrangeu iOS ou a API real. A entrada temporária foi removida e a configuração do emulador foi restaurada.

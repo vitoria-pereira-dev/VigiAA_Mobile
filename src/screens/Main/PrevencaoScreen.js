@@ -8,6 +8,7 @@ import { colors } from '../../styles/theme';
 const PREVENCAO_DADOS = {
   lixo: {
     title: "Descarte de lixo",
+    diagramLabel: "Descarte\nde lixo",
     text: "Descarte o lixo corretamente. Em sacos bem vedados e fora do alcance dos animais até o recolhimento.",
     image: require("../../../assets/images/prevencao/prevencao-elemento-lixo.png"),
     wrapperStyle: styles.infoBoxTrash,
@@ -57,6 +58,7 @@ const PREVENCAO_DADOS = {
   },
   piscina: {
     title: "Tratamento da piscina",
+    diagramLabel: "Tratamento\nda piscina",
     text: "A água da piscina precisa ser tratada com cloro ao menos uma vez por semana.",
     image: require("../../../assets/images/prevencao/prevencao-elemento-piscina.png"),
     wrapperStyle: styles.infoBoxPool,
@@ -110,6 +112,7 @@ export default function PrevencaoScreen() {
         <Image source={require("../../../assets/images/prevencao/prevencao-casa.png")} style={styles.baseImage} />
         {Object.entries(PREVENCAO_DADOS).map(([key, item]) => {
           const singleWord = !item.title.includes(' ');
+          const lines = item.diagramLabel ? 2 : singleWord ? 1 : 4;
           return (
             <View key={key} style={[styles.infoBoxWrapper, item.wrapperStyle]}>
               <View style={[styles.elementLine, styles[item.lineStyle]]} />
@@ -120,10 +123,10 @@ export default function PrevencaoScreen() {
                 <Text
                   style={[styles.infoText, singleWord && styles.singleWord]}
                   adjustsFontSizeToFit
-                  minimumFontScale={singleWord ? undefined : 0.82}
-                  numberOfLines={singleWord ? 1 : 4}
+                  minimumFontScale={lines === 4 ? 0.82 : undefined}
+                  numberOfLines={lines}
                 >
-                  {item.title}
+                  {item.diagramLabel ?? item.title}
                 </Text>
                 <Image source={item.image} style={styles.iconImage} />
               </Pressable>

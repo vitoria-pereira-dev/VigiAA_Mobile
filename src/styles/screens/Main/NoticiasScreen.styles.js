@@ -51,10 +51,11 @@ export default StyleSheet.create({
 
   // PAGINAÇÃO
   paginationContainer: {
+    marginHorizontal: -spacing.md,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: spacing.compact,
+    gap: spacing.xs,
     marginTop: 'auto',
     marginBottom: spacing.md,
   },
@@ -65,7 +66,7 @@ export default StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: spacing.compact,
+    gap: spacing.xs,
   },
 
   paginationButton: {
