@@ -12,7 +12,6 @@ import styles, { getTabBarOptions, headerGradient, notificationIcon } from '../s
 
 const Tab = createBottomTabNavigator();
 
-// Cabeçalho Global (mantido intacto)
 const CustomHeader = () => (
   <LinearGradient 
     {...headerGradient}
@@ -29,7 +28,6 @@ const CustomHeader = () => (
 );
 
 export default function MainApp() {
-  // Pegamos a medida exata da barra de navegação do celular
   const insets = useSafeAreaInsets();
 
   return (

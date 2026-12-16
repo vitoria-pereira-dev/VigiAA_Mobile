@@ -215,3 +215,15 @@ Expo Go no Android em 320 dp. Foram usados os componentes do aplicativo com uma 
 - Notícias. Em 100% e 130%, as duas setas e os quatro números de página couberam em uma linha. O botão 2 exibiu a página iniciada pelo item 4 a 100%. A 130%, o botão 4 mostrou o item 10 e a seta anterior retornou ao item 7.
 
 O teste não abrangeu iOS ou a API real. A entrada temporária foi removida e a configuração do emulador foi restaurada.
+
+### Etapa 10.3 — Abas no Android em 16/12/2026
+
+Base b4a94c9. Expo Go, largura de 320 dp, fontes a 100% e 130%. Uma entrada temporária abriu as abas com respostas locais para estatísticas e perfil. O mapa foi substituído por HTML local. Não houve envio de dados ou alteração de conta.
+
+- Início. A 130%, os filtros de 2026, 2025 e 2024 exibiram respectivamente 50 e 30, 26 e 12, 0 e 0 nos totais de casos e focos. Seis meses ficaram legíveis. Os doze meses se sobrepuseram nas duas escalas. Nas barras de 15, 10 e 5, a escala começou em 5, deixando a menor barra sem altura. O mesmo ocorreu com o valor 2 na série 2, 6 e 4. Com todos os valores em zero, o eixo repetiu 0 e 1.
+- Novo. A 100%, os cartões ficaram completos. A 130%, o título de cadastro de foco invadiu a imagem e a descrição ficou cortada. Os dois atalhos abriram os formulários corretos e o retorno pelo cabeçalho funcionou.
+- Explorar. Os três banners responderam aos gestos e os indicadores acompanharam a seleção. A 130%, o algarismo ativo ficou cortado na parte inferior. O atalho de Prevenção abriu a tela e permitiu voltar.
+- Perfil. O início do e-mail fictício de 24 caracteres ficou oculto nas duas escalas. A 130%, a última letra de Sobrenome ficou isolada. A edição do usuário e o cancelamento restauraram o valor original. O Gboard lateral reservou zero pixels na parte inferior.
+- Navegação. As quatro abas responderam. Contraste estimado pelas cores do tema sobre #3AC0ED, com 9,94 para 1 na aba ativa e 3,33 para 1 nas inativas, usando preto a 50% de opacidade.
+
+A entrada de teste foi removida e a configuração do emulador restaurada. Permanecem fora deste teste a API real, o mapa remoto, a gravação de perfil, o teclado ancorado e o iOS.

@@ -656,3 +656,7 @@ Verificadas Prevenção, Sintomas, Notícias e a leitura do artigo em 320 dp no 
 ### Etapa 10.3 — Ajustes de Main em 16/12/2026
 
 PrevencaoScreen.js separa as linhas de dois rótulos do diagrama sem alterar os títulos dos modais. SintomasScreen.js e SintomasScreen.styles.js adaptam a grade à largura e à escala da fonte. NoticiasScreen.styles.js redistribui a paginação mantendo botões de 48 dp. Reteste em 320 dp no Android registrado em [STYLE_VALIDATION.md](STYLE_VALIDATION.md). A etapa 10.3 continua parcial.
+
+### Etapa 10.3 — Validação de Tabs em 16/12/2026
+
+As quatro abas foram verificadas em 320 dp no Android com dados locais. Identificadas pendências nos gráficos, nos cartões de Novo, nos indicadores do carrossel, na leitura dos campos de Perfil e no contraste das abas inativas. Resultados em [STYLE_VALIDATION.md](STYLE_VALIDATION.md). Nenhuma alteração permanente de código nesta rodada.
