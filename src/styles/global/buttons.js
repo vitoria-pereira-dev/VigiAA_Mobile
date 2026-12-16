@@ -35,9 +35,12 @@ export const buttons = StyleSheet.create({
     paddingVertical: spacing.regular,
     borderRadius: borders.radius.sm,
     marginBottom: spacing.lg,
-    marginHorizontal: spacing.section,
+    marginHorizontal: spacing.regular,
+    paddingHorizontal: spacing.regular,
   },
   locationText: {
+    flexShrink: 1,
+    textAlign: 'center',
     color: colors.black,
     fontWeight: typography.weight.bold,
     fontSize: typography.size.body,

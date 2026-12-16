@@ -77,7 +77,7 @@ export function AppNavigator() {
       <Stack.Screen 
         name="PositiveCaseForm" 
         component={PositiveCaseFormScreen}
-        options={{ title: 'Formulário de Caso Positivo' }}
+        options={{ title: 'Caso Positivo' }}
       />
 
       <Stack.Screen 

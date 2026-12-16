@@ -356,7 +356,7 @@ export default function CaseFormScreen({ navigation }) {
                   setOutroBairroAtivo(false);
                 }}
               >
-                <Picker.Item label="Selecione o município..." value="" />
+                <Picker.Item label="Selecione" value="" />
                 {cidadesSC.map((cidade) => (
                   <Picker.Item key={cidade.id} label={cidade.nome} value={cidade.nome} />
                 ))}
@@ -374,6 +374,7 @@ export default function CaseFormScreen({ navigation }) {
                     style={forms.picker}
                     selectedValue={outroBairroAtivo ? '__OUTRO__' : bairro}
                     enabled={Boolean(municipio)}
+                    accessibilityLabel={municipio ? "Bairro" : "Bairro. Selecione o município primeiro."}
                     onValueChange={(itemValue) => {
                       if (itemValue === '__OUTRO__') {
                         setOutroBairroAtivo(true);
@@ -385,7 +386,7 @@ export default function CaseFormScreen({ navigation }) {
                     }}
                   >
                     <Picker.Item
-                      label={municipio ? "Selecione o bairro..." : "Selecione o município primeiro"}
+                      label={municipio ? "Selecione" : "—"}
                       value=""
                     />
                     {bairrosDisponiveis.map((itemBairro, index) => (
@@ -400,7 +401,7 @@ export default function CaseFormScreen({ navigation }) {
                 {outroBairroAtivo && (
                   <TextInput
                     style={forms.customNeighborhoodInput}
-                    placeholder="Digite o nome do bairro"
+                    placeholder="Nome do bairro"
                     placeholderTextColor={colors.textSecondary}
                     value={bairro}
                     onChangeText={setBairro}
@@ -411,7 +412,7 @@ export default function CaseFormScreen({ navigation }) {
             ) : (
               <TextInput
                 style={forms.rowInput}
-                placeholder="Digite o nome do bairro"
+                placeholder="Nome do bairro"
                 placeholderTextColor={colors.textSecondary}
                 value={bairro}
                 onChangeText={setBairro}
@@ -421,7 +422,7 @@ export default function CaseFormScreen({ navigation }) {
 
           <View style={forms.row}>
             <Text style={styles.label}>RUA<Text style={forms.requiredMark}>*</Text></Text>
-            <TextInput style={forms.rowInput} placeholder="Digite o nome da rua" placeholderTextColor={colors.textSecondary} value={rua} onChangeText={setRua} />
+            <TextInput style={forms.rowInput} placeholder="Nome da rua" placeholderTextColor={colors.textSecondary} value={rua} onChangeText={setRua} />
           </View>
 
           <View style={forms.row}>

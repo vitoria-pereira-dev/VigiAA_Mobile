@@ -640,3 +640,11 @@ Validação parcial no Android. O reenvio de anexos passou nos dois cenários de
 ### Etapa 10.3 — Ajustes de autenticação em 16/12/2026
 
 Em src/styles/global/layout.js, authFooter permite quebra de linha e authHeader usa altura mínima de 35% para acomodar o conteúdo. Em src/screens/Auth/LoginScreen.js, a indicação do primeiro campo passou a “Usuário ou e-mail”. A escala de fonte do sistema e a lógica de autenticação foram preservadas. Login e Cadastro retestados em 320 dp a 100% e 130% no Android. Resultados e pendências em [STYLE_VALIDATION.md](STYLE_VALIDATION.md).
+
+### Etapa 10.3 — Formulários internos em 16/12/2026
+
+Caso, Foco e Caso Positivo foram avaliados no Android em 320 dp nas escalas de 100% e 130%. Pendências de apresentação no botão de GPS, instruções de endereço e título de Caso Positivo. A validação com teclado ancorado continua aberta. Detalhes em [STYLE_VALIDATION.md](STYLE_VALIDATION.md).
+
+### Etapa 10.3 — Responsividade dos formulários em 16/12/2026
+
+Ajustados o espaçamento e a quebra de linha do botão de GPS em src/styles/global/buttons.js. Simplificadas as instruções de endereço em CaseFormScreen.js e FocusFormScreen.js. A indicação de que o município deve ser escolhido primeiro foi mantida no rótulo de acessibilidade do seletor de bairro. Em AppNavigator.js, o título passou a Caso Positivo. Reteste visual em 320 dp com fontes a 100% e 130% registrado em [STYLE_VALIDATION.md](STYLE_VALIDATION.md). A etapa permanece parcial.

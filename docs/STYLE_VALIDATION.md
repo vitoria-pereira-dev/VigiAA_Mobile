@@ -169,3 +169,26 @@ Após o ajuste de layout, o Expo Go no Android exibiu os seguintes resultados em
 - Recuperar senha. Cabeçalho, instruções e ações visíveis em 320 dp a 130% sem teclado. O Gboard flutuante no campo de e-mail impediu a verificação com teclado ancorado.
 
 Configurações restauradas e conferidas após os testes. A validação em iOS permanece pendente.
+
+### Formulários internos no Android em 16/12/2026
+
+Base fecdbf3. Expo Go em 320 dp com fontes a 100% e 130%. Uma entrada temporária usou os componentes originais, uma cópia do navegador com menu de testes e um município fictício. Não houve envio de formulários. A passagem de Caso para Caso Positivo após salvar não foi exercitada.
+
+| Tela | Resultado |
+|---|---|
+| Caso | Data de nascimento formatada como 01/01/2000. Rolagem até Teste positivo e Cadastrar e retorno ao topo. |
+| Foco | Descrição preenchida e preservada na rolagem. Galeria, Câmera e Cadastrar visíveis no fim. |
+| Caso e Foco | Em 130%, o ícone e o texto do GPS ultrapassaram as laterais do botão e a indicação de rua foi truncada. Em 100%, o texto do GPS chegou à borda direita. Os seletores de município e bairro abreviaram as instruções nas duas escalas. |
+| Caso Positivo | Título do cabeçalho truncado nas duas escalas. Telefone recebeu 11 dígitos. O seletor exibiu a instrução e cinco opções. Médico da família permaneceu legível após a seleção. Botão de salvar visível. |
+
+O retorno pelo cabeçalho funcionou nos três formulários. O Gboard usou a barra lateral ou o modo flutuante. Em 100%, o Android registrou o limite inferior do teclado em 2400 e o superior em 2400 nos três campos finais. Repetir com teclado ancorado para validar a rolagem automática. A entrada temporária foi removida e os ajustes originais do emulador foram restaurados.
+
+### Reteste de responsividade dos formulários em 16/12/2026
+
+Expo Go no Android em 320 dp, com uma entrada temporária de navegação e municípios fornecidos localmente. Os componentes de Caso, Foco e Caso Positivo foram abertos com a fonte a 100% e 130%.
+
+- Caso e Foco. O ícone e o texto do GPS ficaram dentro do botão, em uma linha a 100% e duas a 130%. A indicação de município e o texto Nome da rua apareceram completos.
+- Bairro. Antes da escolha do município, o seletor desabilitado exibiu um travessão. A 130%, Joinville em Caso exibiu Nome do bairro para digitação manual. Em Foco, Camboriú habilitou o seletor com Selecione e a escolha de Centro apareceu inteira.
+- Caso Positivo. O título apareceu por inteiro nas duas escalas.
+
+Não houve captura de GPS nem envio de formulários. TalkBack, nomes longos de bairros, teclado ancorado e iOS não foram validados nesta rodada. A entrada de teste foi removida e os ajustes originais do emulador foram restaurados.
