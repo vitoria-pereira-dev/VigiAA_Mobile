@@ -147,3 +147,25 @@ Os dois testes anteriores foram repetidos no Expo Go com o transporte nativo, Dj
 Os cinco testes de api.test_focus_upload passaram em SQLite. Cobrem repetição, escopo dos identificadores, compatibilidade sem UUID, UUID inválido e propriedade do foco. A concorrência em PostgreSQL não foi exercitada.
 
 Para outros ambientes, aplicar a migração e publicar a API antes de distribuir o aplicativo atualizado. Clientes antigos continuam enviando fotos sem proteção contra repetição. A proteção cobre tentativas do mesmo anexo na tela aberta. Selecionar a mesma foto duas vezes gera dois anexos distintos. Não há remoção retroativa de fotos duplicadas.
+
+## Etapa 10.3 — Autenticação no Android em 16/12/2026
+
+Base d30a877, Expo Go, emulador 1080 × 2400. A 540 dpi, a largura lógica foi de 320 dp. No Cadastro, o Gboard ancorado ocupou o intervalo vertical de 1432 a 2400 px. Nenhum formulário foi enviado.
+
+| Tela | Fonte padrão em 320 dp | Fonte a 130% em 320 dp |
+|---|---|---|
+| Login | Rodapé e indicação do usuário ou e-mail completos. | A indicação do primeiro campo termina em reticências. Ao rolar até o fim, a pergunta e o link do rodapé ficam cortados nas laterais, com ou sem teclado. Senha e Continue ficaram visíveis ao focar a senha. |
+| Cadastro | Rodapé completo. Nome inteiro ao retornar ao topo com teclado aberto. | Rodapé completo. Confirmar senha visível ao receber foco. A rolagem alcançou Cadastrar e Faça login. Ao voltar ao topo com teclado aberto, houve sobreposição parcial do cabeçalho sobre Nome. |
+| Recuperar senha | Não repetido neste perfil. | Instruções, campo e ações visíveis sem teclado. O teclado flutuante não permitiu confirmar o comportamento com área inferior reservada. |
+
+Reproduzir no Login rolando até o fim. No Cadastro, focar Confirmar senha, abrir o teclado ancorado, rolar até o fim e voltar ao topo. Retestar após ajustes, incluindo a legibilidade do cabeçalho. Densidade de 420 dpi, escala 1,0 e show_ime_with_hard_keyboard em 0 restaurados. Permanecem pendentes os demais fluxos de teclado, telas autenticadas em largura reduzida, gráficos, paginação, permissões e iOS.
+
+### Reteste dos ajustes de autenticação em 16/12/2026
+
+Após o ajuste de layout, o Expo Go no Android exibiu os seguintes resultados em 320 dp, com fontes a 100% e 130%. O teste usou os campos de senha para abrir o Gboard ancorado e percorreu os formulários sem enviar dados.
+
+- Login. O texto “Usuário ou e-mail” apareceu completo. Ao rolar até o fim, a pergunta e o link ficaram visíveis em duas linhas centralizadas com o teclado aberto e fechado. O link abriu o Cadastro. Na configuração original de 420 dpi com fonte padrão, o rodapé permaneceu em uma linha.
+- Cadastro. Com Confirmar senha em foco, a rolagem alcançou Cadastrar e Faça login. Ao retornar até o início da rolagem, o campo Nome ficou inteiro abaixo do cabeçalho nos dois tamanhos de fonte. Parte dos campos pode ficar fora da área visível em posições intermediárias da rolagem.
+- Recuperar senha. Cabeçalho, instruções e ações visíveis em 320 dp a 130% sem teclado. O Gboard flutuante no campo de e-mail impediu a verificação com teclado ancorado.
+
+Configurações restauradas e conferidas após os testes. A validação em iOS permanece pendente.

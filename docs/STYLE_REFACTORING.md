@@ -632,3 +632,11 @@ A implementação deverá ser iniciada somente após a análise do estado atual 
 ### Correção funcional de 16/12/2026 — Imagens de foco
 
 Após aprovação separada, FocusFormScreen.js passou a verificar cada resposta HTTP e a permitir reenvio das imagens pendentes para o mesmo foco enquanto a tela estiver aberta. A validação visual da etapa 10.3 continua parcial.
+
+### Etapa 10.3 — Retomada após d30a877
+
+Validação parcial no Android. O reenvio de anexos passou nos dois cenários de integração. O teste de 320 dp com fonte a 130% revelou cortes no Login e sobreposição no Cadastro com teclado ancorado. Reprodução e resultados em [STYLE_VALIDATION.md](STYLE_VALIDATION.md). Nenhum estilo alterado nesta rodada.
+
+### Etapa 10.3 — Ajustes de autenticação em 16/12/2026
+
+Em src/styles/global/layout.js, authFooter permite quebra de linha e authHeader usa altura mínima de 35% para acomodar o conteúdo. Em src/screens/Auth/LoginScreen.js, a indicação do primeiro campo passou a “Usuário ou e-mail”. A escala de fonte do sistema e a lógica de autenticação foram preservadas. Login e Cadastro retestados em 320 dp a 100% e 130% no Android. Resultados e pendências em [STYLE_VALIDATION.md](STYLE_VALIDATION.md).

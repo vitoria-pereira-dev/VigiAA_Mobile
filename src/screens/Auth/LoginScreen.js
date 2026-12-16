@@ -267,7 +267,7 @@ export default function LoginScreen({ navigation }) {
               <MaterialCommunityIcons name="email-outline" size={20} color={colors.textMuted} />
               <TextInput
                 style={styles.input}
-                placeholder="Nome de Usuário ou Email"
+                placeholder="Usuário ou e-mail"
                 value={identifier}
                 onChangeText={setIdentifier}
                 keyboardType="email-address"

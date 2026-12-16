@@ -7,7 +7,7 @@ export const layout = StyleSheet.create({
     backgroundColor: colors.white,
   },
   authHeader: {
-    height: '35%',
+    minHeight: '35%',
     borderBottomLeftRadius: borders.radius.header,
     borderBottomRightRadius: borders.radius.header,
     padding: spacing.xl,
@@ -22,6 +22,7 @@ export const layout = StyleSheet.create({
   },
   authFooter: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'center',
   },
   modalOverlay: {
