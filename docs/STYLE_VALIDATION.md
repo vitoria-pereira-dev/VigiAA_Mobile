@@ -227,3 +227,35 @@ Base b4a94c9. Expo Go, largura de 320 dp, fontes a 100% e 130%. Uma entrada temp
 - Navegação. As quatro abas responderam. Contraste estimado pelas cores do tema sobre #3AC0ED, com 9,94 para 1 na aba ativa e 3,33 para 1 nas inativas, usando preto a 50% de opacidade.
 
 A entrada de teste foi removida e a configuração do emulador restaurada. Permanecem fora deste teste a API real, o mapa remoto, a gravação de perfil, o teclado ancorado e o iOS.
+
+### Etapa 10.3 — Tabs em 17/12/2026
+
+Base 4d692f7. Expo Go em emulador Android descartável com 720 × 1600 px, 360 dpi, largura lógica de 320 dp e fontes a 100% e 130%. Entrada temporária com as quatro abas, perfil e estatísticas fictícios e HTML local no lugar do mapa externo. O celular conectado não foi utilizado.
+
+| Aba | Resultado |
+|---|---|
+| Início | Seis meses ficaram legíveis. Com doze, as abreviações se sobrepuseram nas duas escalas. Com barras de 14, 11 e 7, a escala iniciou em 7 e a menor barra ficou praticamente invisível. |
+| Novo | A 100%, o primeiro cartão exibiu o texto inteiro. A 130%, o título invadiu a foto e a descrição perdeu o final. O cartão de paciente permaneceu legível após rolar. |
+| Explorar | Os três banners e a mudança de indicador funcionaram nas duas escalas. A 130%, os números ficaram apertados nos círculos. A rolagem alcançou Sintomas, Prevenção e Notícias. |
+| Perfil | A 100%, os campos do exemplo ficaram legíveis. A 130%, o último e de Sobrenome ficou isolado e o início de teste@example.org ficou oculto. Cancelar a edição de Nome restaurou Ana. |
+
+**Falha funcional reproduzida com respostas locais.** Abrir 2026 com apenas resumo e totais de 123 casos e 57 focos. A tela mostra séries iniciais zeradas. Selecionar 2025 com 84 casos, 32 focos e séries preenchidas. Voltar a 2026. Os totais voltam a 123 e 57, mas os gráficos mantêm as séries de 2025. HomeTab só atualiza cada série se a chave estiver presente. A rota de estatísticas no código local do Django usa MockEstatisticasView, que retorna apenas resumo. Confirmar o contrato antes de alterar a integração. Repetir com séries ausentes, vazias, zeradas e erro de rede.
+
+A navegação entre as quatro abas funcionou. O teste não validou o mapa externo, a API real, gravação de perfil, ações de conta, teclado ancorado ou iOS. A entrada temporária, o Metro e o emulador de teste foram encerrados.
+
+### Pendências de Tabs para o retorno das férias
+
+Em 17/12/2026, as correções dos lotes A e B foram adiadas. Os itens abaixo permanecem abertos. Os cenários de reprodução estão na seção anterior.
+
+**Lote B — Consistência dos dados**
+
+- [ ] Início — Ao trocar o ano, verificar se os totais e os gráficos correspondem ao mesmo período. Distinguir séries ausentes de valores zerados. Conferir o contrato da API e repetir o teste de 2025 para 2026.
+
+**Lote A — Apresentação em 320 dp**
+
+- [ ] Início — Conferir a legibilidade dos 12 meses e a escala das barras com os valores 14, 11 e 7. A barra de valor 7 deve ficar visível.
+- [ ] Novo — Conferir se o título e a descrição do cadastro de foco cabem no cartão sem sobrepor a foto nem cortar o texto.
+- [ ] Explorar — Conferir se os números dos três indicadores cabem nos círculos durante a troca de banners.
+- [ ] Perfil — Conferir se Sobrenome aparece inteiro e se o e-mail de teste pode ser lido desde o início.
+
+Repetir a validação visual no Android com fontes a 100% e 130% e registrar o resultado de cada item.

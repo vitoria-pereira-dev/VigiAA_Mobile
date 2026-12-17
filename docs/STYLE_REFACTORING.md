@@ -660,3 +660,11 @@ PrevencaoScreen.js separa as linhas de dois rótulos do diagrama sem alterar os 
 ### Etapa 10.3 — Validação de Tabs em 16/12/2026
 
 As quatro abas foram verificadas em 320 dp no Android com dados locais. Identificadas pendências nos gráficos, nos cartões de Novo, nos indicadores do carrossel, na leitura dos campos de Perfil e no contraste das abas inativas. Resultados em [STYLE_VALIDATION.md](STYLE_VALIDATION.md). Nenhuma alteração permanente de código nesta rodada.
+
+### Etapa 10.3 — Validação de Tabs em 17/12/2026
+
+As quatro abas foram verificadas em 320 dp com fontes a 100% e 130% no Android. Navegação e carrossel funcionaram. Pendentes os ajustes visuais de gráficos, cartões, indicadores e perfil. Ao trocar de ano, a ausência de séries na resposta manteve valores anteriores nos gráficos. Reprodução com dados fictícios em [STYLE_VALIDATION.md](STYLE_VALIDATION.md). Nenhuma alteração permanente de código nesta rodada.
+
+### Pausa da etapa 10.3 em 17/12/2026
+
+Por decisão do responsável pelo projeto, as correções de Tabs ficaram para o retorno das férias. Os lotes A e B permanecem pendentes. Consultar a [lista de pendências e os critérios de reteste](STYLE_VALIDATION.md#pendências-de-tabs-para-o-retorno-das-férias) antes de retomar.

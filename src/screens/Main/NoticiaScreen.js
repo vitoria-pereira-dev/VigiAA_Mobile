@@ -6,10 +6,8 @@ import styles from '../../styles/screens/Main/NoticiaScreen.styles';
 import { colors } from '../../styles/theme';
 
 export default function NoticiaDetalheScreen({ route }) {
-  // RECEBE OS DADOS DA NOTÍCIA
   const noticia = route.params?.noticia;
 
-  // TRATAMENTO CASO NÃO HAJA UMA NOTÍCIA
   if (!noticia) {
     return (
       <View style={styles.emptyContainer}>
